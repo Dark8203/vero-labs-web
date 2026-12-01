@@ -1,4 +1,4 @@
-/* Vero Labs /work/ pages: contact links + channel tag (?src=li|em|wa).
+/* Vero Labs /work/ pages: contact links + channel tag (?src=li|x|pr|em|wa|d2ci).
    Edit the two values below once; every page picks them up. */
 (function () {
   "use strict";
@@ -28,12 +28,12 @@
     var topic = a.getAttribute("data-topic") || "A project";
     var tag = src ? " [" + src + "]" : "";
     if (a.getAttribute("data-contact") === "email") {
-      var body = "Hi Vero Labs,\n\nWhat we do by hand today:\n\nRoughly how often:\n\nCompany and website:\n";
+      var body = "Hi Vero Labs,\n\nWhat we do by hand today:\n\nRoughly how often:\n\nCompany and website:\n\nHow did you hear about us:\n";
       a.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(topic + tag) + "&body=" + encodeURIComponent(body);
       var show = a.querySelector("[data-email]"); if (show) show.textContent = EMAIL;
     } else {
       if (!WHATSAPP) { a.hidden = true; return; }
-      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hi team, I am looking to discuss a project");
+      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hi team, I am looking to discuss a project" + tag);
       a.target = "_blank"; a.rel = "noopener";
     }
   });
