@@ -2,7 +2,19 @@
 
 Written 30 Oct 2026. This is the single list of what happens before and after deployment. "Deployment" means merging `site-refresh` into `main`, which you do yourself.
 
-Status (30 Oct 2026): Release 1 is built on the `site-refresh` branch and not live. Ticked items are done. The Cloudflare script is on for the home page and /demo.
+Status (1 Dec 2026): Release 1 has been live on `main` since 31 Oct 2026, and Release 2 is on hold. Ticked items are done, as shown by the repo, the live site (checked 1 Dec 2026) or the commit history. Items marked "Parked" wait for Release 2.
+
+### Still open (1 Dec 2026)
+
+Nobody has confirmed these yet. When one is done, tick it in its section below and remove it here.
+
+- Google Search Console: submit the sitemap, and request indexing for home and `/demo/` (section B)
+- Bing Webmaster Tools: sitemap, URL submission, first IndexNow request, Robots.txt Tester, Site Scan (section C)
+- Listings: LinkedIn company page with its URL in the schema `sameAs`, Google Business Profile, Bing Places, Clutch, GoodFirms, Zapier and GitHub wording (sections 1 and E)
+- Manual checks on the live site: real phone and laptop, video, audio and email buttons, Cloudflare showing a visit, Lighthouse, Rich Results Test, PageSpeed, share previews (section A)
+- The one-week check, once Google and Bing are set up (section F)
+- Pre-launch items never recorded as done: Bing Keyword Research, the schema validator, the 30-second test, the final report (sections 1 and 8)
+- Chatbot baseline for Gemini and Perplexity (section D)
 
 The work ships in two releases:
 
@@ -15,20 +27,20 @@ The work ships in two releases:
 
 ### 1. Decisions and facts from Alakh
 
-- [ ] Review and approve the copy in `docs/refresh-plan.md` (blocks all building)
-- [ ] Headline: keep "Built in weeks", or switch to "Built fast"
+- [x] Review and approve the copy in `docs/refresh-plan.md` (reviewed and applied 30 Oct 2026; see its override block)
+- [x] Headline: kept "Built in weeks"
 - [ ] Check keywords in Bing Keyword Research (section 3)
-- [ ] Labelling case: confirm the ERP labelling tool labels photos (site now says so)
-- [ ] WhatsApp case: confirm "the agent never agrees a price outside the rules your buyers set"
-- [ ] WhatsApp agent and labelling tool: stack notes for the tech-team section, or say to leave them out
-- [ ] Blinkit tracker: stack and alerting notes, or say to leave them out
-- [ ] FAQ: confirm "your data stays yours; used only to build and run your tool"
-- [ ] Typical reply time to an enquiry (optional)
+- [x] Labelling case: the site and the case page say the tool labels photos
+- [x] WhatsApp case: shipped as "A buyer steps in only for deals outside the rules" (Fig. 4)
+- [x] WhatsApp agent and labelling tool: stack left out (7 Nov 2026)
+- [x] Blinkit tracker: stack left out (7 Nov 2026)
+- [x] FAQ: "Your data stays yours, and we use it only to build and run your tool" is on the page and in the FAQ schema
+- [x] Typical reply time to an enquiry (optional): not added
 - [ ] LinkedIn company URL (create the page if there isn't one)
-- [ ] Show founders' full names on the page? (recommended)
+- [x] Founders' full names: shown in the Studio section
 - [x] Cloudflare Web Analytics token
 - [x] Walkthrough video: upload date, for the video schema
-- [ ] OK for `tools/sync_partials.py` (Release 2 only)
+- Parked: OK for `tools/sync_partials.py` (Release 2 only)
 
 ### 2. Names, titles and summaries (Build)
 
@@ -68,7 +80,7 @@ These are estimates until they're checked in Keyword Research.
 - [x] `llms.txt`, from the draft below
 - [x] `404.html`, in the Field Report style
 - [x] IndexNow key file (lets Bing hear about changes straight away)
-- [ ] Add `tools/` and `partials/` to the `_config.yml` exclude list if the script is approved
+- [x] `tools/` is in the `_config.yml` exclude list (it holds the `/for/` page generator). Parked: `partials/`, with Release 2
 
 **`llms.txt` draft:**
 
@@ -103,7 +115,7 @@ Release 2 adds the new pages to "Key pages".
 - [x] `ProfessionalService`: name, URL, description, Bengaluru address, area served, emails, founders, `knowsAbout`, `sameAs`. - [x] `WebSite`
 - [x] `FAQPage`, with wording matching the visible FAQ
 - [x] `VideoObject` for the walkthrough
-- [ ] `BreadcrumbList` on the Release 2 pages
+- Parked: `BreadcrumbList` on the Release 2 pages
 
 ### 6. Page content (Build)
 
@@ -136,14 +148,14 @@ Release 2 adds the new pages to "Key pages".
 - [ ] Schema passes validator.schema.org (paste the code)
 - [x] All links work
 - [x] Copy scan: no client names, em dashes, exclamation marks, banned hype words, prices, timelines, or "Vero" on its own
-- [ ] 30-second test and chatbot test, answers written in the report
+- [ ] 30-second test and chatbot test, answers written in the report (the chatbot answers are in `docs/indexing-and-analytics.md`; no 30-second test is recorded)
 - [ ] Final report with what changed, scores and open items
 
 ### 9. Deploy (Alakh)
 
-- [ ] Check `CNAME` still says `vero.co.in`
-- [ ] Review the branch
-- [ ] Merge `site-refresh` into `main`
+- [x] Check `CNAME` still says `vero.co.in`
+- [x] Review the branch
+- [x] Merge `site-refresh` into `main` (live since 31 Oct 2026)
 
 ---
 
@@ -151,18 +163,18 @@ Release 2 adds the new pages to "Key pages".
 
 ### A. Same day: check the live site
 
-- [ ] GitHub repo, Settings → Pages: the build succeeded, the custom domain is `vero.co.in`, and Enforce HTTPS is on
-- [ ] vero.co.in loads, and `www` and `http://` redirect to it
+- [x] GitHub repo, Settings → Pages: the build succeeded, the custom domain is `vero.co.in`, and Enforce HTTPS is on (checked from outside on 1 Dec 2026: the live home page matches `main`, and `http://` redirects to `https://`)
+- [x] vero.co.in loads, and `www` and `http://` redirect to it
 - [ ] Check on a real phone and a laptop
 - [ ] `/demo/`, the video, the audio and both email buttons work
-- [ ] These all show "not found":
+- [x] These all show "not found":
   - `/Requirements/vero-labs-website-content-v2.html`
   - `/Requirements/vero-labs-website-content-v2.md`
   - `/Requirements/vero-labs-build-guide-v2.html`
   - `/docs/refresh-plan.html`
   - `/docs/launch-checklist.html`
   - `/README.md`
-- [ ] `/robots.txt`, `/sitemap.xml` and `/llms.txt` open, and a made-up URL shows the new 404 page
+- [x] `/robots.txt`, `/sitemap.xml` and `/llms.txt` open, and a made-up URL shows the new 404 page
 - [ ] Cloudflare Web Analytics shows your own visit (turn off any ad blocker first)
 - [ ] Lighthouse Best Practices on the live site is back to 96, with no console error from `cloudflareinsights.com`
 - [ ] Google Rich Results Test on the live URL
@@ -187,11 +199,11 @@ Release 2 adds the new pages to "Key pages".
 
 ### D. Same day: record the chatbot "before" picture
 
-Ask ChatGPT, Perplexity, Claude and Gemini these questions, and save the answers:
+Ask ChatGPT, Perplexity, Claude and Gemini these questions, and save the answers. Done on 31 Oct 2026 for ChatGPT and Claude, with the answers in `docs/indexing-and-analytics.md`. Gemini and Perplexity weren't checked.
 
-- [ ] "What does Vero Labs in Bangalore do?"
-- [ ] "Which applied AI studios in Bangalore build custom AI tools?"
-- [ ] "Who can build a WhatsApp AI agent for my business in India?"
+- [x] "What does Vero Labs in Bangalore do?"
+- [x] "Which applied AI studios in Bangalore build custom AI tools?"
+- [x] "Who can build a WhatsApp AI agent for my business in India?"
 
 ### E. First week: get listed elsewhere
 
@@ -222,7 +234,7 @@ Use the same wording everywhere: the one-line summary above.
 
 ### H. Release 2 (the nine new pages)
 
-Build and approve the pages first, then repeat:
+Parked: Release 2 is on hold. When it restarts, build and approve the pages first, then repeat:
 
 - [ ] A: check the live pages
 - [ ] B and C: submit the updated sitemap, and request indexing for each new URL

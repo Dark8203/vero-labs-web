@@ -7,9 +7,9 @@ This is the v2 "Field Report" design: a light, editorial, print-inspired system 
 Launch steps are in `docs/launch-checklist.md`. `_config.yml` keeps `Requirements/`, `docs/`
 and this README off the public site.
 
-Hand-written static site: no framework, no build step, no bundler. All asset paths are
-relative, so the site works unchanged at a GitHub Pages project site, a user site, or a
-custom domain.
+Hand-written static site: no framework, no build step, no bundler. The main site (home and
+/demo) uses relative paths, so it works unchanged at a GitHub Pages project site, a user site,
+or a custom domain. The unlisted outreach pages use absolute paths and assume vero.co.in.
 
 ## Structure
 
@@ -20,9 +20,15 @@ custom domain.
 ├── 404.html            # not-found page (absolute paths, because it serves at any URL)
 ├── styles.css          # design tokens + components + responsive + motion states
 ├── main.js             # progressive enhancement: sticky bar, reveals, schematic draw-in
+├── work/               # unlisted case pages with replays on dummy data, plus work.css and work.js
+├── partners/           # unlisted page for ERP and CRM implementers, CAs and agencies
+├── for/_template.html  # template for unlisted per-conversation pages
 ├── robots.txt, sitemap.xml, llms.txt   # for search engines and AI assistants
 ├── <key>.txt           # IndexNow key file
+├── CNAME               # vero.co.in
 ├── _config.yml         # keeps internal docs off the public site (GitHub Pages runs Jekyll)
+├── docs/, Requirements/   # internal plans and notes (kept off the site)
+├── tools/              # make_for_page.py, which builds the for/ pages (kept off the site)
 ├── README.md
 └── assets/
     ├── favicon.svg     # ink "V·L" monogram
@@ -30,6 +36,9 @@ custom domain.
     ├── og.svg          # editable fallback source for the OG image
     └── audio/          # call clips (see "Dropping in the media assets")
 ```
+
+The `work/`, `partners/` and `for/` pages are noindex, out of the sitemap and not linked from
+the main site. Their rules and history are in `docs/outreach-pages.md`.
 
 ## Dropping in the media assets
 
@@ -57,7 +66,7 @@ JavaScript, or with reduced motion on, everything is visible and static.
 - The two schematics are hand-authored inline SVG in a print style, with wide and tall
   variants swapped by CSS at 720px.
 - Section 7 of the build guide is a list of explicit negative constraints. Run it
-  literally before any ship, along with the copy guardrails in the content file
+  literally before any ship, along with the copy guardrails in `docs/refresh-plan.md`
   (no em dashes, no emoji, no exclamation marks, no client names, no outcome metrics).
 
 ## Regenerating og.png
@@ -74,19 +83,8 @@ chrome --headless=new --window-size=1200,630 --hide-scrollbars \
 
 ## Deploy (GitHub Pages)
 
-```bash
-git add .
-git commit -m "Vero Labs site v2"
-git push -u origin main
-```
+GitHub Pages serves `main` from the repo root ("Deploy from a branch", folder `/ (root)`),
+so a push to `main` goes live straight away. There is no build step.
 
-Then on GitHub: **Settings -> Pages -> Build and deployment -> Source: "Deploy from a
-branch" -> Branch: `main`, folder `/ (root)` -> Save**.
-
-### Custom domain (vero.co.in), later
-
-1. Add a `CNAME` file at the repo root containing one line: `vero.co.in`.
-2. Point DNS at GitHub Pages per GitHub's "Managing a custom domain" docs.
-3. In Settings -> Pages, set the custom domain and enable "Enforce HTTPS".
-
-All paths are relative, so the build does not depend on the domain.
+The custom domain is set up: `CNAME` holds `vero.co.in`, DNS points at GitHub Pages, and
+HTTPS is enforced.

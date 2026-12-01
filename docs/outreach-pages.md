@@ -1,0 +1,78 @@
+# Outreach pages
+
+Written 1 Dec 2026. Until now these pages were recorded only in commit messages. This file keeps
+their rules and history in one place. `_config.yml` keeps `docs/` off vero.co.in, but the GitHub
+repo is public, so never put prospect names here.
+
+## The pages
+
+Every page here is `noindex, nofollow`, left out of `sitemap.xml` and `llms.txt`, and not linked
+from home, `/demo` or the 404 page. They use `work/work.css`, `work/work.js` and absolute paths.
+
+| URL | What it's for |
+|---|---|
+| `/work/` | Index of recent builds, with a "Ways to start" block. The phone agent card links to `/#case-real-estate` on the main site |
+| `/work/whatsapp-purchase-agent/` | WhatsApp purchase agent for a listed IT hardware refurbisher. Replay on dummy data, and a free prototype offer |
+| `/work/quick-commerce-rank-tracker/` | Blinkit rank and ad tracker for a regional food brand, with a free one-week trial offer |
+| `/work/qc-photo-labelling/` | Photo labelling tool for device quality checks |
+| `/partners/` | For ERP and CRM implementers, CAs and agencies. They can refer a client for a fee agreed per project, or build AI for their clients with Vero Labs as their AI partner |
+| `/for/<slug>-<code>/` | One page per prospect, made from `for/_template.html` |
+
+## Copy rules
+
+The owners approved looser rules for these pages (confirmed 9 Nov 2026). Copy that relies on
+them stays here and never moves to home, `/demo` or the 404 page.
+
+- Allowed here: build times ("about a week"), free offers (a prototype, a one-week trial),
+  status labels ("Live", "Live in data capture"), and client descriptions such as "Listed IT
+  hardware refurbisher" or "regional food brand". `/partners/` also names ERP and CRM products
+  (Tally, ERPNext, Zoho, SAP Business One, Salesforce, HubSpot).
+- Never: client names, customer audio, or a referral percentage. The fee is agreed per project.
+- Replays use dummy data only.
+- Visuals follow the main site. `work/work.css` adds amber, green and chat colours for the replays.
+
+## Channel tags (`?src=`)
+
+Every shared link carries a `?src=` tag:
+
+| Tag | Channel |
+|---|---|
+| `li` | LinkedIn |
+| `x` | X |
+| `pr` | Press |
+| `em` | Email |
+| `wa` | WhatsApp |
+| `d2ci` | D2C Insider |
+
+`work/work.js` reads the tag (letters, digits, `-` and `_`, up to 20 characters) and keeps it in
+`sessionStorage` for the visit. It adds the tag to links between our own pages, and puts `[tag]`
+in the email subject and the WhatsApp message, so each enquiry shows where it came from. The
+email address and WhatsApp number are set once at the top of `work.js`.
+
+## Making a /for/ page
+
+1. Copy `tools/for-accounts.example.json` to `tools/for-accounts.json` and add one entry per
+   prospect. `.gitignore` keeps that file out of the repo, because it names prospects.
+2. Run `python -X utf8 tools/make_for_page.py tools/for-accounts.json [slug ...]`. On Windows
+   `-X utf8` is needed, or Hindi text crashes it.
+3. It writes `for/<slug>-<code>/index.html` and prints the URL. The random four-character code
+   stops people guessing other pages. Send the URL with a `?src=` tag.
+4. A `/for/` page has to be committed to go live, which also makes it readable on GitHub. Read
+   it before committing, and keep anything said in confidence off it.
+
+`proof` picks the case the page links to: `whatsapp`, `qcom` or `labelling`.
+
+## History
+
+From the commit messages. Alakh made every change up to 26 Nov 2026.
+
+| Date | Change |
+|---|---|
+| 7 Nov 2026 | `/work/` case pages and `/partners/` added, noindex and unlinked (`eddda74`) |
+| 7 Nov 2026 | Partners: the fixed 10% referral fee became a fee agreed per project, with no percentage quoted (`e76302b`, `55f3cca`) |
+| 7 Nov 2026 | Status labels: labelling tool "Live in data capture", phone agent "Live" (`9d5c3f5`) |
+| 7 Nov 2026 | OpenAI Partner Network membership added, toned down to a headline and one line, then framed as a credential with "frontier stack, any model" (`bfa3c24` to `e0b189a`) |
+| 7 Nov 2026 | "India and abroad", "recent builds" in place of "four in 2026", WhatsApp multimedia, tech stack hidden (`5888c68`, also on the main site) |
+| 11 Nov 2026 | Partners: "your AI partner" in place of working under the partner's brand, and CRM implementers added (`8aeeac7`) |
+| 26 Nov 2026 | Purchase agent replay: offers as photos, Excel and PDF, and chats in English and in Hindi mixed with English (`4fa7536`) |
+| 1 Dec 2026 | `work.js`: the `?src=` tag goes into WhatsApp messages too, and the email asks how they heard about us |
