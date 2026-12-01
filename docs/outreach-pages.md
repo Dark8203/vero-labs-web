@@ -1,13 +1,15 @@
-# Outreach pages
+# Work, partners and outreach pages
 
-Written 1 Dec 2026. Until now these pages were recorded only in commit messages. This file keeps
-their rules and history in one place. `_config.yml` keeps `docs/` off vero.co.in, but the GitHub
-repo is public, so never put prospect names here.
+Written 1 Dec 2026, updated 2 Dec 2026. Until 1 Dec these pages were recorded only in commit
+messages. This file keeps their rules and history in one place. `_config.yml` keeps `docs/` off
+vero.co.in, but the GitHub repo is public, so never put prospect names here.
 
 ## The pages
 
-Every page here is `noindex, nofollow`, left out of `sitemap.xml` and `llms.txt`, and not linked
-from home, `/demo` or the 404 page. They use `work/work.css`, `work/work.js` and absolute paths.
+Since 2 Dec 2026, `/work/` (the case studies) and `/partners/` are public. They are indexed, listed
+in `sitemap.xml` and `llms.txt`, and linked from the home page's Work section and the footers of
+home and `/demo`. The `/for/` pages stay hidden: `noindex`, out of the sitemap and `llms.txt`, and
+unlinked. All of them use `work/work.css`, `work/work.js` and absolute paths.
 
 | URL | What it's for |
 |---|---|
@@ -20,8 +22,10 @@ from home, `/demo` or the 404 page. They use `work/work.css`, `work/work.js` and
 
 ## Copy rules
 
-The owners approved looser rules for these pages (confirmed 9 Nov 2026). Copy that relies on
-them stays here and never moves to home, `/demo` or the 404 page.
+The owners approved looser rules for these pages (confirmed 9 Nov 2026, and kept when `/work/`
+and `/partners/` went public on 2 Dec 2026). Clients have agreed to anonymous industry
+descriptions, so those are allowed anywhere on the site, home included. Everything else in the
+looser rules stays on these pages and never moves to home, `/demo` or the 404 page.
 
 - Allowed here: build times ("about a week"), free offers (a prototype, a one-week trial),
   status labels ("Live", "Live in data capture"), and client descriptions such as "Listed IT
@@ -76,3 +80,4 @@ From the commit messages. Alakh made every change up to 26 Nov 2026.
 | 11 Nov 2026 | Partners: "your AI partner" in place of working under the partner's brand, and CRM implementers added (`8aeeac7`) |
 | 26 Nov 2026 | Purchase agent replay: offers as photos, Excel and PDF, and chats in English and in Hindi mixed with English (`4fa7536`) |
 | 1 Dec 2026 | `work.js`: the `?src=` tag goes into WhatsApp messages too, and the email asks how they heard about us |
+| 2 Dec 2026 | `/work/` and `/partners/` made public: noindex removed, added to `sitemap.xml` and `llms.txt`, linked from the home Work section (one link per case and "See all case studies") and the home and `/demo` footers. Copy unchanged |

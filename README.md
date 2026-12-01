@@ -9,7 +9,8 @@ and this README off the public site.
 
 Hand-written static site: no framework, no build step, no bundler. The main site (home and
 /demo) uses relative paths, so it works unchanged at a GitHub Pages project site, a user site,
-or a custom domain. The unlisted outreach pages use absolute paths and assume vero.co.in.
+or a custom domain. The `work/`, `partners/` and `for/` pages use absolute paths and assume
+vero.co.in.
 
 ## Structure
 
@@ -20,8 +21,8 @@ or a custom domain. The unlisted outreach pages use absolute paths and assume ve
 ├── 404.html            # not-found page (absolute paths, because it serves at any URL)
 ├── styles.css          # design tokens + components + responsive + motion states
 ├── main.js             # progressive enhancement: sticky bar, reveals, schematic draw-in
-├── work/               # unlisted case pages with replays on dummy data, plus work.css and work.js
-├── partners/           # unlisted page for ERP and CRM implementers, CAs and agencies
+├── work/               # case studies with replays on dummy data, plus work.css and work.js
+├── partners/           # page for ERP and CRM implementers, CAs and agencies
 ├── for/_template.html  # template for unlisted per-conversation pages
 ├── robots.txt, sitemap.xml, llms.txt   # for search engines and AI assistants
 ├── <key>.txt           # IndexNow key file
@@ -37,8 +38,9 @@ or a custom domain. The unlisted outreach pages use absolute paths and assume ve
     └── audio/          # call clips (see "Dropping in the media assets")
 ```
 
-The `work/`, `partners/` and `for/` pages are noindex, out of the sitemap and not linked from
-the main site. Their rules and history are in `docs/outreach-pages.md`.
+`work/` and `partners/` are public and linked from the home page. The `for/` pages are noindex,
+out of the sitemap and not linked from anywhere. Rules and history for all three are in
+`docs/outreach-pages.md`.
 
 ## Dropping in the media assets
 

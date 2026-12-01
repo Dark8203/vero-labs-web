@@ -28,3 +28,8 @@ These are examples. We are not tied to one industry or one kind of system.
 
 - [Home](https://vero.co.in/): what we have built, how we work, FAQ and contact
 - [Demo](https://vero.co.in/demo/): a recorded walkthrough of a phone agent, with measured latency
+- [Case studies](https://vero.co.in/work/): recent builds, each with a working replay on dummy data
+- [WhatsApp purchase agent](https://vero.co.in/work/whatsapp-purchase-agent/): an AI agent that handles traders' laptop offers on WhatsApp for a listed IT hardware refurbisher
+- [Blinkit rank and ad tracker](https://vero.co.in/work/quick-commerce-rank-tracker/): where a regional food brand's products and ads sit on Blinkit, every 10 minutes
+- [QC photo labelling](https://vero.co.in/work/qc-photo-labelling/): a labelling tool that turns quality-check photos into training data for a vision AI
+- [Partners](https://vero.co.in/partners/): for ERP and CRM implementers, CAs and agencies who want to refer a client or build AI for their clients with us
