@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Tag Manager, with consent defaults first -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH']});
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
+  (function () { try { var c = localStorage.getItem('vero_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', {analytics_storage: c}); } catch (e) {} })();
+  (function () { try { var u = new URL(location.href), s = (u.searchParams.get('src') || '').toLowerCase(); var M = {li: ['linkedin', 'social'], x: ['x', 'social'], pr: ['press', 'referral'], em: ['outreach', 'email'], wa: ['whatsapp', 'social'], d2ci: ['d2c-insider', 'referral']}; if (M[s] && !u.searchParams.get('utm_source')) { u.searchParams.set('utm_source', M[s][0]); u.searchParams.set('utm_medium', M[s][1]); u.searchParams.set('utm_campaign', 'outreach'); history.replaceState(null, '', u.toString()); } } catch (e) {} })();
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDGPLZ63"></script>
+<script src="/consent.js" defer></script>
+<title>AI phone agent that qualifies real-estate leads · Vero Labs</title>
+<meta name="description" content="An AI phone agent that calls every new real-estate lead in English or Hindi, qualifies it, books site visits and writes the answers into Salesforce.">
+<link rel="canonical" href="https://vero.co.in/work/real-estate-lead-qualification/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI phone agent that qualifies real-estate leads">
+<meta property="og:description" content="Every warm lead called within minutes, qualified in English or Hindi, with the answers in the CRM before a salesperson picks up.">
+<meta property="og:url" content="https://vero.co.in/work/real-estate-lead-qualification/">
+<meta property="og:image" content="https://vero.co.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="../work.css">
+<script src="../work.js" defer></script>
+<style>
+  .strip { list-style: none; margin: 0; padding: .9rem 1rem 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .35rem; }
+  .strip button { width: 100%; padding: .45rem .1rem .1rem; border: 0; border-top: 3px solid var(--rule); background: none; font: 500 .68rem/1.25 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); text-align: left; cursor: pointer; }
+  .strip li.done button { border-top-color: var(--ink); color: var(--ink-2); }
+  .strip li.cur button { border-top-color: var(--accent); color: var(--ink); }
+  .strip button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 760px) { .strip { grid-template-columns: repeat(6, 7rem); overflow-x: auto; padding-bottom: .3rem; } }
+  .strip-now { margin: 0; padding: .4rem 1rem 0; font: 400 .82rem/1.4 var(--sans); color: var(--ink-2); }
+  .strip-now b { color: var(--ink); font-weight: 600; }
+  .console { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 860px) { .console { grid-template-columns: 1fr; } }
+  .callpanel { border: 1px solid var(--ink); background: var(--paper); min-width: 0; }
+  .callbar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .55rem .75rem; background: var(--ink); color: var(--paper); font: 500 .78rem/1.3 var(--mono); }
+  .callbar .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--ink-3); }
+  .callbar .dot.on { background: #2E6B3A; }
+  .callbar .timer { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .lanes { position: relative; padding: .6rem .75rem 0 4.6rem; }
+  .lanes svg { display: block; width: 100%; height: 7.5rem; cursor: pointer; }
+  .lanes .lab { position: absolute; left: .75rem; font: 500 .66rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+  .lanes .lab.a { top: 2.1rem; } .lanes .lab.c { top: 5.9rem; }
+  .meters { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; padding: .5rem .75rem; border-top: 1px solid var(--rule); font: 500 .7rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+  .meter { display: inline-flex; align-items: center; gap: .4rem; }
+  .meter i { display: inline-flex; align-items: flex-end; gap: 2px; height: .9rem; }
+  .meter i span { width: 3px; height: 15%; background: var(--rule); }
+  .meter.on { color: var(--ink); } .meter.a.on i span { background: #171715; } .meter.c.on i span { background: #D19B3E; }
+  .cap { padding: .8rem .75rem 1rem; border-top: 1px solid var(--rule); min-height: 7.5rem; }
+  .cap .who { margin: 0 0 .35rem; font: 500 .68rem/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+  .cap .who b { color: var(--ink); font-weight: 500; }
+  .cap .words { margin: 0; font: 400 1.25rem/1.4 var(--serif); color: var(--ink-3); }
+  .cap .words .said { color: var(--ink); }
+  .callctl { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 .75rem .75rem; }
+  .rec { border: 1px solid var(--ink); background: var(--paper); min-width: 0; }
+  .rec .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .75rem; padding: .5rem .75rem; border-bottom: 1px solid var(--ink); font: 500 .72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  .rec table td:first-child { color: var(--ink-2); width: 8.5rem; white-space: nowrap; }
+  .rec td.miss { color: var(--ink-3); font-style: italic; }
+  .rec td.flash { animation: recflash 1.6s ease-out; }
+  @keyframes recflash { from { background: var(--accent-soft); } to { background: transparent; } }
+  .status { display: inline-block; padding: .2rem .4rem; font: 500 .7rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; border: 1px solid currentColor; }
+  .status.won { color: var(--ok); } .status.work { color: var(--accent); }
+  .now { padding: .6rem .75rem; border-top: 1px solid var(--rule); font: 400 .82rem/1.45 var(--sans); color: var(--ink-2); min-height: 3.6rem; }
+  .now b { color: var(--ink); font-weight: 600; }
+  .tscript { margin-top: .75rem; font: 400 .9rem/1.5 var(--sans); }
+  .tscript summary { cursor: pointer; font: 500 .72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+  .tscript ol { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .35rem; }
+  .tscript time { font: 400 .72rem/1 var(--mono); color: var(--ink-3); margin-right: .5rem; }
+  .tscript b { font: 500 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-right: .4rem; }
+  .video { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--ink); background: var(--paper-2); }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  pre.payload { margin: 0; padding: .9rem 1rem; overflow-x: auto; font: 400 .78rem/1.5 var(--mono); background: var(--paper-2); border: 1px solid var(--rule); }
+  @media (prefers-reduced-motion: reduce) { .rec td.flash { animation: none; } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"AI phone agent that qualifies real-estate leads","about":"AI voice agent for lead qualification","author":{"@type":"Organization","name":"Vero Labs","url":"https://vero.co.in/"},"publisher":{"@id":"https://vero.co.in/#organization"},"url":"https://vero.co.in/work/real-estate-lead-qualification/"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vero.co.in/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://vero.co.in/work/"},{"@type":"ListItem","position":3,"name":"Real-estate lead qualification","item":"https://vero.co.in/work/real-estate-lead-qualification/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="mast-top"><a class="logo" href="/">VERO LABS</a><span class="mast-desc">AI Studio · AI Services · Bangalore, India</span></div>
+  <div class="mast-meta"><span>No. 02 · Field Report · Selected work</span>
+    <nav aria-label="Contents"><a href="/">Home</a><a href="/work/" aria-current="page">Case studies</a><a href="/partners/">Partners</a><a href="/#method">Process</a><a href="/#faq">FAQ</a><a href="/#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="head">
+    <p class="kicker"><b>D</b>Selected work · Phone agent</p>
+    <h1>A phone agent that calls every new lead and qualifies it before sales picks up</h1>
+    <p class="lede">Built for a real-estate developer whose warm leads arrive in bursts from ads and landing pages. The agent calls each one within minutes, talks in English or Hindi, asks the qualifying questions, books a site visit when the lead is ready and puts every answer into Salesforce. Salespeople start their day with qualified leads, not a list to dial.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Client</dt><dd>Real estate developer, India</dd></div>
+    <div><dt>Status</dt><dd><span class="chip live">Live in production</span></dd></div>
+    <div><dt>Languages</dt><dd>English and Hindi, on the same call</dd></div>
+    <div><dt>Into the CRM</dt><dd>About 50 fields in 14 blocks per call, to Salesforce</dd></div>
+  </dl>
+
+  <section class="exhibit" aria-labelledby="ex-a">
+    <header><span id="ex-a">Exhibit A · One call, unedited: the agent and a student</span></header>
+    <ol class="strip" id="strip" aria-label="Where the call is"></ol>
+    <p class="strip-now" id="strip-now"></p>
+    <div class="stage console">
+      <div class="callpanel">
+        <div class="callbar"><span class="dot" id="dot"></span><span id="state">Inbound call · study-abroad enquiry</span><span class="timer" id="timer">00:00 / 04:16</span></div>
+        <div class="lanes">
+          <span class="lab a">Agent</span><span class="lab c">Student</span>
+          <svg id="lanes" viewBox="0 0 1000 120" preserveAspectRatio="none" role="img" aria-label="Who speaks across the call: the agent on the top lane, the student on the bottom lane. Click to jump to a moment."></svg>
+        </div>
+        <div class="meters"><span class="meter a" id="m-a">Agent <i></i></span><span class="meter c" id="m-c">Student <i></i></span></div>
+        <div class="cap"><p class="who" id="cap-who">Press play to listen</p><p class="words" id="cap-words">The real audio plays here, with each speaker's voice drawn on the timeline as it happens.</p></div>
+        <div class="callctl"><button class="btn primary" type="button" id="play">Play the call</button><button class="btn" type="button" id="back">Back 10 s</button><button class="btn" type="button" id="fwd">Forward 10 s</button></div>
+      </div>
+      <div class="rec">
+        <div class="bar"><span>CRM · enquiry record</span><span>Enquiry #2041</span></div>
+        <div class="tbl-wrap" style="border:0"><table><tbody id="rec"></tbody></table></div>
+        <div class="now" id="now">Each answer lands in the record at the moment it is said.</div>
+      </div>
+    </div>
+    <audio id="aud" preload="metadata" src="../../assets/audio/raw-call-01.aac"></audio>
+  </section>
+  <p class="caption">The real recording, start to finish and nothing cut, from another agent built on the same voice engine: a study-abroad intake line, with one of our team playing the student. Who speaks, when and how loudly is drawn from the recording itself; the words are a transcript of it. Nothing plays until you press play.</p>
+  <details class="tscript"><summary>Read the full transcript</summary><ol><li><time>00:00</time><b>Student</b>Hello?</li><li><time>00:03</time><b>Agent</b>Hi, yes, I'm here. Are you calling about studying abroad?</li><li><time>00:06</time><b>Student</b>Yes.</li><li><time>00:09</time><b>Agent</b>Of course. Can I start with your name?</li><li><time>00:12</time><b>Student</b>Vishal.</li><li><time>00:15</time><b>Agent</b>Thanks, Vishal. I'll get these details to our senior counsellor, Arjun, who will actually take your case. Which country are you looking at, or are you still deciding?</li><li><time>00:25</time><b>Student</b>I'm still deciding between Japan, Australia and the US.</li><li><time>00:33</time><b>Agent</b>Right, let me flag that for Arjun. And what are you planning to study?</li><li><time>00:38</time><b>Student</b>I'm planning on doing a master's in computer science, with a specialisation in AI.</li><li><time>00:46</time><b>Agent</b>Got it. And what are you studying at the moment, or what did you last finish?</li><li><time>00:51</time><b>Student</b>I graduated in B.Tech with computer science.</li><li><time>00:57</time><b>Agent</b>Thanks. Which intake are you aiming for, September or January?</li><li><time>01:01</time><b>Student</b>I'm aiming for January currently, because September is kind of late for me now.</li><li><time>01:08</time><b>Agent</b>Okay, January intake then. Have you taken IELTS or PTE yet, or is that still to come?</li><li><time>01:15</time><b>Student</b>Yes, I have taken them, but I'm not quite satisfied with my score right now. So I was thinking of retaking the exam. What do you suggest?</li><li><time>01:28</time><b>Agent</b>I understand that can be frustrating. I'd rather not guess on scores or retakes. Arjun will go through it properly with you. Have you taken IELTS or PTE already, and which one?</li><li><time>01:39</time><b>Student</b>I've taken IELTS.</li><li><time>01:42</time><b>Agent</b>Right, got it. Do you have a passport already, or is that still to sort out?</li><li><time>01:49</time><b>Student</b>Yes, my passport is ready.</li><li><time>01:54</time><b>Agent</b>Great. Are you looking at self-funding, or would a loan be part of the plan? Only so Arjun knows which options to have ready.</li><li><time>02:04</time><b>Student</b>Self-funding would not be possible. I would like to avail a loan for studying abroad.</li><li><time>02:11</time><b>Agent</b>Of course, that's one for him anyway. Have you applied anywhere yet, or spoken to another agency about this?</li><li><time>02:20</time><b>Student</b>No, no. This is my first call.</li><li><time>02:25</time><b>Agent</b>Alright. And which city are you calling from?</li><li><time>02:30</time><b>Student</b>Currently I reside in Bangalore.</li><li><time>02:35</time><b>Agent</b>Right, that's everything I need. Let me get you a session with Arjun. I'll write this up first so he isn't starting from scratch. You can do tomorrow morning or evening, which suits you better?</li><li><time>02:47</time><b>Student</b>Tomorrow evening works.</li><li><time>02:51</time><b>Agent</b>Lovely. So that's tomorrow evening with Arjun for your session. Would it be six in the evening or half six?</li><li><time>02:58</time><b>Student</b>Does seven p.m. work?</li><li><time>03:03</time><b>Agent</b>Yes, seven in the evening works. So that's Thursday the 13th at seven in the evening with Arjun for your session.</li><li><time>03:10</time><b>Agent</b>Just so you know, the first... Great. And is the number you're calling from on WhatsApp too? I'll send the confirmation there.</li><li><time>03:21</time><b>Student</b>Yes, this is the same number that's on WhatsApp.</li><li><time>03:26</time><b>Agent</b>Good. That's the easy version.</li><li><time>03:29</time><b>Student</b>I have a question.</li><li><time>03:33</time><b>Agent</b>Sure. What would you like to know?</li><li><time>03:36</time><b>Student</b>Like you mentioned, I'll be having a session with Arjun. So do I have to prepare something before the session, and what would that session be about?</li><li><time>03:47</time><b>Agent</b>Just so you know, the first session is free and runs about 30 minutes. Bring your mark sheets and your test score if you have one. Arjun will go through your profile and suggest a shortlist, plus your January timeline. Anything else you'd like to know?</li><li><time>04:06</time><b>Student</b>No.</li><li><time>04:09</time><b>Agent</b>Right. Thanks, Vishal.</li><li><time>04:11</time><b>Student</b>Thank you.</li><li><time>04:14</time><b>Agent</b>All set.</li></ol></details>
+
+  <div style="height:1.5rem"></div>
+
+  <section class="exhibit" aria-labelledby="ex-b">
+    <header><span id="ex-b">Exhibit B · Recorded walkthrough</span></header>
+    <div class="stage">
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/E92rkpvyChk?rel=0" title="Recorded walkthrough of a Vero Labs phone agent" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+  <p class="caption">Live test calls with our engineer as the lead. The <a href="/demo/">full demo</a> has the call flow and the latency table.</p>
+
+  <div style="height:1.5rem"></div>
+
+  <section class="sec">
+    <div class="label">The problem</div>
+    <div class="body">
+      <p>Real-estate enquiries come in waves after a campaign goes live. A lead is most interested in the first few minutes, but a calling team can't ring everyone at once, so the hottest leads wait and cool off.</p>
+      <p>And the first call is always the same handful of questions: still interested, budget, timeline, own use or investment, loan or self-funded, ready to visit. Repeating them all day wears callers down, and the answers end up half-written in the CRM.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="label">What we built</div>
+    <div class="body">
+      <ul>
+        <li><b>Calls within minutes.</b> New leads flow in from Salesforce, and the agent calls each one straight away.</li>
+        <li><b>Talks like a person.</b> English or Hindi, switching as the lead does, with natural pauses and interruptions handled.</li>
+        <li><b>Asks every qualifying question.</b> In a natural order, picking up answers the lead gives early.</li>
+        <li><b>Books the visit.</b> When the lead is ready, it agrees a slot for a site visit.</li>
+        <li><b>Fills the CRM.</b> About 50 structured fields across 14 blocks per call, pushed to Salesforce as the call ends.</li>
+        <li><b>Hands over cleanly.</b> Questions it can't answer go to a salesperson, who sees the full call before calling back.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="label">How we made it reliable</div>
+    <div class="body">
+      <ul>
+        <li><b>Consistent answers.</b> Project questions are answered from a fixed fact sheet for each call, so two leads asking the same thing hear the same answer.</li>
+        <li><b>Picks up after a dropped call.</b> The agent calls back, skips what was already answered and carries on.</li>
+        <li><b>No lost leads.</b> Answers go to the CRM the moment a call ends; if that push fails, a backup check collects them. In testing the backup fired during a brief link failure, and no lead data was lost.</li>
+        <li><b>Lets the caller interrupt.</b> When the lead starts talking, the agent stops and listens.</li>
+        <li><b>Knows its limits.</b> It qualifies and books. It doesn't negotiate, and when it doesn't know, it says a person will follow up rather than make something up.</li>
+        <li><b>Handles silence.</b> After ten seconds of quiet it checks the lead is still there, then resumes exactly where it left off.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="exhibit" aria-labelledby="ex-c">
+    <header><span id="ex-c">Exhibit C · Where the time goes, measured on deployed calls</span></header>
+    <div class="stage">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Step</th><th>Measured</th></tr></thead>
+        <tbody>
+          <tr><td>Time to first audio</td><td>44 to 77 ms</td></tr>
+          <tr><td>Speech-to-text, per utterance</td><td>17 to 50 ms</td></tr>
+          <tr><td>LLM first token</td><td>1.0 to 1.7 s, the slowest step</td></tr>
+          <tr><td>Text-to-speech first token</td><td>350 to 1000 ms</td></tr>
+          <tr><td>Perceived turn, steady state</td><td>About 1.5 to 2.5 s</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+  <p class="caption">The model's thinking is the slowest step, so the agent fills the pause the way a person would. Barge-in is native, with endpointing tuned to 100 ms.</p>
+
+  <div style="height:1.5rem"></div>
+
+  <section class="exhibit" aria-labelledby="ex-d">
+    <header><span id="ex-d">Exhibit D · Post-call payload, excerpt (test data)</span></header>
+    <div class="stage">
+<pre class="payload">{
+  "lead_score": "[redacted]",
+  "category": "hot",
+  "qualification": {
+    "still_interested": true,
+    "budget": "[redacted, updated mid-call]",
+    "timeline": "[redacted]",
+    "purpose": "own_use",
+    "funding": "home_loan"
+  },
+  "site_visit": { "booked": true, "slot": "[redacted]" },
+  "concerns": ["possession_timing"],
+  "language": "hindi"
+}</pre>
+    </div>
+  </section>
+  <p class="caption">Pushed to Salesforce in real time, with a polling fallback through the middleware.</p>
+
+  <div style="height:1.5rem"></div>
+
+  <section class="sec">
+    <div class="label">Where it fits your business</div>
+    <div class="body">
+      <p>Any team that calls every new enquiry with the same first questions: property sales, admissions, insurance, car dealerships, B2B demos. The agent makes the first call, qualifies, books the next step and fills your CRM; your people take the leads that are ready.</p>
+      <p>More on <a href="/ai-agents/">AI agents for WhatsApp and phone</a>.</p>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="kicker">Have leads waiting for a call?</p>
+    <h2>Tell us where your leads come from and what your first call asks.</h2>
+    <p>We'll reply with how the agent would run that call and what a first working version would look like.</p>
+    <div class="controls"><a class="btn primary" data-contact="email" data-topic="A phone agent" href="/#contact">Email us</a><a class="btn" data-contact="whatsapp" data-topic="A phone agent" href="/#contact">WhatsApp us</a><a class="btn" href="/work/">All case studies</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Vero Labs · Custom AI development studio, Bengaluru · OpenAI Partner Network member</span>
+  <span><a href="/">vero.co.in</a> · <a href="/work/">Case studies</a> · <a href="/ai-agents/">AI agents</a> · <a href="/#contact">Contact</a> · <a href="/privacy/">Privacy</a></span>
+</footer>
+
+<script type="application/json" id="call-data">{"dur":256.77,"bin":0.5,"turns":[{"s":"c","a":0.15,"b":1.0,"t":"Hello?","check":true},{"s":"a","a":3.5,"b":6.0,"t":"Hi, yes, I'm here. Are you calling about studying abroad?","check":false},{"s":"c","a":6.6,"b":6.8,"t":"Yes.","check":false},{"s":"a","a":9.25,"b":10.8,"t":"Of course. Can I start with your name?","check":false},{"s":"c","a":12.1,"b":12.65,"t":"Vishal.","check":false},{"s":"a","a":15.8,"b":24.35,"t":"Thanks, Vishal. I'll get these details to our senior counsellor, Arjun, who will actually take your case. Which country are you looking at, or are you still deciding?","check":false},{"s":"c","a":25.8,"b":29.55,"t":"I'm still deciding between Japan, Australia and the US.","check":false},{"s":"a","a":33.2,"b":36.35,"t":"Right, let me flag that for Arjun. And what are you planning to study?","check":false},{"s":"c","a":38.35,"b":43.7,"t":"I'm planning on doing a master's in computer science, with a specialisation in AI.","check":false},{"s":"a","a":46.9,"b":49.95,"t":"Got it. And what are you studying at the moment, or what did you last finish?","check":false},{"s":"c","a":51.35,"b":54.9,"t":"I graduated in B.Tech with computer science.","check":true},{"s":"a","a":57.65,"b":60.3,"t":"Thanks. Which intake are you aiming for, September or January?","check":false},{"s":"c","a":61.55,"b":66.55,"t":"I'm aiming for January currently, because September is kind of late for me now.","check":false},{"s":"a","a":68.3,"b":73.7,"t":"Okay, January intake then. Have you taken IELTS or PTE yet, or is that still to come?","check":false},{"s":"c","a":75.55,"b":84.65,"t":"Yes, I have taken them, but I'm not quite satisfied with my score right now. So I was thinking of retaking the exam. What do you suggest?","check":false},{"s":"a","a":88.1,"b":98.25,"t":"I understand that can be frustrating. I'd rather not guess on scores or retakes. Arjun will go through it properly with you. Have you taken IELTS or PTE already, and which one?","check":false},{"s":"c","a":99.25,"b":100.25,"t":"I've taken IELTS.","check":false},{"s":"a","a":102.9,"b":108.6,"t":"Right, got it. Do you have a passport already, or is that still to sort out?","check":false},{"s":"c","a":109.5,"b":111.2,"t":"Yes, my passport is ready.","check":false},{"s":"a","a":114.3,"b":122.4,"t":"Great. Are you looking at self-funding, or would a loan be part of the plan? Only so Arjun knows which options to have ready.","check":false},{"s":"c","a":124.5,"b":131.6,"t":"Self-funding would not be possible. I would like to avail a loan for studying abroad.","check":false},{"s":"a","a":131.2,"b":140.55,"t":"Of course, that's one for him anyway. Have you applied anywhere yet, or spoken to another agency about this?","check":false},{"s":"c","a":140.5,"b":142.95,"t":"No, no. This is my first call.","check":false},{"s":"a","a":145.8,"b":148.0,"t":"Alright. And which city are you calling from?","check":false},{"s":"c","a":150.3,"b":151.95,"t":"Currently I reside in Bangalore.","check":false},{"s":"a","a":155.5,"b":165.0,"t":"Right, that's everything I need. Let me get you a session with Arjun. I'll write this up first so he isn't starting from scratch. You can do tomorrow morning or evening, which suits you better?","check":false},{"s":"c","a":167.0,"b":167.85,"t":"Tomorrow evening works.","check":true},{"s":"a","a":171.0,"b":176.55,"t":"Lovely. So that's tomorrow evening with Arjun for your session. Would it be six in the evening or half six?","check":false},{"s":"c","a":178.4,"b":180.35,"t":"Does seven p.m. work?","check":true},{"s":"a","a":183.5,"b":189.9,"t":"Yes, seven in the evening works. So that's Thursday the 13th at seven in the evening with Arjun for your session.","check":false},{"s":"a","a":190.75,"b":199.3,"t":"Just so you know, the first... Great. And is the number you're calling from on WhatsApp too? I'll send the confirmation there.","check":true},{"s":"c","a":201.85,"b":204.55,"t":"Yes, this is the same number that's on WhatsApp.","check":false},{"s":"a","a":206.5,"b":208.4,"t":"Good. That's the easy version.","check":true},{"s":"c","a":209.5,"b":211.0,"t":"I have a question.","check":false},{"s":"a","a":213.9,"b":215.4,"t":"Sure. What would you like to know?","check":false},{"s":"c","a":216.15,"b":227.9,"t":"Like you mentioned, I'll be having a session with Arjun. So do I have to prepare something before the session, and what would that session be about?","check":false},{"s":"a","a":227.5,"b":244.85,"t":"Just so you know, the first session is free and runs about 30 minutes. Bring your mark sheets and your test score if you have one. Arjun will go through your profile and suggest a shortlist, plus your January timeline. Anything else you'd like to know?","check":false},{"s":"c","a":246.05,"b":246.7,"t":"No.","check":false},{"s":"a","a":249.95,"b":250.85,"t":"Right. Thanks, Vishal.","check":false},{"s":"c","a":251.4,"b":251.65,"t":"Thank you.","check":false},{"s":"a","a":254.7,"b":255.05,"t":"All set.","check":false}],"gaps":[{"at":1.0,"g":2.5},{"at":6.8,"g":2.5},{"at":12.65,"g":3.2},{"at":29.55,"g":3.7},{"at":43.7,"g":3.2},{"at":54.9,"g":2.8},{"at":66.55,"g":1.8},{"at":84.65,"g":3.4},{"at":100.25,"g":2.7},{"at":111.2,"g":3.1},{"at":142.95,"g":2.9},{"at":151.95,"g":3.6},{"at":167.85,"g":3.2},{"at":180.35,"g":3.2},{"at":204.55,"g":1.9},{"at":211.0,"g":2.9},{"at":246.7,"g":3.2},{"at":251.65,"g":3.0}],"bars":[[0.17,"c"],[0.58,"c"],[0.01,""],[0.0,""],[0.01,""],[0.0,""],[0.0,""],[1.0,"a"],[0.81,"a"],[1.0,"a"],[0.84,"a"],[0.71,"a"],[0.03,""],[0.88,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.91,"a"],[0.92,"a"],[0.96,"a"],[0.8,"a"],[0.02,""],[0.0,""],[1.0,"c"],[0.81,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.84,"a"],[0.6,"a"],[0.72,"a"],[0.63,"a"],[0.6,"a"],[0.87,"a"],[0.55,"a"],[0.96,"a"],[0.84,"a"],[0.63,"a"],[0.69,"a"],[0.0,"a"],[0.96,"a"],[0.62,"a"],[0.6,"a"],[0.6,"a"],[0.79,"a"],[0.71,"a"],[0.0,""],[0.02,""],[0.24,"c"],[0.81,"c"],[0.56,"c"],[0.65,"c"],[0.45,"c"],[0.56,"c"],[0.57,"c"],[0.53,"c"],[0.17,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.86,"a"],[0.98,"a"],[0.72,"a"],[0.5,"a"],[0.91,"a"],[0.94,"a"],[0.73,"a"],[0.08,""],[0.0,""],[0.0,""],[0.5,"c"],[0.57,"c"],[0.56,"c"],[0.61,"c"],[0.52,"c"],[0.46,"c"],[0.42,"c"],[0.37,"c"],[0.39,"c"],[0.46,"c"],[0.23,"c"],[0.22,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.07,""],[0.94,"a"],[1.0,"a"],[0.95,"a"],[1.0,"a"],[1.0,"a"],[1.0,"a"],[0.8,"a"],[0.0,""],[0.23,""],[0.76,"c"],[0.64,"c"],[0.71,"c"],[0.49,"c"],[0.4,"c"],[0.82,"c"],[0.57,"c"],[0.38,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.84,"a"],[0.73,"a"],[0.77,"a"],[0.72,"a"],[0.75,"a"],[0.6,"a"],[0.0,""],[0.02,""],[0.43,"c"],[0.76,"c"],[0.69,"c"],[0.77,"c"],[0.69,"c"],[0.61,"c"],[0.61,"c"],[0.64,"c"],[0.57,"c"],[0.52,"c"],[0.28,"c"],[0.0,""],[0.0,""],[0.0,"a"],[0.0,"a"],[0.96,"a"],[0.8,"a"],[0.86,"a"],[0.7,"a"],[0.71,"a"],[0.73,"a"],[0.85,"a"],[0.73,"a"],[0.84,"a"],[0.36,"a"],[0.0,""],[0.01,""],[0.0,""],[0.93,"c"],[0.64,"c"],[0.52,"c"],[0.79,"c"],[0.52,"c"],[0.56,"c"],[0.52,"c"],[0.46,"c"],[0.56,"c"],[0.62,"c"],[0.39,"c"],[0.65,"c"],[0.58,"c"],[0.74,"c"],[0.31,"c"],[0.0,"c"],[0.54,"c"],[0.69,"c"],[0.38,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.93,"a"],[0.85,"a"],[0.9,"a"],[0.98,"a"],[0.71,"a"],[1.0,"a"],[0.9,"a"],[0.71,"a"],[0.68,"a"],[0.67,"a"],[0.73,"a"],[0.78,"a"],[1.0,"a"],[0.68,"a"],[0.21,"a"],[0.87,"a"],[0.92,"a"],[0.7,"a"],[0.65,"a"],[1.0,"a"],[0.17,"a"],[0.0,""],[0.61,"c"],[0.51,"c"],[0.24,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.49,"a"],[1.0,"a"],[1.0,"a"],[0.84,"a"],[0.0,"a"],[0.0,"a"],[0.68,"a"],[1.0,"a"],[0.86,"a"],[0.93,"a"],[1.0,"a"],[0.87,"a"],[0.23,"a"],[0.0,""],[1.0,"c"],[0.52,"c"],[0.72,"c"],[0.44,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[1.0,"a"],[0.46,"a"],[1.0,"a"],[0.67,"a"],[0.49,"a"],[0.89,"a"],[0.92,"a"],[0.49,"a"],[0.79,"a"],[1.0,"a"],[0.5,"a"],[0.26,"a"],[1.0,"a"],[0.81,"a"],[0.65,"a"],[0.9,"a"],[0.69,"a"],[0.0,""],[0.0,""],[0.0,""],[0.31,""],[0.57,"c"],[0.76,"c"],[0.56,"c"],[0.8,"c"],[0.74,"c"],[0.55,"c"],[0.61,"c"],[0.55,"c"],[0.52,"c"],[0.69,"c"],[0.54,"c"],[0.51,"c"],[0.58,"c"],[0.36,"a"],[0.27,"a"],[0.0,"a"],[0.0,"a"],[0.0,"a"],[0.0,"a"],[0.0,"a"],[0.56,"a"],[1.0,"a"],[1.0,"a"],[0.73,"a"],[0.83,"a"],[1.0,"a"],[0.75,"a"],[0.72,"a"],[0.89,"a"],[0.92,"a"],[0.78,"a"],[0.0,"a"],[1.0,"c"],[0.32,"c"],[0.72,"c"],[0.5,"c"],[0.35,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[1.0,"a"],[0.19,"a"],[1.0,"a"],[0.79,"a"],[1.0,"a"],[0.04,""],[0.0,""],[0.06,""],[0.0,""],[1.0,"c"],[0.83,"c"],[0.55,"c"],[0.53,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.06,""],[0.89,"a"],[0.79,"a"],[0.66,"a"],[1.0,"a"],[0.9,"a"],[0.9,"a"],[0.74,"a"],[0.78,"a"],[0.94,"a"],[0.81,"a"],[0.63,"a"],[1.0,"a"],[0.7,"a"],[0.15,"a"],[0.73,"a"],[0.92,"a"],[0.79,"a"],[0.77,"a"],[0.62,"a"],[0.01,""],[0.0,""],[0.04,""],[0.0,""],[0.82,"c"],[0.51,"c"],[0.01,""],[0.0,""],[0.0,""],[0.01,""],[0.0,""],[0.0,""],[1.0,"a"],[0.76,"a"],[1.0,"a"],[0.79,"a"],[0.73,"a"],[0.54,"a"],[0.63,"a"],[0.91,"a"],[1.0,"a"],[0.95,"a"],[1.0,"a"],[0.15,"a"],[0.0,""],[0.0,""],[0.76,"c"],[0.37,"c"],[1.0,"c"],[1.0,"c"],[0.52,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.97,"a"],[0.96,"a"],[0.81,"a"],[0.0,"a"],[0.86,"a"],[0.99,"a"],[0.92,"a"],[0.42,"a"],[1.0,"a"],[1.0,"a"],[0.74,"a"],[1.0,"a"],[0.57,"a"],[0.0,""],[0.81,"a"],[0.71,"a"],[0.73,"a"],[0.77,"a"],[0.0,"a"],[0.0,"a"],[0.0,"a"],[0.0,"a"],[1.0,"a"],[0.89,"a"],[0.77,"a"],[0.94,"a"],[0.92,"a"],[0.82,"a"],[0.96,"a"],[0.89,"a"],[0.84,"a"],[0.95,"a"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.99,"c"],[1.0,"c"],[0.44,"c"],[0.52,"c"],[0.52,"c"],[0.2,"c"],[0.09,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,"a"],[0.92,"a"],[1.0,"a"],[0.89,"a"],[0.0,""],[0.01,""],[0.8,"c"],[0.63,"c"],[0.91,"c"],[0.07,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.14,"a"],[1.0,"a"],[0.91,"a"],[0.89,"a"],[0.0,""],[0.76,"c"],[0.21,"c"],[0.74,"c"],[0.83,"c"],[0.79,"c"],[0.47,"c"],[0.51,"c"],[0.65,"c"],[0.52,"c"],[0.89,"c"],[0.15,"c"],[0.67,"c"],[0.75,"c"],[0.4,"c"],[0.78,"c"],[0.35,"c"],[0.8,"c"],[0.71,"c"],[0.69,"c"],[0.51,"c"],[0.67,"c"],[0.63,"c"],[0.45,"c"],[0.64,"a"],[0.01,"a"],[0.0,"a"],[0.0,"a"],[0.0,"a"],[0.0,"a"],[1.0,"a"],[0.71,"a"],[0.78,"a"],[0.77,"a"],[0.53,"a"],[0.74,"a"],[0.79,"a"],[0.99,"a"],[0.71,"a"],[0.9,"a"],[0.97,"a"],[0.81,"a"],[0.67,"a"],[0.88,"a"],[1.0,"a"],[0.99,"a"],[0.74,"a"],[0.68,"a"],[0.68,"a"],[0.84,"a"],[1.0,"a"],[0.86,"a"],[0.03,"a"],[0.98,"a"],[0.8,"a"],[0.71,"a"],[1.0,"a"],[0.94,"a"],[0.73,"a"],[0.0,""],[0.0,""],[0.61,"c"],[0.13,"c"],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.0,""],[0.61,"a"],[0.95,"a"],[0.72,"a"],[0.56,"c"],[0.27,"c"],[0.0,""],[0.0,""],[0.01,""],[0.0,""],[0.0,""],[1.0,"a"],[0.5,"a"],[0.0,""],[0.0,""],[0.0,""]],"fields":[[0.0,"Status",["On the call","work"]],[12.1,"Name","Vishal"],[25.5,"Countries","Japan, Australia or the US"],[37.9,"Course","Master's, computer science (AI)"],[51.4,"Studied","B.Tech, computer science"],[61.6,"Intake","January"],[75.2,"English test","Taken, may retake"],[98.8,"English test","IELTS, may retake"],[109.5,"Passport","Ready"],[124.9,"Funding","Education loan"],[140.5,"Other agencies","None, first call"],[150.2,"City","Bangalore"],[155.4,"Status",["Qualified","won"]],[183.4,"Session","Thu 13th, 7 PM, with Arjun"],[183.4,"Status",["Session booked","won"]],[201.75,"WhatsApp","Same number, confirmation sent"],[216.4,"Notes","Asked what to bring to the session"],[249.6,"Status",["Handed to counsellor","won"]]],"stages":[["in","Call in",0.0],["qual","Qualifying",15.5],["book","Session booked",155.4],["conf","WhatsApp confirmation",194.8],["ask","Student's question",209.2],["hand","Handed to counsellor",249.6]],"env10":"021000035300000000000000000000000009773007777437394770856364000000880000000000000000000000002480853593547766000000000000059997200000000000000000000000000000008744543765450536355155586763540000195864783365366530000009168655645545540155535657664200000000000100220755254433346534440052333014353214520000000000000000000000000000000000008355758927055340000387666873076300010000000000000001435333105444445514305343223343000333300132442422110221000000000000000000000000010000084389975097689997659757971672210000000002000475264464654442344210005357100512331100000000000000000000000000281004376473565346167556552100000000000244432743066004457372532651255223256421104305522343000000000000000000000000084497666523384563536666027563555851175381555310000000000000000001830241063445317115554244000510520442344055433314640323310065555453473332100000005310624043200000000000000000000000000000000008664768065282192920000639785926801660666266546206672667445244095554362000005858562866505534564648971210000000006455344322100000000000000000000000000491000000395800000000000000004659729408776863742900832512000000000490023550366500420000000000000000000000000000000694000000196635404400000008787540000477355795874334220000089465657752635178456553000000000000000000003540000003705445765100750253032444633454045341663104544300254205403222321000000000000000000000000000000005939449667653537363576411977463150648665466846733000000069310033325461453003300210000000000000000000000000000962000000970647759665800000000000100000000000973576715553532410000000000000000000000000000000000173847477766400009686555082863616770000768456607540465459955456625011000007684888766576740506321000000000000000000003666744530000000000000000000000000000000972100005730597725656375655232600000008669619654928590910000000000000027554332210009409533335100000000000000000000000000000009419665579771000000004860957527482000004509987559100057398742522000000002720106643475517500000000000000000000000059810000067637885628627655590860776784876629400000000000000000000000001990677243105000222351112001000000000000000000000000058383259685221000000000067572633518512210000000000000000000000000000195100387878185100000027610000260267651477241444343440523564252125510871000002336174330403176322333333375711466600042325332633216000323463631000000000000000000000000000492344666340733735200543257477557149496510036768922435654700564152854793000097566470556465656500089754426548000009465877637655300029968357647300000000000246300100000000000000000000000000000000591861465200000521000000000000000000000000000000972400000000000000000"}</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("call-data").textContent);
+  var FIELDS = ["Status", "Name", "Countries", "Course", "Studied", "Intake", "English test", "Passport", "Funding", "Other agencies", "City", "Session", "WhatsApp", "Notes"];
+  var NOW = { in: "<b>The student calls in.</b> The agent picks up and checks what the call is about.", qual: "<b>Qualifying.</b> One question at a time, in a natural order, each answer written down as it is said.", book: "<b>Books the session</b> with the senior counsellor, offering times and settling on one.", conf: "<b>Confirms on WhatsApp</b>, to the number the student is calling from.", ask: "<b>Answers a question</b> it has the facts for, and leaves the rest to the counsellor.", hand: "<b>Handed to the counsellor</b>, with the record already written up." };
+  var aud = document.getElementById("aud"), svg = document.getElementById("lanes"), strip = document.getElementById("strip");
+  var playBtn = document.getElementById("play"), rec = document.getElementById("rec"), nowEl = document.getElementById("now");
+  var NS = "http://www.w3.org/2000/svg", W = 1000, dur = D.dur, shown = {}, lastTurn = -1, lastStage = "", lastGap = -1;
+  function x(s) { return s / dur * W; }
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function mmss(s) { s = Math.max(0, Math.floor(s)); return ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + s % 60).slice(-2); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  // The two voice lanes, drawn from the recording's loudness.
+  svg.appendChild(el("line", { x1: 0, x2: W, y1: 30, y2: 30, stroke: "#D9D9D4", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }));
+  svg.appendChild(el("line", { x1: 0, x2: W, y1: 90, y2: 90, stroke: "#D9D9D4", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }));
+  var bw = D.bin / dur * W;
+  D.bars.forEach(function (b, i) {
+    if (!b[1] || b[0] < 0.05) return;
+    var h = Math.max(2, b[0] * 50), cy = b[1] === "a" ? 30 : 90;
+    svg.appendChild(el("rect", { x: (i * bw).toFixed(2), y: (cy - h / 2).toFixed(2), width: (bw * 0.7).toFixed(2), height: h.toFixed(2), fill: b[1] === "a" ? "#171715" : "#D19B3E" }));
+  });
+  D.gaps.forEach(function (g) {
+    var a = x(g.at), b = x(g.at + g.g);
+    svg.appendChild(el("path", { d: "M" + a + ",56 V60 H" + b + " V56", fill: "none", stroke: "#2E6B3A", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke" }));
+  });
+  var veil = el("rect", { x: 0, y: 0, width: W, height: 120, fill: "#F8F8F5", "fill-opacity": 0.6 });
+  var head = el("line", { x1: 0, x2: 0, y1: 0, y2: 120, stroke: "#C8371E", "stroke-width": 2, "vector-effect": "non-scaling-stroke" });
+  svg.appendChild(veil); svg.appendChild(head);
+
+  function meter(id, level, on) {
+    var m = document.getElementById(id), i = m.querySelector("i");
+    if (!i.children.length) for (var k = 0; k < 8; k++) i.appendChild(document.createElement("span"));
+    m.classList.toggle("on", on);
+    Array.prototype.forEach.call(i.children, function (s, k) { s.style.height = on ? Math.max(15, Math.min(100, level * 100 * (0.55 + 0.45 * Math.abs(Math.sin(k * 1.7 + level * 9))))) + "%" : "15%"; });
+  }
+  function drawStrip(cur) {
+    var ci = -1; D.stages.forEach(function (s, i) { if (s[0] === cur) ci = i; });
+    strip.innerHTML = D.stages.map(function (s, i) { return "<li class='" + (i < ci ? "done" : i === ci ? "cur" : "") + "'><button type='button' data-t='" + s[2] + "'" + (i === ci ? " aria-current='step'" : "") + ">" + s[1] + "</button></li>"; }).join("");
+    document.getElementById("strip-now").innerHTML = "<b>Stage " + (ci + 1) + " of " + D.stages.length + " · " + D.stages[ci][1] + "</b>";
+  }
+  function drawRec(t) {
+    var st = {}, fresh = {};
+    D.fields.forEach(function (f) { if (f[0] <= t) { st[f[1]] = f[2]; if (t - f[0] < 1.2 && !shown[f[0] + f[1]]) fresh[f[1]] = true; } });
+    D.fields.forEach(function (f) { if (f[0] <= t) shown[f[0] + f[1]] = true; });
+    rec.innerHTML = FIELDS.map(function (k) {
+      var v = st[k], cls = fresh[k] ? " flash" : "";
+      if (v == null) return "<tr><td>" + k + "</td><td class='miss'>not yet known</td></tr>";
+      if (k === "Status") return "<tr><td>" + k + "</td><td class='" + cls.trim() + "'><span class='status " + v[1] + "'>" + esc(v[0]) + "</span></td></tr>";
+      return "<tr><td>" + k + "</td><td class='" + cls.trim() + "'>" + esc(v) + "</td></tr>";
+    }).join("");
+  }
+  var recKey = "";
+  function update() {
+    var t = aud.currentTime || 0, p = x(t);
+    head.setAttribute("x1", p); head.setAttribute("x2", p); veil.setAttribute("x", p); veil.setAttribute("width", Math.max(0, W - p));
+    document.getElementById("timer").textContent = mmss(t) + " / " + mmss(dur);
+    var ti = -1; D.turns.forEach(function (tr, i) { if (tr.a <= t + 0.05) ti = i; });
+    var tr = D.turns[ti], speaking = tr && t < tr.b;
+    var lv = (+D.env10.charAt(Math.floor(t * 10)) || 0) / 9;
+    meter("m-a", lv, !!(speaking && tr.s === "a")); meter("m-c", lv, !!(speaking && tr.s === "c"));
+    document.getElementById("dot").classList.toggle("on", !aud.paused);
+    document.getElementById("state").textContent = t >= dur - 0.3 ? "Call ended · " + mmss(dur) : t > 0 ? "Connected · study-abroad enquiry" : "Inbound call · study-abroad enquiry";
+    if (tr && ti !== lastTurn) {
+      lastTurn = ti;
+      document.getElementById("cap-who").innerHTML = "<b>" + (tr.s === "a" ? "Agent" : "Student") + "</b> · " + mmss(tr.a);
+    }
+    if (tr) {
+      var words = tr.t.split(" "), n = speaking ? Math.ceil(words.length * Math.min(1, (t - tr.a) / Math.max(0.3, tr.b - tr.a))) : words.length;
+      document.getElementById("cap-words").innerHTML = "<span class='said'>" + esc(words.slice(0, n).join(" ")) + "</span> " + esc(words.slice(n).join(" "));
+    }
+    var st = D.stages[0][0]; D.stages.forEach(function (s) { if (s[2] <= t) st = s[0]; });
+    if (st !== lastStage) { lastStage = st; drawStrip(st); nowEl.innerHTML = NOW[st]; }
+    var gi = -1; D.gaps.forEach(function (g, i) { if (g.at + g.g <= t + 0.05 && t - (g.at + g.g) < 2.5) gi = i; });
+    if (gi !== lastGap && gi >= 0) { lastGap = gi; nowEl.innerHTML = NOW[st] + " Reply after " + D.gaps[gi].g + " s."; }
+    var key = D.fields.filter(function (f) { return f[0] <= t; }).length;
+    if (key + ":" + Math.floor(t) !== recKey) { recKey = key + ":" + Math.floor(t); drawRec(t); }
+  }
+  var raf = 0;
+  function loop() { update(); if (!aud.paused) raf = requestAnimationFrame(loop); }
+  function seek(t) { aud.currentTime = Math.max(0, Math.min(dur, t)); shown = {}; lastTurn = -1; update(); }
+  playBtn.addEventListener("click", function () { if (aud.paused) { aud.play(); } else { aud.pause(); } });
+  aud.addEventListener("play", function () { playBtn.textContent = "Pause"; loop(); });
+  aud.addEventListener("pause", function () { playBtn.textContent = "Play the call"; cancelAnimationFrame(raf); update(); });
+  aud.addEventListener("ended", function () { playBtn.textContent = "Play again"; update(); });
+  aud.addEventListener("error", function () { document.getElementById("cap-words").textContent = "The audio could not load here. The full transcript is below."; });
+  document.getElementById("back").addEventListener("click", function () { seek((aud.currentTime || 0) - 10); });
+  document.getElementById("fwd").addEventListener("click", function () { seek((aud.currentTime || 0) + 10); });
+  svg.addEventListener("click", function (e) { var r = svg.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * dur); });
+  strip.addEventListener("click", function (e) { var b = e.target.closest("button[data-t]"); if (b) { seek(+b.getAttribute("data-t") + 0.3); b.focus(); } });
+  drawStrip("in"); drawRec(0); update();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ebb36261316f40cbacec135feb47248b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

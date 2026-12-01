@@ -6,7 +6,7 @@ The running record of decisions, what was built, what is live and what is open. 
 ## Current version (2 Dec 2026)
 
 - **Live on vero.co.in:** `origin/main` at `4fa7536` (26 Nov 2026).
-- **Local `main`:** 8 commits ahead, not pushed. Vishal tests everything on a local server
+- **Local `main`:** 9 commits ahead, not pushed. Vishal tests everything on a local server
   (`python -m http.server 8000`), then gives one go to push it all at once.
 
 | Commit | What |
@@ -18,7 +18,8 @@ The running record of decisions, what was built, what is live and what is open. 
 | `2c30319` | Item 2: purchase agent case rebuilt |
 | `8b5f544` | Item 3: Google Analytics, consent for Europe, privacy page, events |
 | `794abcb` | Item 4: SEO and AEO, two new pages, menu spacing |
-| (this commit) | Docs: this log; README, checklist and refresh plan brought up to date |
+| `fafa08b` | Docs: this log; README, checklist and refresh plan brought up to date |
+| (after `fafa08b`) | Item 4b: the phone agent's own case page; the home case trimmed |
 
 ## 2 Dec 2026: the six-item work list
 
@@ -27,6 +28,7 @@ Vishal's list, worked one at a time, one commit per item, pushed together at the
 2. Rework the WhatsApp purchase agent showcase. **Done.**
 3. Google Analytics. **Done** (Vishal's setup steps open, below).
 4. SEO and AEO. **Done** (Vishal's off-site steps open, below).
+4b. (Added 2 Dec) The phone agent's own case page. **Done.**
 5. OpenAI Ads (ads in ChatGPT): how the hero reads in an ad, and whether ad copy comes from the site. **Next.**
 6. Optional: what else could be better, short of a revamp. **Not started.**
 
@@ -80,6 +82,27 @@ Vishal's list, worked one at a time, one commit per item, pushed together at the
 - **Grounding:** Google says ordinary SEO applies to its AI features, Search ignores `llms.txt` (kept for
   other services), FAQ rich results ended in May 2026, and a site must be included in Search generative AI
   features in Search Console to appear in them.
+
+**Item 4b: phone agent case page**
+- Approach B (Vishal): `/work/real-estate-lead-qualification/` in the style of the other case pages, with a
+  three-call replay (Visit booked, Not ready yet, Off-script question) in English and in Hindi + English, a
+  six-stage strip and the Salesforce record filling in. It embeds the walkthrough video (Vishal: include the demo).
+- Moved from the home case: Fig. 2, the silence clip (Exhibit C), "How we made it reliable", the technical
+  details, the latency breakdown and the post-call payload. The home case keeps its ID, title, summary, problem,
+  what we built, the CRM figure and a link; the home page went from 1,125 to 984 lines. Home figures and exhibits
+  renumbered in order. The home Demo section (video and the unedited call) and /demo stay.
+- /work/ card D, `/ai-agents/`, the sitemap and `llms.txt` point to the new page.
+- **Redesign the same day (Vishal: "looks too much like the WhatsApp agent"):** direction C, a call console, showing
+  the real unedited call already on the home page (the agent with a student, a study-abroad intake line on the same
+  voice engine) in place of the three made-up calls. The real audio plays on Play only. Two voice lanes are drawn
+  from the recording's loudness, with speakers told apart by voice pitch (agent about 180 to 250 Hz, caller about
+  104 to 152 Hz). There is a playhead, level meters, captions revealed as each turn is spoken, the enquiry record
+  filling at the moment each answer is said, reply gaps marked (measured 1.8 to 3.7 s, typical 3.1 s), and a full
+  transcript. The transcript came from a local speech-to-text pass, cleaned by Claude. Vishal must check the six
+  lines flagged in the build data before the push. The call is in English, so the language switch is gone from this exhibit.
+- **Home Demo section shortened (Vishal):** only the recorded walkthrough stays; the unedited call's player moved off the
+  home page and lives on the case study, with a home link: "Hear one unedited call, start to finish, with each voice drawn
+  as it speaks". Home exhibits renumbered (sponsored slots is now Exhibit B).
 
 **Earlier, 1 Dec 2026**
 - `llms.txt` keeps the build times and model vendor names Alakh added on 7 Nov.

@@ -17,6 +17,7 @@ unlinked. All of them use `work/work.css`, `work/work.js` and absolute paths.
 | `/work/whatsapp-purchase-agent/` | WhatsApp purchase agent for a listed IT hardware refurbisher. Replay on dummy data, and a free prototype offer |
 | `/work/quick-commerce-rank-tracker/` | Blinkit rank and ad tracker for a regional food brand, with a free one-week trial offer |
 | `/work/qc-photo-labelling/` | Photo labelling tool for device quality checks |
+| `/work/real-estate-lead-qualification/` | Phone agent for a real-estate developer: a three-call replay on dummy data and the walkthrough video (added 2 Dec 2026) |
 | `/partners/` | For ERP and CRM implementers, CAs and agencies. They can refer a client for a fee agreed per project, or build AI for their clients with Vero Labs as their AI partner |
 | `/for/<slug>-<code>/` | One page per prospect, made from `for/_template.html` |
 
@@ -85,6 +86,8 @@ From the commit messages. Alakh made every change up to 26 Nov 2026.
 | 1 Dec 2026 | `work.js`: the `?src=` tag goes into WhatsApp messages too, and the email asks how they heard about us |
 | 2 Dec 2026 | `/work/` and `/partners/` made public: noindex removed, added to `sitemap.xml` and `llms.txt`, linked from the home Work section (one link per case and "See all case studies") and the home and `/demo` footers. Copy unchanged |
 | 2 Dec 2026 | Purchase agent case rebuilt around procurement (design: `docs/superpowers/specs/2026-12-02-purchase-agent-showcase-design.md`): a process strip and Today bar on the replay, a trader-memory tab, a new "Stock list → quote" chat, a memory exhibit, an owner's dashboard on dummy data, measured figures, "Where it fits your business" and the selling line. Status "Live"; buyer pause 3 hours; the home case reworded to match |
+| 2 Dec 2026 | Phone case page Exhibit A rebuilt as a call console on the real unedited call (agent and student), with lanes and captions synced to the audio and a full transcript |
+| 2 Dec 2026 | The phone agent's own case page, `/work/real-estate-lead-qualification/`; the home phone case trimmed to the depth of the others |
 | 2 Dec 2026 | New public pages `/ai-automation/` and `/ai-agents/` (item 4) follow these looser rules too (Vishal); the /work/ menu item is now "Case studies", and the case pages link to the matching new page |
 | 2 Dec 2026 | Google Analytics (Tag Manager with Consent Mode) on /work/, /partners/ and the /for/ template; a Privacy link in their footers |
 | 2 Dec 2026 | Routine deals agreed by the agent itself (buyer approval of every deal was for testing only); only exceptions go to a buyer, across the case page, the /work/ card and llms.txt |
