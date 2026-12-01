@@ -15,6 +15,7 @@ Nobody has confirmed these yet. When one is done, tick it in its section below a
 - The one-week check, once Google and Bing are set up (section F)
 - Pre-launch items never recorded as done: Bing Keyword Research, the schema validator, the 30-second test, the final report (sections 1 and 8)
 - Chatbot baseline for Gemini and Perplexity (section D)
+- Google Analytics (added 2 Dec 2026): after the push, check in Tag Manager's Preview or Tag Assistant that the GA4 tag fires, and that visits show in GA's Realtime report (`docs/indexing-and-analytics.md` section E)
 
 The work ships in two releases:
 
@@ -250,7 +251,6 @@ Parked: Release 2 is on hold. When it restarts, build and approve the pages firs
 ### Parked, not planned
 
 - Moving the whole domain to Cloudflare (only if seeing AI crawler visits becomes important)
-- Google Analytics (only with a consent banner)
 - Making the GitHub repo private (the paid plan is needed, or the site goes offline)
 - Reducing location mentions (details below)
 

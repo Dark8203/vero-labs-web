@@ -54,7 +54,7 @@ Every shared link carries a `?src=` tag:
 `work/work.js` reads the tag (letters, digits, `-` and `_`, up to 20 characters) and keeps it in
 `sessionStorage` for the visit. It adds the tag to links between our own pages, and puts `[tag]`
 in the email subject and the WhatsApp message, so each enquiry shows where it came from. The
-email address and WhatsApp number are set once at the top of `work.js`.
+email address and WhatsApp number are set once at the top of `work.js`. Since 2 Dec 2026 each page's head also turns the tag into standard campaign tags (`utm_source`, `utm_medium`, `utm_campaign=outreach`) for Google Analytics: see `docs/indexing-and-analytics.md` section E.
 
 ## Making a /for/ page
 
@@ -85,4 +85,5 @@ From the commit messages. Alakh made every change up to 26 Nov 2026.
 | 1 Dec 2026 | `work.js`: the `?src=` tag goes into WhatsApp messages too, and the email asks how they heard about us |
 | 2 Dec 2026 | `/work/` and `/partners/` made public: noindex removed, added to `sitemap.xml` and `llms.txt`, linked from the home Work section (one link per case and "See all case studies") and the home and `/demo` footers. Copy unchanged |
 | 2 Dec 2026 | Purchase agent case rebuilt around procurement (design: `docs/superpowers/specs/2026-12-02-purchase-agent-showcase-design.md`): a process strip and Today bar on the replay, a trader-memory tab, a new "Stock list → quote" chat, a memory exhibit, an owner's dashboard on dummy data, measured figures, "Where it fits your business" and the selling line. Status "Live"; buyer pause 3 hours; the home case reworded to match |
+| 2 Dec 2026 | Google Analytics (Tag Manager with Consent Mode) on /work/, /partners/ and the /for/ template; a Privacy link in their footers |
 | 2 Dec 2026 | Routine deals agreed by the agent itself (buyer approval of every deal was for testing only); only exceptions go to a buyer, across the case page, the /work/ card and llms.txt |

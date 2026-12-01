@@ -101,6 +101,30 @@ The answers reflect the site from before the refresh, which never mentioned What
 
 ---
 
+## E. Google Analytics through Google Tag Manager (from 2 Dec 2026)
+
+Google Analytics is the main analytics from 2 Dec 2026 (Vishal), and Cloudflare Web Analytics stays as a backup.
+
+- **The container:** `GTM-NDGPLZ63`. The pages only load the container. The GA4 tag (the measurement ID) is set up and published inside Tag Manager, not in the HTML.
+- **Where it is:** every page's `<head>`, straight after the viewport tag: home, /demo, 404, /privacy/, the four /work/ pages, /partners/ and `for/_template.html`. Keep the block the same on every page.
+- **Consent:** the block sets Consent Mode defaults before the container loads. In the EEA, the UK and Switzerland, analytics is denied until the visitor allows it; elsewhere it is granted. Advertising storage is denied everywhere, because we run no Google ads. A choice saved in the browser (`vero_consent`) wins.
+- **The banner:** `consent.js`, shown only when the browser's timezone is in Europe and no choice is saved. If it misses a European visitor, Google's own region check still keeps analytics off for them.
+- **Privacy:** `/privacy/` says what is measured, names the cookies (`_ga`, `_ga_<id>`, up to 2 years, from Google's [cookie usage page](https://support.google.com/analytics/answer/11397207?hl=en)) and lets a visitor turn analytics on or off. Keep it in step if the setup changes.
+- **No `<noscript>` part:** it would load Google's frame without any consent check, and GA4 measures nothing without JavaScript anyway.
+- **After the push:** open Tag Manager's Preview on vero.co.in and check that the GA4 tag fires, then look for your own visit in GA's Realtime report.
+- **Outreach tags (no setup needed):** a link with `?src=` gets standard campaign tags in the head, before Analytics loads: `li` → linkedin / social, `x` → x / social, `pr` → press / referral, `em` → outreach / email, `wa` → whatsapp / social, `d2ci` → d2c-insider / referral, all with campaign `outreach`. They show in GA's normal acquisition reports. Links that already carry `utm_source` are left alone.
+- **Site events:** `consent.js` pushes two events to the data layer. `contact_click` (parameter `contact_method`: email, whatsapp or phone) fires on any email, WhatsApp or phone link. `exhibit_interaction` (parameters `exhibit` and `control`) fires on any button or link inside a case-study exhibit.
+- **Tag Manager setup for the events (once):**
+  1. Variables → New → Data Layer Variable, three times: `contact_method`, `exhibit`, `control`.
+  2. Triggers → New → Custom Event, event name `contact_click|exhibit_interaction`, with "Use regex matching" ticked.
+  3. Tags → New → Google Analytics: GA4 Event. Measurement ID: the property's `G-` ID. Event name: `{{Event}}`. Event parameters: `contact_method`, `exhibit` and `control`, each set to its variable. Trigger: the one from step 2. Then Submit and Publish.
+  4. In GA: Admin → Events, mark `contact_click` as a key event. Admin → Custom definitions, add event-scoped custom dimensions `contact_method`, `exhibit` and `control`.
+- **Free GA settings to turn on:** data retention 14 months, the Search Console link, a custom channel group "AI assistants" (chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, claude.ai), an internal-traffic filter, and enhanced measurement. GA does not see AI crawlers: it only counts browsers that run its script, and it drops known bots. ChatGPT visitors arrive tagged `utm_source=chatgpt.com`.
+
+Sources: [Install a web container](https://support.google.com/tagmanager/answer/14847097?hl=en), [Set up consent mode](https://developers.google.com/tag-platform/security/guides/consent), [EU user consent policy](https://www.google.com/about/company/user-consent-policy/), [Google Analytics terms](https://marketingplatform.google.com/about/analytics/terms/us/), DPDP Rules 2025 ([PIB](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf): notice and consent duties apply about 18 months after notification, around May 2027).
+
+---
+
 ## D. After the tools are set up
 
 - Every time a page is added, Claude updates `sitemap.xml`. Request indexing for the new URL in Google (A3) and Bing (B3).

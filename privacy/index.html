@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager, with consent defaults first -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH']});
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
+    (function () { try { var c = localStorage.getItem('vero_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', {analytics_storage: c}); } catch (e) {} })();
+    (function () { try { var u = new URL(location.href), s = (u.searchParams.get('src') || '').toLowerCase(); var M = {li: ['linkedin', 'social'], x: ['x', 'social'], pr: ['press', 'referral'], em: ['outreach', 'email'], wa: ['whatsapp', 'social'], d2ci: ['d2c-insider', 'referral']}; if (M[s] && !u.searchParams.get('utm_source')) { u.searchParams.set('utm_source', M[s][0]); u.searchParams.set('utm_medium', M[s][1]); u.searchParams.set('utm_campaign', 'outreach'); history.replaceState(null, '', u.toString()); } } catch (e) {} })();
+    gtag('js', new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDGPLZ63"></script>
+  <script src="../consent.js" defer></script>
+  <title>Privacy · Vero Labs</title>
+  <meta name="description" content="How vero.co.in measures visits: Google Analytics through Google Tag Manager, Cloudflare Web Analytics, the cookies they set and how to turn analytics off.">
+  <link rel="canonical" href="https://vero.co.in/privacy/">
+  <meta name="theme-color" content="#F8F8F5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="masthead wrap">
+  <div class="masthead-top">
+    <a class="wordmark" href="../">VERO LABS</a>
+    <span class="masthead-desc">AI Studio · AI Services · Bangalore, India</span>
+  </div>
+  <div class="masthead-meta">
+    <span>No. 01 · Field Report · Privacy</span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section wrap" aria-labelledby="privacy-title">
+    <header class="section-head">
+      <div class="kicker"><span class="kicker-name">Privacy</span></div>
+      <h1 class="section-title" id="privacy-title">How this site measures visits.</h1>
+    </header>
+    <div class="annotated">
+      <div class="prose">
+        <p>Last updated <time datetime="2026-12-02">2 December 2026</time>.</p>
+
+        <h2 class="case-sub">What we measure</h2>
+        <p>We use Google Analytics, through Google Tag Manager, to count visits and to see which pages people read and where they came from. We also use Cloudflare Web Analytics, which counts visits without cookies. We don't use advertising cookies.</p>
+
+        <h2 class="case-sub">Cookies</h2>
+        <p>Google Analytics sets two first-party cookies: <code>_ga</code>, which tells visitors apart, and <code>_ga_&lt;id&gt;</code>, which keeps track of a visit. Each lasts up to 2 years. Cloudflare Web Analytics sets none.</p>
+
+        <h2 class="case-sub">Visitors in Europe</h2>
+        <p>If you visit from the European Economic Area, the UK or Switzerland, Google Analytics stays off until you choose Allow analytics in the notice at the bottom of the page.</p>
+
+        <h2 class="case-sub">Your choice</h2>
+        <p>You can turn Google Analytics on or off for this browser here. Google also offers a <a class="textlink" href="https://tools.google.com/dlpage/gaoptout">browser add-on</a> that turns it off on every site.</p>
+        <p class="hero-actions">
+          <button class="btn btn-primary" type="button" id="ga-off">Turn analytics off</button>
+          <button class="btn" type="button" id="ga-on">Turn analytics on</button>
+        </p>
+        <p id="ga-state" aria-live="polite"></p>
+
+        <h2 class="case-sub">When you write to us</h2>
+        <p>If you email us or message us on WhatsApp, we use your details only to reply and to work with you.</p>
+
+        <h2 class="case-sub">Questions</h2>
+        <p>Write to <a class="textlink" href="mailto:vishal@vero.co.in">vishal@vero.co.in</a> or <a class="textlink" href="mailto:alakh@vero.co.in">alakh@vero.co.in</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <p class="colophon-nav"><a href="../">Home</a> · <a href="../work/">Case studies</a> · <a href="../#contact">Contact</a></p>
+    <p>© 2026 Vero Labs.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var state = document.getElementById("ga-state");
+    function show() {
+      var c = window.veroConsent && window.veroConsent.current();
+      state.textContent = c === "denied" ? "Analytics is off for this browser." : c === "granted" ? "Analytics is on for this browser." : "You haven't chosen yet. Outside Europe analytics is on; in Europe it is off until you allow it.";
+    }
+    document.getElementById("ga-off").addEventListener("click", function () { if (window.veroConsent) window.veroConsent.refuse(); show(); });
+    document.getElementById("ga-on").addEventListener("click", function () { if (window.veroConsent) window.veroConsent.allow(); show(); });
+    window.addEventListener("load", show);
+  })();
+</script>
+</body>
+</html>

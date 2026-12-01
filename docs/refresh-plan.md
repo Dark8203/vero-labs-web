@@ -116,7 +116,7 @@ Updated 29 Oct 2026 after Alakh's answers.
 - No Google or Bing verification tags: both are already verified.
 - Setup steps for all three are in `docs/indexing-and-analytics.md`.
 
-**B5. Analytics. Decided: Cloudflare Web Analytics.** It's free, cookieless and needs no banner. Google Search Console and Bing Webmaster Tools are added for search data. GA4 was considered and set aside, because it uses cookies and so needs a consent banner.
+**B5. Analytics. Decided: Cloudflare Web Analytics.** It's free, cookieless and needs no banner. Google Search Console and Bing Webmaster Tools are added for search data. GA4 was considered and set aside, because it uses cookies and so needs a consent banner. **Overridden 2 Dec 2026 (Vishal):** Google Analytics, through Google Tag Manager (`GTM-NDGPLZ63`), is now the main analytics, and Cloudflare stays as a backup. Consent Mode keeps it off in the EEA, the UK and Switzerland until a visitor allows it, through a banner shown only there, and `/privacy/` explains it. Setup: `docs/indexing-and-analytics.md` section E.
 
 **B6. Sharing the header and footer across Phase 2 pages. Still open.**
 - My recommendation is a tiny stdlib Python script, `tools/sync_partials.py`, that copies the header and footer from `partials/` into every page between `<!-- partial:header -->` markers.
