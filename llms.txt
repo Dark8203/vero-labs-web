@@ -1,6 +1,6 @@
 # Vero Labs
 
-> Vero Labs is an AI studio in Bangalore, India, offering AI services and custom AI development to businesses in any industry, in India and abroad (including the US, Europe, the Middle East and Africa). Run by two engineers, Alakh Agrawal and Vishal Srivastava.
+> Vero Labs is a custom AI development studio offering AI automation and AI agents to businesses in any industry, in India and abroad (including the US, Europe, the Middle East and Africa). Based in Bangalore, India. Run by two engineers, Alakh Agrawal and Vishal Srivastava.
 
 Vero Labs is a separate company from other businesses with "Vero" in their name.
 
@@ -28,6 +28,8 @@ These are examples. We are not tied to one industry or one kind of system.
 
 - [Home](https://vero.co.in/): what we have built, how we work, FAQ and contact
 - [Demo](https://vero.co.in/demo/): a recorded walkthrough of a phone agent, with measured latency
+- [AI automation](https://vero.co.in/ai-automation/): AI automation for the work a team does by hand, with a live Blinkit tracker as proof
+- [AI agents](https://vero.co.in/ai-agents/): AI agents for WhatsApp chats and phone calls, with a live procurement agent and a phone agent as proof
 - [Case studies](https://vero.co.in/work/): recent builds, each with a working replay
 - [WhatsApp procurement agent](https://vero.co.in/work/whatsapp-purchase-agent/): an AI agent that runs procurement on WhatsApp for a listed IT hardware refurbisher, from requirements sent to traders to deals closed
 - [Blinkit rank and ad tracker](https://vero.co.in/work/quick-commerce-rank-tracker/): where a regional food brand's products and ads sit on Blinkit, every 10 minutes

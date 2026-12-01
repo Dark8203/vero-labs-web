@@ -56,8 +56,8 @@ The work ships in two releases:
 
 **Approved wording to reuse everywhere** (draft until you approve it):
 
-- **One line:** Vero Labs is an AI studio in Bangalore, India, offering AI services and custom AI development to businesses in any industry.
-- **Short:** Vero Labs is an applied AI studio in Bangalore, India. Run by two engineers, we build custom solutions for businesses in any industry, then keep them running. We are not tied to one industry or one kind of system.
+- **One line (updated 2 Dec 2026):** Vero Labs is a custom AI development studio offering AI automation and AI agents to businesses in any industry. Based in Bangalore, India.
+- **Short (updated 2 Dec 2026):** Vero Labs is a custom AI development studio. Run by two engineers in Bangalore, India, we build AI automation and AI agents for businesses in any industry, then keep them running. We are not tied to one industry or one kind of system.
 
 ### 3. Keywords (Build)
 
@@ -252,9 +252,10 @@ Parked: Release 2 is on hold. When it restarts, build and approve the pages firs
 
 - Moving the whole domain to Cloudflare (only if seeing AI crawler visits becomes important)
 - Making the GitHub repo private (the paid plan is needed, or the site goes offline)
-- Reducing location mentions (details below)
 
 ### Open item: reduce Bangalore and India mentions
+
+**Resolved 2 Dec 2026 (Vishal), in a lighter form:** Bangalore is secondary, not gone. It is out of the home and /demo titles, appears once in descriptions and the hero, and stays in the address, the schema and the contact details. The company line is now: "Vero Labs is a custom AI development studio offering AI automation and AI agents to businesses in any industry. Based in Bangalore, India." The table below is kept as the October record.
 
 Parked on 31 Oct 2026, not approved or built. The aim is to stop stressing the location, because Vero Labs will also target clients outside India. The site keeps its current wording until this is picked up.
 

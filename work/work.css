@@ -53,8 +53,8 @@ img, svg { max-width: 100%; }
 .logo { font: 600 1.05rem/1 var(--mono); letter-spacing: .14em; color: var(--ink); text-decoration: none; }
 .mast-desc { font: 400 .8rem/1.4 var(--mono); color: var(--ink-2); }
 .mast-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; padding-block: .55rem; border-bottom: 1px solid var(--rule); font: 400 .78rem/1.5 var(--mono); color: var(--ink-2); }
-.mast nav { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
-.mast nav a { color: var(--ink-2); }
+.mast nav { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; }
+.mast nav a { color: var(--ink-2); white-space: nowrap; }
 .mast nav a[aria-current] { color: var(--accent); }
 
 main { max-width: var(--wide); margin: 0 auto; padding-block: 0 4rem; }
