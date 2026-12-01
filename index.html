@@ -685,23 +685,25 @@
 
     <!-- Case 2 -->
     <article class="case" id="case-whatsapp">
-      <h3 class="case-title">A WhatsApp agent that handles routine purchase chats with traders.</h3>
+      <h3 class="case-title">A WhatsApp agent that runs procurement with traders, from requirement to deal.</h3>
       <dl class="case-summary">
-          <div><dt>Problem</dt><dd>Buyers negotiate prices with traders one chat at a time on WhatsApp.</dd></div>
-          <div><dt>What we built</dt><dd>An AI agent that handles routine purchase chats in any format (text, voice notes, photos, Excel sheets and PDFs) using the company's price sheet and negotiation rules, and sends unusual deals to a buyer to approve.</dd></div>
+          <div><dt>Problem</dt><dd>Buyers chase, price and negotiate every trader offer by hand, one WhatsApp chat at a time.</dd></div>
+          <div><dt>What we built</dt><dd>An AI agent that sends requirements to traders, reads their offers in any format (text, photos, Excel sheets and PDFs), prices and negotiates within the company's rules, remembers every trader and sends anything outside those rules to a buyer to approve.</dd></div>
       </dl>
 
       <h4 class="case-sub">The problem</h4>
       <div class="annotated">
         <div class="prose">
-          <p>The company's buyers negotiate prices with traders on WhatsApp, one conversation at a time. Each chat means checking the price sheet and going back and forth on price.</p>
+          <p>The company buys stock from hundreds of traders on WhatsApp. Each offer means chasing missing details, checking the price sheet, going back and forth on price and logging the result, one conversation at a time.</p>
         </div>
       </div>
 
       <h4 class="case-sub">What we built</h4>
       <div class="annotated">
         <div class="prose">
-          <p>An AI agent that runs the routine purchase chats on WhatsApp, whatever traders send: text, voice notes, photos, Excel sheets or PDFs, with large lot lists processed in the background. It reads the company's price sheet, follows the negotiation rules, and passes any deal outside those rules to a buyer to approve. Agreed deals go into the company's ERP.</p>
+          <p>An AI agent that runs the routine buying on WhatsApp. It sends the open requirements to the traders they fit, reads whatever comes back (text, photos, Excel sheets or PDFs, including large stock lists), asks for what's missing in one message, prices each offer from the company's ERP or price sheet and negotiates within its rules. Anything outside those rules goes to a buyer to approve, and agreed deals go into the ERP.</p>
+          <p>It keeps a memory of each trader and reads it before every reply, so it gets more tailored to each trader over time. Every offer and its outcome lands in one place, so the owner sees the whole pipeline and how the team is handling it.</p>
+          <p>The same engine works the other way round too: sales follow-ups, order taking and customer coordination on WhatsApp.</p>
         </div>
       </div>
 
@@ -760,7 +762,7 @@
 
       <div class="annotated annotated-close">
         <div class="prose">
-          <p>Numbers once it's run long enough to mean something.</p>
+          <p>Measured on 200 live trader messages, labelled by hand: 92 of 92 offers found, 99% of items and 98% of prices read right. A stock list of 1,475 rows became 128 priced lines. It works out each reply in under 5 seconds, then waits 30 seconds by design so a trader can finish sending.</p>
         </div>
       </div>
       <p class="section-link"><a class="textlink" href="./work/whatsapp-purchase-agent/">Read the case study and watch a replay →</a></p>

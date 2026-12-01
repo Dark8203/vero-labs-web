@@ -93,7 +93,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; }
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; align-items: baseline;
   padding: .6rem .9rem; border-bottom: 1px solid var(--ink); font: 500 .75rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .07em;
 }
-.exhibit > header span:last-child { color: var(--ink-3); }
+.exhibit > header span:last-child:not(:first-child) { color: var(--ink-3); }
 .exhibit .stage { padding: 1rem; }
 .caption { font: 400 .8rem/1.5 var(--mono); color: var(--ink-2); margin: .25rem 0 0; max-width: var(--col); }
 .dummy { display: inline-block; font: 500 .68rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--warn); background: var(--warn-soft); padding: .25rem .4rem; }

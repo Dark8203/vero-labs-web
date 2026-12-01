@@ -33,6 +33,9 @@ looser rules stays on these pages and never moves to home, `/demo` or the 404 pa
   (Tally, ERPNext, Zoho, SAP Business One, Salesforce, HubSpot).
 - Never: client names, customer audio, or a referral percentage. The fee is agreed per project.
 - Replays use dummy data only.
+- Dashboards and metrics on dummy data are allowed here, with no "Dummy data" tag: visitors read case data as illustrative (Vishal, 2 Dec 2026). The replay caption still says the chats are made up.
+  This replaces build guide §7's ban on "invented metrics, fake dashboards" for these pages. Real
+  measured figures are tagged "Measured". Home and /demo show real numbers only.
 - Visuals follow the main site. `work/work.css` adds amber, green and chat colours for the replays.
 
 ## Channel tags (`?src=`)
@@ -81,3 +84,5 @@ From the commit messages. Alakh made every change up to 26 Nov 2026.
 | 26 Nov 2026 | Purchase agent replay: offers as photos, Excel and PDF, and chats in English and in Hindi mixed with English (`4fa7536`) |
 | 1 Dec 2026 | `work.js`: the `?src=` tag goes into WhatsApp messages too, and the email asks how they heard about us |
 | 2 Dec 2026 | `/work/` and `/partners/` made public: noindex removed, added to `sitemap.xml` and `llms.txt`, linked from the home Work section (one link per case and "See all case studies") and the home and `/demo` footers. Copy unchanged |
+| 2 Dec 2026 | Purchase agent case rebuilt around procurement (design: `docs/superpowers/specs/2026-12-02-purchase-agent-showcase-design.md`): a process strip and Today bar on the replay, a trader-memory tab, a new "Stock list → quote" chat, a memory exhibit, an owner's dashboard on dummy data, measured figures, "Where it fits your business" and the selling line. Status "Live"; buyer pause 3 hours; the home case reworded to match |
+| 2 Dec 2026 | Routine deals agreed by the agent itself (buyer approval of every deal was for testing only); only exceptions go to a buyer, across the case page, the /work/ card and llms.txt |

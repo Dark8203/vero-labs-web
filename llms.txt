@@ -13,7 +13,7 @@ Vero Labs is a separate company from other businesses with "Vero" in their name.
 ## Some things we have built recently
 
 - A phone agent that calls and qualifies new leads, live
-- A WhatsApp agent that handles routine purchase chats with traders in any format: text, voice notes, photos, Excel sheets and PDFs, including large lot lists
+- A WhatsApp procurement agent that sends requirements to traders, handles their offers in any format (text, photos, Excel sheets and PDFs, including large lot lists), remembers every trader and closes routine deals itself, sending the rest to a buyer
 - Blinkit, Zepto and Instamart rank and ad tracking
 - A data-labelling tool for training a vision AI
 
@@ -28,8 +28,8 @@ These are examples. We are not tied to one industry or one kind of system.
 
 - [Home](https://vero.co.in/): what we have built, how we work, FAQ and contact
 - [Demo](https://vero.co.in/demo/): a recorded walkthrough of a phone agent, with measured latency
-- [Case studies](https://vero.co.in/work/): recent builds, each with a working replay on dummy data
-- [WhatsApp purchase agent](https://vero.co.in/work/whatsapp-purchase-agent/): an AI agent that handles traders' laptop offers on WhatsApp for a listed IT hardware refurbisher
+- [Case studies](https://vero.co.in/work/): recent builds, each with a working replay
+- [WhatsApp procurement agent](https://vero.co.in/work/whatsapp-purchase-agent/): an AI agent that runs procurement on WhatsApp for a listed IT hardware refurbisher, from requirements sent to traders to deals closed
 - [Blinkit rank and ad tracker](https://vero.co.in/work/quick-commerce-rank-tracker/): where a regional food brand's products and ads sit on Blinkit, every 10 minutes
 - [QC photo labelling](https://vero.co.in/work/qc-photo-labelling/): a labelling tool that turns quality-check photos into training data for a vision AI
 - [Partners](https://vero.co.in/partners/): for ERP and CRM implementers, CAs and agencies who want to refer a client or build AI for their clients with us

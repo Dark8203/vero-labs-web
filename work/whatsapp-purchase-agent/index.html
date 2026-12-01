@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WhatsApp purchase agent for a listed IT hardware refurbisher · Vero Labs</title>
+<title>WhatsApp procurement agent for a listed IT hardware refurbisher · Vero Labs</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Vero Labs built an AI agent that reads traders' laptop offers on WhatsApp in any format, asks for missing details in one message, prices them against the buying sheet and logs every deal for the buyer to approve. Vero Labs is a member of the OpenAI Partner Network.">
+<meta name="description" content="An AI procurement agent on WhatsApp: it sends requirements to traders, reads their offers in any format, prices and negotiates within limits, remembers every trader, closes routine deals itself and sends the rest to a buyer. Built by Vero Labs, an OpenAI Partner Network member.">
 <link rel="canonical" href="https://vero.co.in/work/whatsapp-purchase-agent/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="WhatsApp purchase agent for a listed IT hardware refurbisher">
-<meta property="og:description" content="An AI agent that handles traders' offers on WhatsApp, prices them against the buying sheet and hands every deal to a human buyer to approve.">
+<meta property="og:title" content="WhatsApp procurement agent for a listed IT hardware refurbisher">
+<meta property="og:description" content="Procurement on WhatsApp, from requirement to deal: offers read in any format, priced and negotiated within limits, routine deals closed automatically and every deal recorded.">
 <meta property="og:url" content="https://vero.co.in/work/whatsapp-purchase-agent/">
 <meta property="og:image" content="https://vero.co.in/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../work.css">
 <script src="../work.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"WhatsApp purchase agent for a listed IT hardware refurbisher","about":"AI agent for WhatsApp purchase negotiation","author":{"@type":"Organization","name":"Vero Labs","url":"https://vero.co.in/","memberOf":{"@type":"Organization","name":"OpenAI Partner Network"}},"publisher":{"@type":"Organization","name":"Vero Labs","url":"https://vero.co.in/"},"datePublished":"2026-11-04","mainEntityOfPage":"https://vero.co.in/work/whatsapp-purchase-agent/"}
+{"@context":"https://schema.org","@type":"Article","headline":"WhatsApp procurement agent for a listed IT hardware refurbisher","about":"AI agent for procurement on WhatsApp","author":{"@type":"Organization","name":"Vero Labs","url":"https://vero.co.in/","memberOf":{"@type":"Organization","name":"OpenAI Partner Network"}},"publisher":{"@type":"Organization","name":"Vero Labs","url":"https://vero.co.in/"},"datePublished":"2026-11-04","mainEntityOfPage":"https://vero.co.in/work/whatsapp-purchase-agent/"}
 </script>
 <style>
   /* the replay instrument */
@@ -56,10 +56,72 @@
   .now { padding: .6rem .75rem; border-top: 1px solid var(--rule); font: 400 .82rem/1.45 var(--sans); color: var(--ink-2); min-height: 3.6rem; }
   .now b { color: var(--ink); font-weight: 600; }
   .replay-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; padding: 0 1rem 1rem; }
+  /* Process strip, Today bar and trader memory */
+  .strip { list-style: none; margin: 0; padding: .9rem 1rem 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
+  .strip button { width: 100%; padding: .45rem .1rem .1rem; border: 0; border-top: 3px solid var(--rule); background: none; font: 500 .68rem/1.25 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); text-align: left; cursor: pointer; }
+  .strip li.done button { border-top-color: var(--ink); color: var(--ink-2); }
+  .strip li.cur button { border-top-color: var(--accent); color: var(--ink); }
+  .strip li.off button { opacity: .4; cursor: default; }
+  .strip button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 760px) { .strip { grid-template-columns: repeat(7, 6.2rem); overflow-x: auto; padding-bottom: .3rem; } }
+  .strip-now { margin: 0; padding: .4rem 1rem 0; font: 400 .82rem/1.4 var(--sans); color: var(--ink-2); }
+  .strip-now b { color: var(--ink); font-weight: 600; }
+  .today { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.1rem; margin: .7rem 1rem 0; padding: .5rem .75rem; border: 1px solid var(--rule); font: 400 .76rem/1.4 var(--mono); color: var(--ink-2); }
+  .today b { font-weight: 500; color: var(--ink); }
+  .today .bump b { animation: flash 1.4s ease-out; }
+  .sheet .tabs { display: flex; border-bottom: 1px solid var(--rule); }
+  .sheet .tabs button { flex: 1; padding: .45rem .75rem; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: var(--paper-2); font: 500 .7rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); cursor: pointer; }
+  .sheet .tabs button[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-bottom-color: var(--accent); }
+  .sheet .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .memory { margin: 0; padding: .7rem .75rem; list-style: none; display: grid; gap: .4rem; font: 400 .88rem/1.45 var(--sans); min-height: 12rem; align-content: start; }
+  .memory li { padding-left: .9rem; position: relative; }
+  .memory li::before { content: ""; position: absolute; left: 0; top: .7em; width: .4rem; height: 1px; background: var(--ink-3); }
+  .memory li.new { color: var(--ink); font-weight: 500; }
+  .memory li.new::after { content: "New"; margin-left: .5rem; font: 500 .62rem/1 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .07em; }
+  @media (prefers-reduced-motion: reduce) { .today .bump b { animation: none; } }
+  /* Exhibit C: the owner's dashboard */
+  .tiles { margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--rule); }
+  .tiles > div { padding: .7rem .8rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; gap: .2rem; align-content: start; min-width: 0; }
+  .tiles dt { font: 500 .66rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+  .tiles dd { margin: 0; font: 500 1.6rem/1.1 var(--serif); color: var(--ink); }
+  .tiles dd small { font: 400 .72rem/1.3 var(--sans); color: var(--ink-2); }
+  .tiles .measured { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.6rem; }
+  .tiles .measured dt { flex-basis: 100%; }
+  .tiles .measured dd { font-size: 1.25rem; }
+  .tiles .measured dt span { margin-left: .4rem; color: var(--ok); }
+  .dash-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; margin-bottom: 1rem; }
+  @media (max-width: 860px) { .dash-row { grid-template-columns: 1fr; } }
+  .panel { margin: 0; border: 1px solid var(--rule); padding: .75rem; min-width: 0; }
+  .panel figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; margin-bottom: .5rem; font: 400 .72rem/1.4 var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+  .panel figcaption b { font-weight: 500; color: var(--ink); }
+  .legend { display: inline-flex; align-items: center; gap: .35rem; text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+  .legend i { display: inline-block; width: .7rem; height: .7rem; margin-left: .5rem; }
+  .c7 { display: block; width: 100%; height: auto; }
+  .c7 .ax { font: 400 11px var(--mono); fill: var(--ink-3); }
+  .c7 .ax.cur { fill: var(--ink); font-weight: 500; }
+  .c7 .val { font: 500 12px var(--mono); fill: var(--ink); }
+  .c7 .bar:hover rect:not([fill="transparent"]), .c7 .bar:hover path { opacity: .8; }
+  .tview { margin-top: .5rem; font: 400 .78rem/1.4 var(--sans); }
+  .tview summary { cursor: pointer; font: 500 .7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+  .hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+  .hbars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .6rem; align-items: center; font: 400 .84rem/1.35 var(--sans); }
+  .hbars .lbl { grid-column: 1 / -1; color: var(--ink-2); }
+  .hbars .lbl a { font: 500 .68rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  .hbars .track { display: block; height: 8px; }
+  .hbars .fill { display: block; height: 100%; background: var(--ink-2); border-radius: 0 4px 4px 0; }
+  .hbars b { font: 500 .8rem/1 var(--mono); color: var(--ink); }
+  /* Exhibit B: memory, first chat and two months in */
+  .memx { margin-top: 1.75rem; }
+  .memx-grid { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 760px) { .memx-grid { grid-template-columns: 1fr; } }
+  .memx-card { border: 1px solid var(--ink); background: var(--paper); min-width: 0; }
+  .memx-card .bar { padding: .5rem .75rem; border-bottom: 1px solid var(--ink); font: 500 .72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  .memx-card .memory { min-height: 0; }
+  .memx-chat { border: 1px solid var(--ink); background: var(--chat-bg); min-height: 14rem; min-width: 0; }
 
   /* recording mode for the demo video (vero.co.in/work/whatsapp-purchase-agent/#video) */
   .vcap { display: none; }
-  .video-mode .mast, .video-mode .skip, .video-mode .head, .video-mode .facts, .video-mode .sec, .video-mode .close, .video-mode .offer, .video-mode .foot, .video-mode .caption, .video-mode .replay-controls, .video-mode .exhibit > header { display: none !important; }
+  .video-mode .mast, .video-mode .memx, .video-mode .dash, .video-mode .skip, .video-mode .head, .video-mode .facts, .video-mode .sec, .video-mode .close, .video-mode .offer, .video-mode .foot, .video-mode .caption, .video-mode .replay-controls, .video-mode .exhibit > header { display: none !important; }
   .video-mode main { max-width: none; padding: 0; }
   .video-mode .exhibit { border: 0; margin: 0; }
   .video-mode .vcap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.2rem; border-bottom: 1px solid var(--ink); }
@@ -105,20 +167,20 @@
 
 <main id="main">
   <div class="head">
-    <p class="kicker"><b>A</b>Selected work · WhatsApp agent</p>
-    <h1>An AI agent that handles traders' laptop offers on WhatsApp</h1>
-    <p class="lede">Built for a listed IT hardware refurbisher in India that buys used corporate laptops and desktops. Traders send offers all day as text, voice notes, photos, Excel sheets and PDFs. The agent reads each one, asks for what's missing in a single message, prices it against the buying sheet, negotiates inside set limits and hands the deal to a buyer to approve.</p>
+    <p class="kicker"><b>A</b>Selected work · WhatsApp procurement agent</p>
+    <h1>An AI agent that runs procurement on WhatsApp, from requirement to deal</h1>
+    <p class="lede">Built for a listed IT hardware refurbisher in India that buys used corporate laptops and desktops from hundreds of traders. The agent sends the team's open requirements to the right traders, reads every offer that comes back as text, photos, Excel sheets or PDFs, asks for what's missing in one message, prices it, negotiates inside set limits and closes routine deals itself, sending anything unusual to a buyer. It remembers every trader, and the owner sees the whole pipeline in one place.</p>
   </div>
 
   <dl class="facts">
     <div><dt>Client</dt><dd>Listed IT hardware refurbisher, India</dd></div>
     <div><dt>Built in</dt><dd>About 3 weeks to a live WhatsApp demo</dd></div>
-    <div><dt>Status</dt><dd><span class="chip test">In client testing</span></dd></div>
+    <div><dt>Status</dt><dd><span class="chip live">Live on the client's WhatsApp</span></dd></div>
     <div><dt>Runs on</dt><dd>The client's server, WhatsApp number and AI account</dd></div>
   </dl>
 
   <section class="exhibit" aria-labelledby="ex-a">
-    <header><span id="ex-a">Exhibit A · Replay of four chats</span><span class="dummy">Dummy data</span></header>
+    <header><span id="ex-a">Exhibit A · Replay of five chats</span></header>
     <div class="langbar">
       <span>Chats in</span>
       <div class="seg" role="group" aria-label="Chat language">
@@ -127,6 +189,9 @@
       </div>
     </div>
     <div class="vcap"><div><p class="kicker" id="vkick">WhatsApp purchase agent · replay</p><h2 id="vtitle">Offer 1: a lot of 40 laptops</h2></div><p class="kicker">vero.co.in</p></div>
+    <ol class="strip" id="strip" aria-label="Where this chat is in the buying process"></ol>
+    <p class="strip-now" id="strip-now"></p>
+    <p class="today" id="today"></p>
     <div class="stage replay">
       <div class="phone" aria-label="Chat with a trader">
         <div class="top"><span id="trader-name">Trader · Rahul Traders</span><small id="desk">Purchase desk number</small></div>
@@ -134,7 +199,9 @@
       </div>
       <div class="sheet">
         <div class="bar"><span id="sheet-tab">Control sheet · Offers tab</span><span id="sheet-id">Offer #1042</span></div>
+        <div class="tabs" role="group" aria-label="Sheet tab"><button type="button" id="tab-offers" aria-pressed="true">Offers</button><button type="button" id="tab-memory" aria-pressed="false">Trader memory</button></div>
         <div class="tbl-wrap" style="border:0"><table><tbody id="sheet"></tbody></table></div>
+        <ul class="memory" id="memory" hidden></ul>
         <div class="toggles" id="toggles"></div>
         <div class="now" id="now" aria-live="polite"></div>
       </div>
@@ -142,6 +209,7 @@
     <div class="replay-controls">
       <div class="seg" role="group" aria-label="Choose an offer">
         <button class="btn" type="button" id="s-deal" aria-pressed="true">Deal agreed</button>
+        <button class="btn" type="button" id="s-lot" aria-pressed="false">Stock list → quote</button>
         <button class="btn" type="button" id="s-esc" aria-pressed="false">Unusual offer</button>
         <button class="btn" type="button" id="s-hand" aria-pressed="false">Buyer steps in</button>
         <button class="btn" type="button" id="s-order" aria-pressed="false">Distributor order<span class="example-tag">Example</span></button>
@@ -152,7 +220,57 @@
       </div>
     </div>
   </section>
-  <p class="caption">The chats, prices and names are made up. The first three follow the steps the client's agent takes, with text, photos, Excel sheets and PDF lists in the same chat. "Distributor order" shows the same engine set up for incoming retail orders: an example of how we would configure it for a distributor, not a client deployment. Switch the chats between English (prices in US dollars) and Hindi + English (prices in rupees).</p>
+  <p class="caption">The chats, prices and names are made up. The first four follow the steps the client's agent takes, with text, photos, Excel sheets and PDF lists in the same chat. "Distributor order" shows the same engine set up for incoming retail orders: an example of how we would configure it for a distributor, not a client deployment. Switch the chats between English (prices in US dollars) and Hindi + English (prices in rupees).</p>
+
+  <section class="exhibit memx" aria-labelledby="ex-m">
+    <header><span id="ex-m">Exhibit B · The agent gets to know each trader</span></header>
+    <div class="langbar">
+      <span>Same offer, same trader</span>
+      <div class="seg" role="group" aria-label="When">
+        <button class="btn" type="button" id="mx-first" aria-pressed="true">First chat</button>
+        <button class="btn" type="button" id="mx-later" aria-pressed="false">Two months in</button>
+      </div>
+    </div>
+    <div class="stage memx-grid">
+      <div class="memx-card"><div class="bar">Trader memory</div><ul class="memory" id="mx-mem"></ul></div>
+      <div class="chat memx-chat"><div class="msg in" id="mx-in"></div><div class="msg out" id="mx-out"></div></div>
+    </div>
+    <p class="now" id="mx-now" aria-live="polite"></p>
+  </section>
+
+  <section class="exhibit dash" aria-labelledby="ex-c">
+    <header><span id="ex-c">Exhibit C · The owner's dashboard</span></header>
+    <div class="stage">
+      <dl class="tiles">
+        <div><dt>Messages today</dt><dd>214</dd></div>
+        <div><dt>Offers today</dt><dd>37</dd></div>
+        <div><dt>Agent handled</dt><dd>81%</dd></div>
+        <div><dt>Buyer stepped in</dt><dd>4</dd></div>
+        <div><dt>Escalated</dt><dd>3</dd></div>
+        <div><dt>Median reply</dt><dd>34 s <small>incl. the 30 s wait</small></dd></div>
+        <div><dt>Time to outcome</dt><dd>2 h 40 m <small>median</small></dd></div>
+        <div class="measured"><dt>Accuracy <span>Measured</span></dt><dd>92 of 92 <small>offers found</small></dd><dd>99% <small>items read right</small></dd><dd>98% <small>prices read right</small></dd></div>
+      </dl>
+      <div class="dash-row">
+        <figure class="panel">
+          <figcaption><b>Offers per day</b><span class="legend"><i style="background:#2E6B3A"></i>Agent handled<i style="background:#D19B3E"></i>Buyer or escalated</span></figcaption>
+          <svg viewBox="0 0 560 230" role="img" aria-labelledby="c7-t c7-d" class="c7"><title id="c7-t">Offers per day, last 7 days</title><desc id="c7-d">Stacked bars: offers the agent handled, and offers a buyer took or that were escalated. Today 37: 30 by the agent, 7 by a buyer.</desc><line x1="34" x2="548" y1="190.0" y2="190.0" stroke="#D9D9D4" stroke-width="1"/><text x="28" y="193.5" text-anchor="end" class="ax">0</text><line x1="34" x2="548" y1="134.0" y2="134.0" stroke="#D9D9D4" stroke-width="1"/><text x="28" y="137.5" text-anchor="end" class="ax">15</text><line x1="34" x2="548" y1="78.0" y2="78.0" stroke="#D9D9D4" stroke-width="1"/><text x="28" y="81.5" text-anchor="end" class="ax">30</text><line x1="34" x2="548" y1="22.0" y2="22.0" stroke="#D9D9D4" stroke-width="1"/><text x="28" y="25.5" text-anchor="end" class="ax">45</text><g class="bar"><title>Mon: 38 offers. Agent handled 31, buyer or escalated 7</title><rect x="57.7" y="74.3" width="26" height="115.7" fill="#2E6B3A"/><path d="M57.7,72.3 V50.1 Q57.7,46.1 61.7,46.1 H79.7 Q83.7,46.1 83.7,50.1 V72.3 Z" fill="#D19B3E"/><rect x="49.7" y="22" width="42" height="168" fill="transparent"/></g><text x="70.7" y="206" text-anchor="middle" class="ax">Mon</text><g class="bar"><title>Tue: 34 offers. Agent handled 28, buyer or escalated 6</title><rect x="131.1" y="85.5" width="26" height="104.5" fill="#2E6B3A"/><path d="M131.1,83.5 V65.1 Q131.1,61.1 135.1,61.1 H153.1 Q157.1,61.1 157.1,65.1 V83.5 Z" fill="#D19B3E"/><rect x="123.1" y="22" width="42" height="168" fill="transparent"/></g><text x="144.1" y="206" text-anchor="middle" class="ax">Tue</text><g class="bar"><title>Wed: 42 offers. Agent handled 34, buyer or escalated 8</title><rect x="204.6" y="63.1" width="26" height="126.9" fill="#2E6B3A"/><path d="M204.6,61.1 V35.2 Q204.6,31.2 208.6,31.2 H226.6 Q230.6,31.2 230.6,35.2 V61.1 Z" fill="#D19B3E"/><rect x="196.6" y="22" width="42" height="168" fill="transparent"/></g><text x="217.6" y="206" text-anchor="middle" class="ax">Wed</text><g class="bar"><title>Thu: 35 offers. Agent handled 30, buyer or escalated 5</title><rect x="278.0" y="78.0" width="26" height="112.0" fill="#2E6B3A"/><path d="M278.0,76.0 V61.3 Q278.0,57.3 282.0,57.3 H300.0 Q304.0,57.3 304.0,61.3 V76.0 Z" fill="#D19B3E"/><rect x="270.0" y="22" width="42" height="168" fill="transparent"/></g><text x="291.0" y="206" text-anchor="middle" class="ax">Thu</text><g class="bar"><title>Fri: 40 offers. Agent handled 33, buyer or escalated 7</title><rect x="351.4" y="66.8" width="26" height="123.2" fill="#2E6B3A"/><path d="M351.4,64.8 V42.7 Q351.4,38.7 355.4,38.7 H373.4 Q377.4,38.7 377.4,42.7 V64.8 Z" fill="#D19B3E"/><rect x="343.4" y="22" width="42" height="168" fill="transparent"/></g><text x="364.4" y="206" text-anchor="middle" class="ax">Fri</text><g class="bar"><title>Sat: 26 offers. Agent handled 22, buyer or escalated 4</title><rect x="424.9" y="107.9" width="26" height="82.1" fill="#2E6B3A"/><path d="M424.9,105.9 V94.9 Q424.9,90.9 428.9,90.9 H446.9 Q450.9,90.9 450.9,94.9 V105.9 Z" fill="#D19B3E"/><rect x="416.9" y="22" width="42" height="168" fill="transparent"/></g><text x="437.9" y="206" text-anchor="middle" class="ax">Sat</text><g class="bar"><title>Today: 37 offers. Agent handled 30, buyer or escalated 7</title><rect x="498.3" y="78.0" width="26" height="112.0" fill="#2E6B3A"/><path d="M498.3,76.0 V53.9 Q498.3,49.9 502.3,49.9 H520.3 Q524.3,49.9 524.3,53.9 V76.0 Z" fill="#D19B3E"/><rect x="490.3" y="22" width="42" height="168" fill="transparent"/></g><text x="511.3" y="206" text-anchor="middle" class="ax cur">Today</text><text x="511.3" y="43.9" text-anchor="middle" class="val">37</text></svg>
+          <details class="tview"><summary>Show as a table</summary><table><thead><tr><th>Day</th><th>Agent handled</th><th>Buyer or escalated</th><th>Offers</th></tr></thead><tbody><tr><td>Mon</td><td>31</td><td>7</td><td>38</td></tr><tr><td>Tue</td><td>28</td><td>6</td><td>34</td></tr><tr><td>Wed</td><td>34</td><td>8</td><td>42</td></tr><tr><td>Thu</td><td>30</td><td>5</td><td>35</td></tr><tr><td>Fri</td><td>33</td><td>7</td><td>40</td></tr><tr><td>Sat</td><td>22</td><td>4</td><td>26</td></tr><tr><td>Today</td><td>30</td><td>7</td><td>37</td></tr></tbody></table></details>
+        </figure>
+        <figure class="panel">
+          <figcaption><b>Escalations by reason</b><span>This week</span></figcaption>
+          <ul class="hbars"><li><span class="lbl">A question only a person can answer</span><span class="track" title="A question only a person can answer: 11 this week"><span class="fill" style="width:100%"></span></span><b>11</b></li><li><span class="lbl">Unknown model · <a href="#ex-a" data-scn="esc">see it</a></span><span class="track" title="Unknown model: 9 this week"><span class="fill" style="width:82%"></span></span><b>9</b></li><li><span class="lbl">Outside the price band</span><span class="track" title="Outside the price band: 7 this week"><span class="fill" style="width:64%"></span></span><b>7</b></li><li><span class="lbl">Large lot · <a href="#ex-a" data-scn="esc">see it</a></span><span class="track" title="Large lot: 5 this week"><span class="fill" style="width:45%"></span></span><b>5</b></li></ul>
+        </figure>
+      </div>
+      <figure class="panel">
+        <figcaption><b>The team</b><span>This week</span></figcaption>
+        <div class="tbl-wrap" style="border:0"><table>
+          <thead><tr><th>Buyer</th><th>Exceptions approved</th><th>Chats taken over</th><th>Time to approve</th></tr></thead>
+          <tbody><tr><td>Arjun</td><td>14</td><td>3</td><td>6 min</td></tr><tr><td>Neha</td><td>11</td><td>1</td><td>11 min</td></tr><tr><td>Karan</td><td>7</td><td>0</td><td>14 min</td></tr></tbody>
+        </table></div>
+      </figure>
+    </div>
+  </section>
 
   <div style="height:2rem"></div>
 
@@ -168,15 +286,46 @@
     <div class="label">What we built</div>
     <div class="body">
       <ul>
-        <li><b>Takes any format.</b> Text, voice notes, photos, Excel sheets and PDFs. Most WhatsApp bots stop at typed text; this one reads whatever a trader sends.</li>
-        <li><b>Handles big lots.</b> Large lot lists sent as Excel sheets or PDFs are processed in the background, line by line.</li>
-        <li><b>Reads the offer.</b> Pulls model, processor, generation, RAM, storage, quantity and price out of a loose message in English, Hindi or Hinglish.</li>
-        <li><b>Asks once.</b> If battery health, grade, chargers or faults are missing, it asks for all of them in one message, not one question at a time.</li>
-        <li><b>Prices it.</b> Works out a target price from the company's own buying sheet, by model, generation and grade.</li>
-        <li><b>Negotiates inside limits.</b> Opens a little below target, moves to target, and never goes above the buyer's ceiling.</li>
-        <li><b>Hands over.</b> Unusual offers (very large lots, unknown models) go straight to a buyer. Every purchase needs a buyer's approval before the agent confirms it.</li>
-        <li><b>Logs everything.</b> Each offer lands in the team's sheet as a row with its outcome: won, lost or escalated.</li>
+        <li><b>Sends the requirements.</b> The team's open requirements go to each trader at the hour they usually write, at most once in 3 days, and only the ones that fit what that trader deals in.</li>
+        <li><b>Takes any format.</b> Typed text in English, Hindi and Hinglish, photos, Excel sheets and PDFs. Voice notes are kept with the chat for a buyer.</li>
+        <li><b>Reads the offer.</b> Pulls model, processor, generation, RAM, storage, quantity and price out of a loose line, a photo or a list.</li>
+        <li><b>Asks once.</b> Every missing detail goes in one numbered message, not one question at a time.</li>
+        <li><b>Quotes whole lists.</b> A stock list of hundreds or thousands of rows is grouped into priced lines and drafted as one quotation; a lot above the agent's limits waits for a buyer to approve.</li>
+        <li><b>Prices it.</b> A target price from the company's ERP, or its buying sheet where the ERP has none, by model, generation and grade.</li>
+        <li><b>Negotiates inside limits.</b> Opens below target, moves to target, and never goes above the walk-away price.</li>
+        <li><b>Closes routine deals itself.</b> A deal inside the limits the buyers set is agreed automatically. Anything outside them goes to a buyer. Agreed deals go into the ERP.</li>
+        <li><b>Remembers every trader.</b> What each trader deals in, their usual terms, their language and what they promised. It reads this before every reply, and buyers' notes feed it.</li>
+        <li><b>The AI reads, code decides.</b> The AI reads messages and drafts plain replies. Every price in a message comes from code and is checked before it goes.</li>
+        <li><b>Steps back for a buyer.</b> When a buyer replies from the WhatsApp app, the agent stays out of that chat until 3 hours after the buyer's last message.</li>
+        <li><b>Logs everything.</b> Every trader message gets a record, and every offer lands in the team's sheet with its outcome: won, lost or escalated.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="label">Measured</div>
+    <div class="body">
+      <dl class="facts" style="margin:0">
+        <div><dt>Offers found</dt><dd>92 of 92</dd></div>
+        <div><dt>Items read right</dt><dd>99%</dd></div>
+        <div><dt>Prices read right</dt><dd>98%</dd></div>
+        <div><dt>Stock list</dt><dd>1,475 rows to 128 priced lines</dd></div>
+      </dl>
+      <p>Measured on 200 live trader messages, labelled by hand. Every trader message gets a record. The agent works out each reply in under 5 seconds, then waits 30 seconds by design, so a trader can finish sending.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="label">Where it fits your business</div>
+    <div class="body">
+      <p>The same job turns up wherever a team buys from many suppliers over WhatsApp:</p>
+      <ul>
+        <li>Distributors restocking from brands and wholesalers</li>
+        <li>Manufacturers buying materials and parts from vendors</li>
+        <li>Traders and refurbishers buying stock in lots</li>
+      </ul>
+      <p>Requirements go out, offers come back in every format, and someone has to price, chase, haggle and log each one. The agent does that part, your team approves the deals, and you see all of it in one place.</p>
+      <p>The same engine works the other way round too: sales follow-ups, order taking and customer coordination on WhatsApp.</p>
     </div>
   </section>
 
@@ -189,8 +338,10 @@
         <tbody>
           <tr><td>Agent on/off per trader</td><td>Keep the agent away from key accounts</td></tr>
           <tr><td>Kill switch</td><td>Stops all agent replies at once</td></tr>
-          <tr><td>Hand-reply pause</td><td>When a buyer types in a chat, the agent stays out of it for 12 hours</td></tr>
-          <tr><td>Buying sheet</td><td>Target prices by model, generation and grade; buyers edit it as the market moves</td></tr>
+          <tr><td>Hand-reply pause</td><td>When a buyer types in a chat, the agent stays out of it until 3 hours after the buyer's last message</td></tr>
+          <tr><td>Requirements</td><td>What the team needs to buy; the agent sends each trader the ones that fit</td></tr>
+          <tr><td>Trader memory</td><td>What the agent knows about each trader; buyers add notes and it reads them</td></tr>
+          <tr><td>Buying sheet and ERP</td><td>Target prices by model, generation and grade; buyers edit them as the market moves</td></tr>
           <tr><td>Won / Lost / Escalated tabs</td><td>Every offer and its outcome, for review and reporting</td></tr>
         </tbody>
       </table></div>
@@ -204,7 +355,8 @@
         <li><b>Week 1</b><span>Read three months of the purchase team's WhatsApp chats to learn how traders write offers and how buyers price them. Agreed the rules: opening counter, ceiling, what counts as unusual.</span></li>
         <li><b>Week 2</b><span>Offer reading, pricing against the buying sheet, and the control sheet with its tabs and switches.</span></li>
         <li><b>Week 3</b><span>Negotiation and hand-over to buyers. Live demo on WhatsApp with the client's team.</span></li>
-        <li><b>Now</b><span>The client is testing it on their own server with their own AI account. Next in build: checking a trader's specs on the web.</span></li>
+        <li><b>Since</b><span>Whole stock lists quoted as one, prices from the client's ERP, a memory for every trader, and requirement messages sent at each trader's hour.</span></li>
+        <li><b>Now</b><span>Live on the client's WhatsApp number and server, with their traders.</span></li>
       </ol>
     </div>
   </section>
@@ -214,8 +366,8 @@
     <div class="body">
       <ul>
         <li><b>One question beats five.</b> Traders ignore a bot that asks one thing at a time. Asking for every missing detail in a single message gets answers.</li>
-        <li><b>Humans approve, the agent does the legwork.</b> Buyers trusted it faster once every purchase still needed their tap.</li>
-        <li><b>The WhatsApp provider was the slowest part.</b> The agent replies in under 10 seconds. Message delivery through the provider sometimes added minutes, so we measure each step separately.</li>
+        <li><b>Trust first, then autonomy.</b> During testing a buyer approved every deal. Once the numbers held up, routine deals went automatic, and buyers now see only the exceptions.</li>
+        <li><b>Fast is not the same as instant.</b> The agent works out a reply in under 5 seconds, then waits 30 seconds on purpose, so a trader who sends three messages in a row gets one answer, not three.</li>
         <li><b>A sheet is a fine control panel.</b> The team already lives in spreadsheets. Switches there got used from day one.</li>
       </ul>
     </div>
@@ -296,102 +448,136 @@
   var ORDER_FIELDS = ["Retailer", "Line 1", "Line 2", "Line 3", "Line 4", "Delivery", "Order value", "Credit check", "Status"];
   var DEAL_FIELDS = ["Model", "Processor", "RAM / storage", "Quantity", "Asking price", "Battery health", "Grade", "Chargers", "Faults", "Pricing", "Target price", "Agent's offer", "Buyer's ceiling", "Status"];
   var ESC_FIELDS = ["File", "Model", "Processor", "Quantity", "Asking price", "Flags", "Buyer's ceiling", "Status"];
-  var KEYS = ["deal", "esc", "hand", "order"];
+  var LOT_FIELDS = ["File", "Rows read", "Priced lines", "Units", "Not priced", "Quote (As Is)", "Buyer", "Status"];
+  var KEYS = ["deal", "lot", "esc", "hand", "order"];
 
   function build(lang) {
     function L(hi, en) { return lang === "en" ? en : hi; }
     var BUYER = "Buyer · " + L("Arjun", "Sam");
     return {
-      deal: {
+      deal: { memory: L(["Writes in Hinglish, short messages", "Deals in Dell and Lenovo, 8th gen and up", "Quotes +GST, ships from Delhi", "Usually writes between 10:00 and 11:00", "Last week: said more 5490s were coming"], ["Writes short messages in English", "Deals in Dell and Lenovo, 8th gen and up", "Quotes before tax, ships from own warehouse", "Usually writes between 10:00 and 11:00", "Last week: said more 5490s were coming"]),
         title: "Offer 1: a lot of 40 laptops", trader: L("Rahul Traders", "Omar"), id: "Offer #1042", fields: DEAL_FIELDS,
         steps: [
-          { k: "in", t: "10:02", x: L("bhai 40 pc dell 5490 i5 8th 8/256 available, 14500 each", "40 pcs Dell 5490 i5 8th gen 8/256 available, $175 each"),
+          { k: "out", t: "10:00", stage: "req", x: L("Namaste Rahul ji. Is hafte ki requirement:\n1. Dell Latitude 5490 / 5400, i5 8th gen+, 8/256, 50 pcs\n2. Lenovo T480, i5 8th gen, 8/256, 30 pcs\nStock ho toh rate bhejiye.", "Hi Omar, this week's requirements:\n1. Dell Latitude 5490 / 5400, i5 8th gen or newer, 8/256, 50 pcs\n2. Lenovo T480, i5 8th gen, 8/256, 30 pcs\nSend your best rate if you have stock."),
+            now: "<b>Sends the requirements.</b> At 10:00, the hour its memory says this trader usually writes, and only the lines that fit what they deal in." },
+          { k: "in", stage: "offer", tick: { offers: 1 }, t: "10:02", x: L("bhai 40 pc dell 5490 i5 8th 8/256 available, 14500 each", "40 pcs Dell 5490 i5 8th gen 8/256 available, $175 each"),
             set: { "Model": "Dell Latitude 5490", "Processor": "Intel i5, 8th gen", "RAM / storage": "8 GB / 256 GB SSD", "Quantity": "40", "Asking price": L("₹14,500 per unit", "$175 per unit"), "Status": ["Reading offer", "work"] },
             now: "<b>Reads the offer.</b> Model, processor, RAM, storage, quantity and price pulled out of one loose line." },
-          { k: "in", t: "10:02", att: { type: "img", alt: "Photo of a laptop's spec label: Dell Latitude 5490, Core i5-8350U, 8GB, 256GB SSD", label: ["DELL Latitude 5490", "Core i5-8350U", "8GB RAM · 256GB SSD", "Service Tag 7XK••••"] },
+          { k: "in", stage: "offer", t: "10:02", att: { type: "img", alt: "Photo of a laptop's spec label: Dell Latitude 5490, Core i5-8350U, 8GB, 256GB SSD", label: ["DELL Latitude 5490", "Core i5-8350U", "8GB RAM · 256GB SSD", "Service Tag 7XK••••"] },
             x: L("ye dekho", "photo attached"),
             set: { "Model": "Dell Latitude 5490 (label in photo)", "Processor": "Intel i5-8350U, 8th gen" },
             now: "<b>Reads the photo too.</b> The label confirms the exact model and processor." },
-          { k: "note", x: "Missing: battery, grade, chargers, faults",
+          { k: "note", stage: "offer", tab: "memory", x: "Reads what it remembers about this trader",
+            now: "<b>Reads its memory before it replies.</b> Language, what they deal in, their usual terms and what they said last week. The reply is in their language and skips what it already has on file." },
+          { k: "note", stage: "offer", tab: "offers", x: "Missing: battery, grade, chargers, faults",
             now: "<b>Four details are missing.</b> The agent will ask for all of them in one message." },
-          { k: "out", t: "10:03", x: L("Thanks Rahul ji.", "Thanks Omar.") + " To price this right, please share:\n1. Battery health (above 70%?)\n2. Grade split (A / B / C)\n3. Chargers included?\n4. Any screen, keyboard or hinge issues?",
+          { k: "out", stage: "offer", t: "10:03", x: L("Thanks Rahul ji. Rate ke liye ye details bhej dijiye:\n1. Battery health (70% se upar?)\n2. Grade split (A / B / C)\n3. Chargers saath mein?\n4. Screen, keyboard ya hinge mein koi issue?", "Thanks Omar. To price this right, please share:\n1. Battery health (above 70%?)\n2. Grade split (A / B / C)\n3. Chargers included?\n4. Any screen, keyboard or hinge issues?"),
             set: { "Status": ["Waiting for details", "work"] } },
-          { k: "in", t: "10:09", att: { type: "xlsx", name: "40pcs_battery_grade.xlsx", meta: "1 sheet · 40 rows",
+          { k: "in", stage: "offer", t: "10:09", att: { type: "xlsx", name: "40pcs_battery_grade.xlsx", meta: "1 sheet · 40 rows",
               rows: [["#", "Tag", "Batt.", "Grade", "Note"], ["1", "7XK2QH2", "86%", "A", ""], ["2", "7XK9LM2", "78%", "B", ""], ["3", "7XK4TP2", "81%", "A", "kbd"]], more: "+ 37 more rows" },
             x: L("details sheet mein hai. charger sab ke saath", "details in the sheet. chargers with all"),
             set: { "Battery health": "75%+ on all 40 (lowest 76%)", "Grade": "30 × A, 10 × B", "Chargers": "Included", "Faults": "2 units, keyboard (rows 3 and 27)" },
             now: "<b>Reads all 40 rows.</b> Battery, grade and faults per unit, added up for pricing." },
-          { k: "note", x: L("Buying sheet: A ₹13,200 · B ₹11,800 · keyboard −₹600", "Buying sheet: A $160 · B $142 · keyboard −$10"),
+          { k: "note", stage: "priced", x: L("Buying sheet: A ₹13,200 · B ₹11,800 · keyboard −₹600", "Buying sheet: A $160 · B $142 · keyboard −$10"),
             set: { "Pricing": L("30 × ₹13,200 + 10 × ₹11,800 − 2 × ₹600 = ₹5,12,800", "30 × $160 + 10 × $142 − 2 × $10 = $6,200"), "Target price": L("₹12,820 per unit (₹5,12,800 ÷ 40)", "$155 per unit ($6,200 ÷ 40)"), "Buyer's ceiling": L("₹13,200 per unit", "$160 per unit"), "Status": ["Negotiating", "work"] },
             now: L("<b>Prices it.</b> Each grade at its buying-sheet price, less the keyboard fixes: ₹5,12,800 for 40, so ₹12,820 a unit. Ceiling set by the buyer: ₹13,200.", "<b>Prices it.</b> Each grade at its buying-sheet price, less the keyboard fixes: $6,200 for 40, so $155 a unit. Ceiling set by the buyer: $160.") },
-          { k: "out", t: "10:10", x: L("Thanks, got all 40 from your sheet. For this mix we can do ₹12,180 per unit for all 40 (30 A, 10 B, 2 with keyboard issue).", "Thanks, got all 40 from your sheet. For this mix we can do $147 per unit for all 40 (30 A, 10 B, 2 with keyboard issues)."),
+          { k: "out", stage: "negotiated", t: "10:10", x: L("Thanks, got all 40 from your sheet. For this mix we can do ₹12,180 per unit for all 40 (30 A, 10 B, 2 with keyboard issue).", "Thanks, got all 40 from your sheet. For this mix we can do $147 per unit for all 40 (30 A, 10 B, 2 with keyboard issues)."),
             set: { "Agent's offer": L("₹12,180 (opening, 5% below target)", "$147 (opening, 5% below target)") },
             now: "<b>Opens below target.</b> The opening counter is 5% under the target price." },
-          { k: "in", t: "10:14", x: L("nahi bhai, 13800 se kam nahi hoga", "no, can't go below $168") },
-          { k: "out", t: "10:14", x: L("Understood. Our best is ₹12,820 per unit for the full lot of 40.", "Understood. Our best is $155 per unit for the full lot of 40."),
+          { k: "in", stage: "negotiated", t: "10:14", x: L("nahi bhai, 13800 se kam nahi hoga", "no, can't go below $168") },
+          { k: "out", stage: "negotiated", t: "10:14", x: L("Understood. Our best is ₹12,820 per unit for the full lot of 40.", "Understood. Our best is $155 per unit for the full lot of 40."),
             set: { "Agent's offer": L("₹12,820 (target)", "$155 (target)") },
             now: "<b>Moves to target.</b> Never past the ceiling." },
-          { k: "in", t: "10:21", x: L("13200 final kar do, 40 ka lot", "$160 final for the lot of 40") },
-          { k: "note", x: L("₹13,200", "$160") + " is within the ceiling · sent to buyer for approval",
-            set: { "Status": ["Waiting for buyer", "esc"] },
-            now: "<b>A human decides.</b> The price is inside the limit, so the agent asks a buyer to approve. It never confirms a purchase on its own." },
-          { k: "buyer", t: "10:23", x: "Approved in the sheet", who: BUYER,
-            now: "<b>Buyer approves</b> with one tap in the control sheet." },
-          { k: "out", t: "10:23", x: L("Done: ₹13,200 × 40 units.", "Done: $160 × 40 units.") + " Our team will confirm pickup and payment shortly. Thank you!",
+          { k: "in", stage: "negotiated", t: "10:21", x: L("13200 final kar do, 40 ka lot", "$160 final for the lot of 40") },
+          { k: "note", stage: "approved", tick: { deals: 1 }, x: L("₹13,200", "$160") + " is inside the limits · agreed by the agent",
+            set: { "Status": ["Agreed by the agent", "won"] },
+            now: "<b>Agrees it on its own.</b> The price is inside the limits the buyers set, so the agent closes the deal itself. Anything outside them would go to a buyer." },
+          { k: "out", stage: "approved", t: "10:23", x: L("Done: ₹13,200 × 40 units.", "Done: $160 × 40 units.") + " Our team will confirm pickup and payment shortly. Thank you!",
             set: { "Agent's offer": L("₹13,200 × 40 = ₹5,28,000", "$160 × 40 = $6,400"), "Status": ["Won · logged", "won"] },
-            now: L("<b>Logged as won.</b> A text, a photo and a sheet became one priced deal, ₹52,000 below the trader's first ask.", "<b>Logged as won.</b> A text, a photo and a sheet became one priced deal, $600 below the trader's first ask.") }
+            now: L("<b>Logged as won.</b> A text, a photo and a sheet became one priced deal, ₹52,000 below the trader's first ask.", "<b>Logged as won.</b> A text, a photo and a sheet became one priced deal, $600 below the trader's first ask.") },
+          { k: "note", stage: "erp", set: { "Status": ["In the ERP · PO draft", "won"] }, x: "Deal written to the ERP · purchase order draft for 40 units",
+            now: "<b>Into the ERP.</b> The agreed deal goes into the company's ERP, so nobody types it in again." },
+          { k: "note", stage: "tracked", tab: "memory", mem: ["Today: sold the lot of 40 × Dell 5490", "Agreed: pickup within 2 days of the PO"], set: { "Status": ["Pickup due Thursday · tracked", "won"] }, x: "Memory updated · follow-up set for Monday",
+            now: "<b>Tracks it and remembers.</b> The pickup is tracked against the PO, the agreed terms go into this trader's memory, and on Monday the agent asks about the 5490s they said were coming." }
         ]
       },
-      esc: {
-        title: "Offer 2: a lot too big for the agent", trader: L("Shree Infotech", "Daniel"), id: "Offer #1043", fields: ESC_FIELDS,
+      lot: { memory: L(["Sells company buy-back lots", "Sends Excel registers, one row per laptop", "Ships from Hyderabad"], ["Sells company buy-back lots", "Sends Excel registers, one row per laptop", "Ships from own warehouse"]),
+        title: "Offer 2: a stock list of 1,200 laptops", trader: L("Vikas Infotech", "Priya"), id: "Lot #2207", fields: LOT_FIELDS, tab: "Lots tab",
         steps: [
-          { k: "in", t: "11:40", att: { type: "pdf", name: "Stock_list_500_mixed.pdf", meta: "12 pages",
+          { k: "in", stage: "offer", tick: { offers: 1 }, t: "12:05", att: { type: "xlsx", name: "buyback_register_1200.xlsx", meta: "2 sheets · 1,204 rows",
+              rows: [["#", "Model", "CPU", "RAM", "SSD"], ["1", "Latitude 7490", "i5-8350U", "8GB", "256GB"], ["2", "ThinkPad T480", "i5-8250U", "8GB", "256GB"], ["3", "EliteBook 840 G5", "i5-8350U", "16GB", "512GB"]], more: "+ 1,201 more rows" },
+            x: L("poore lot ka register bhej raha hoon. best rate batao", "sending the register for the full lot. what's your best rate"),
+            set: { "File": "buyback_register_1200.xlsx", "Status": ["Reading the list", "work"] },
+            now: "<b>Reads every row.</b> All 1,204 rows, from both sheets of the workbook." },
+          { k: "note", stage: "priced", x: "1,204 rows grouped into 86 lines · 81 priced · 5 for a person",
+            set: { "Rows read": "1,204", "Priced lines": "81 of 86", "Units": "1,198 laptops, 6 monitors", "Not priced": "5 lines: monitors and 1 unknown model" },
+            now: "<b>Groups and prices.</b> The same model and spec become one line, each priced from the ERP. Monitors and an unknown model are marked for a person." },
+          { k: "out", stage: "priced", t: "12:07", x: L("Thanks Vikas ji, poora register mil gaya: 1,204 rows. Quotation bana rahe hain, buyer ke approve karte hi bhejte hain.", "Thanks Priya, we've read the full register: 1,204 rows. We're preparing the quotation and will send it as soon as our buyer approves."),
+            set: { "Status": ["Waiting for a buyer", "work"] } },
+          { k: "note", stage: "approved", x: "Quotation drafted · waiting in the sheet for a buyer",
+            set: { "Quote (As Is)": L("₹1.55 crore (₹12,900 a unit on average)", "$185,700 ($155 a unit on average)") },
+            now: "<b>Drafts the quotation.</b> One file with every line, both grades and the totals. A lot this size is above the agent's limits, so it waits in the sheet for a buyer." },
+          { k: "buyer", stage: "approved", t: "12:31", x: "Quote approved in the sheet", set: { "Buyer": "Approved at 12:31" },
+            now: "<b>A buyer approves it</b> in the sheet." },
+          { k: "out", stage: "approved", t: "12:31", att: { type: "xlsx", name: "quotation_lot_2207.xlsx", meta: "86 lines · totals",
+              rows: [["Line", "Model", "Units", "As Is"], ["1", "Latitude 7490 i5 8th 8/256", "212", L("₹13,400", "$161")], ["2", "ThinkPad T480 i5 8th 8/256", "187", L("₹13,100", "$158")]], more: "+ 84 more lines" },
+            x: L("Vikas ji, poore lot ka quotation attached hai. Total ₹1.55 crore, As Is.", "Priya, the quotation for the full lot is attached. Total $185,700, As Is."),
+            set: { "Status": ["Quote sent", "won"] },
+            now: "<b>Sends the quote.</b> Only after the buyer's approval, and never above what the buyer approved." },
+          { k: "note", stage: "tracked", tab: "memory", mem: ["Today: quoted the lot of 1,200 · follow up in 2 days"], x: "Memory updated · follow-up set for Thursday",
+            now: "<b>Follows up.</b> The quote goes into this trader's memory, and the agent checks back on Thursday." }
+        ]
+      },
+      esc: { memory: ["Sells mixed lots of 300 units and more", "Sends lists as PDF"],
+        title: "Offer 3: a lot too big for the agent", trader: L("Shree Infotech", "Daniel"), id: "Offer #1043", fields: ESC_FIELDS,
+        steps: [
+          { k: "in", stage: "offer", tick: { offers: 1 }, t: "11:40", att: { type: "pdf", name: "Stock_list_500_mixed.pdf", meta: "12 pages",
               lines: ["STOCK LIST · 500 UNITS", "HP EliteBook 840 G5 · i5-8350U · 8/256 · 140", "Dell Latitude 7490 · i5-8350U · 8/256 · 120", "Lenovo ThinkPad T480 · i9 · 8/256 · 1  …"] },
             x: L("500 pc mix lot, list bheji hai. 9 lakh for all", "500 pcs mixed lot, list attached. $11,000 for all"),
             set: { "File": "Stock_list_500_mixed.pdf (12 pages)", "Model": "Mixed: HP, Dell, Lenovo (14 models)", "Processor": "i5 / i7, 6th–10th gen", "Quantity": "500", "Asking price": L("₹9,00,000 for the lot", "$11,000 for the lot"), "Status": ["Reading file", "work"] },
             now: "<b>Reads the 12-page PDF.</b> 500 units across 14 models, pulled into the sheet." },
-          { k: "note", x: "500 units is above the agent's limit of 100 · 3 models have no buying-sheet price · row 212: T480 with an i9",
+          { k: "note", stage: "priced", x: "500 units is above the agent's limit of 100 · 3 models have no buying-sheet price · row 212: T480 with an i9",
             set: { "Flags": "Above the 100-unit limit · 3 models not in the buying sheet · row 212: Lenovo never sold a T480 with an i9", "Status": ["Escalated to buyer", "esc"] },
             now: "<b>Knows its limits.</b> Large lots go straight to a buyer, with the list already read and the problems marked. The agent does not negotiate them." },
-          { k: "out", t: "11:41", x: "Thanks, we've read the full list. It's a big lot, so our buyer will call you today. One check: row 212 says T480 with an i9, but the T480 doesn't come with an i9. Could you confirm?" },
-          { k: "buyer", t: "11:42", x: "Escalation picked up · calling the trader", who: BUYER,
+          { k: "out", stage: "priced", stageLabel: "Handed to a buyer", tick: { escalated: 1 }, t: "11:41", x: "Thanks, we've read the full list. It's a big lot, so our buyer will call you today. One check: row 212 says T480 with an i9, but the T480 doesn't come with an i9. Could you confirm?" },
+          { k: "buyer", stage: "priced", stageLabel: "Buyer takes over", t: "11:42", x: "Escalation picked up · calling the trader", who: BUYER,
             set: { "Buyer's ceiling": "Buyer handles" },
             now: "<b>Buyer takes over</b> with the chat, the parsed list and the flags already in the sheet." }
         ]
       },
-      hand: {
-        title: "Offer 3: a buyer steps in by hand", trader: L("Mehta Computers", "Hassan"), id: "Offer #1044",
+      hand: { memory: ["Sells ThinkPads, mostly T480 and T490", "Prefers a call for orders above 10 units"],
+        title: "Offer 4: a buyer steps in by hand", trader: L("Mehta Computers", "Hassan"), id: "Offer #1044",
         steps: [
-          { k: "in", t: "16:05", x: L("T480 i5 8th 8/256 qty 15 @ 13900", "T480 i5 8th 8/256 qty 15 @ $170"),
+          { k: "in", stage: "offer", tick: { offers: 1 }, t: "16:05", x: L("T480 i5 8th 8/256 qty 15 @ 13900", "T480 i5 8th 8/256 qty 15 @ $170"),
             set: { "Model": "Lenovo ThinkPad T480", "Processor": "Intel i5, 8th gen", "RAM / storage": "8 GB / 256 GB SSD", "Quantity": "15", "Asking price": L("₹13,900 per unit", "$170 per unit"), "Status": ["Reading offer", "work"] },
             now: "<b>Reads the offer.</b>" },
-          { k: "out", t: "16:05", x: "Thanks! Please share battery health, grade split (A/B/C), chargers, and any faults.",
+          { k: "out", stage: "offer", t: "16:05", x: "Thanks! Please share battery health, grade split (A/B/C), chargers, and any faults.",
             set: { "Status": ["Waiting for details", "work"] } },
-          { k: "buyer", t: "16:07", x: L("Mehta ji, call karta hoon 5 min mein", "Hassan, I'll call you in 5 min"), who: BUYER + " (typed by hand)",
+          { k: "buyer", stage: "offer", stageLabel: "Buyer steps in", tick: { buyer: 1 }, t: "16:07", x: L("Mehta ji, call karta hoon 5 min mein", "Hassan, I'll call you in 5 min"), who: BUYER + " (typed by hand)",
             now: "<b>A buyer types in the chat.</b> This trader is a regular, so the buyer wants to handle it." },
-          { k: "note", x: "Buyer replied by hand · agent paused for this trader for 12 hours",
-            set: { "Status": ["Agent paused until 04:07", "paused"] },
+          { k: "note", stage: "offer", stageLabel: "Agent steps back", x: "Buyer replied by hand · agent paused until 3 hours after the buyer's last message",
+            set: { "Status": ["Agent paused until 19:07", "paused"] },
             pause: true,
-            now: "<b>The agent steps back</b> for 12 hours, so the trader never gets two voices at once." }
+            now: "<b>The agent steps back</b> until 3 hours after the buyer's last message, so the trader never gets two voices at once." }
         ]
       },
-      order: {
+      order: { memory: ["Orders on Tuesdays and Fridays", "Pays within 15 days"],
         title: "Example: a distributor's retail order", trader: L("Sai Kirana Stores", "Corner Mart"), role: "Retailer", id: "Order #5518", tab: "Orders tab", fields: ORDER_FIELDS, example: true,
         steps: [
-          { k: "in", t: "08:12", x: L("bhaiya kal ke liye: parle g 5rs 10 case, marie 5 case, tata salt 1kg 20 pkt, surf excel 1kg 12", "for tomorrow: basmati rice 5kg 10 bags, sunflower oil 5 cartons, sugar 1kg 20 packs, dish soap 12"),
+          { k: "in", stage: "sales", t: "08:12", x: L("bhaiya kal ke liye: parle g 5rs 10 case, marie 5 case, tata salt 1kg 20 pkt, surf excel 1kg 12", "for tomorrow: basmati rice 5kg 10 bags, sunflower oil 5 cartons, sugar 1kg 20 packs, dish soap 12"),
             set: { "Retailer": L("Sai Kirana Stores (R-2231)", "Corner Mart (R-2231)"), "Line 1": L("Parle-G ₹5 · 10 cases", "Basmati rice 5 kg · 10 bags"), "Line 2": L("Marie · 5 cases (pack size?)", "Sunflower oil · 5 cartons (bottle size?)"), "Line 3": L("Tata Salt 1 kg · 20 packs", "Sugar 1 kg · 20 packs"), "Line 4": L("Surf Excel 1 kg · 12 packs", "Dish soap 500 ml · 12 bottles"), "Delivery": "Tomorrow", "Status": ["Reading order", "work"] },
             now: L("<b>Reads the order.</b> Four lines in loose Hinglish, matched to the distributor's product list.", "<b>Reads the order.</b> Four loose lines, matched to the distributor's product list.") },
-          { k: "note", x: L("Price list: Marie has two pack sizes · Surf Excel 1 kg: 8 in stock", "Price list: sunflower oil comes in 1 L and 1.8 L · dish soap 500 ml: 8 in stock"),
+          { k: "note", stage: "sales", x: L("Price list: Marie has two pack sizes · Surf Excel 1 kg: 8 in stock", "Price list: sunflower oil comes in 1 L and 1.8 L · dish soap 500 ml: 8 in stock"),
             now: "<b>Checks the price list and stock.</b> One item is unclear and one is short." },
-          { k: "out", t: "08:12", x: L("Thanks Sai ji. Two quick checks:\n1. Marie: Britannia Marie Gold 120 g or 250 g?\n2. Surf Excel 1 kg: 8 in stock now. Send 8 tomorrow and 4 on Friday?", "Thanks! Two quick checks:\n1. Sunflower oil: 1 L or 1.8 L bottles?\n2. Dish soap 500 ml: 8 in stock now. Send 8 tomorrow and 4 on Friday?"),
+          { k: "out", stage: "sales", t: "08:12", x: L("Thanks Sai ji. Two quick checks:\n1. Marie: Britannia Marie Gold 120 g or 250 g?\n2. Surf Excel 1 kg: 8 in stock now. Send 8 tomorrow and 4 on Friday?", "Thanks! Two quick checks:\n1. Sunflower oil: 1 L or 1.8 L bottles?\n2. Dish soap 500 ml: 8 in stock now. Send 8 tomorrow and 4 on Friday?"),
             set: { "Status": ["Waiting for retailer", "work"] } },
-          { k: "in", t: "08:20", x: L("120g. haan theek hai, 8 abhi", "1L. yes fine, 8 now"),
+          { k: "in", stage: "sales", t: "08:20", x: L("120g. haan theek hai, 8 abhi", "1L. yes fine, 8 now"),
             set: { "Line 2": L("Marie Gold 120 g · 5 cases", "Sunflower oil 1 L · 5 cartons"), "Line 4": L("Surf Excel 1 kg · 8 now, 4 Friday", "Dish soap 500 ml · 8 now, 4 Friday") },
             now: "<b>Answers in.</b> Every line is now clear." },
-          { k: "note", x: L("Order value ₹18,640", "Order value $642") + " · within the retailer's credit limit",
+          { k: "note", stage: "sales", x: L("Order value ₹18,640", "Order value $642") + " · within the retailer's credit limit",
             set: { "Order value": L("₹18,640 at today's price list", "$642 at today's price list"), "Credit check": L("Within limit (₹50,000)", "Within limit ($2,000)") },
             now: "<b>Prices it and checks credit.</b> Orders over a set value, or from new retailers, would wait for a salesperson's OK." },
-          { k: "out", t: "08:21", x: L("Order confirmed for tomorrow: Parle-G 10 cases, Marie Gold 120 g 5 cases, Tata Salt 1 kg 20, Surf Excel 1 kg 8 (4 more on Friday). Total ₹18,640.", "Order confirmed for tomorrow: basmati rice 5 kg 10 bags, sunflower oil 1 L 5 cartons, sugar 1 kg 20, dish soap 500 ml 8 (4 more on Friday). Total $642."),
+          { k: "out", stage: "sales", t: "08:21", x: L("Order confirmed for tomorrow: Parle-G 10 cases, Marie Gold 120 g 5 cases, Tata Salt 1 kg 20, Surf Excel 1 kg 8 (4 more on Friday). Total ₹18,640.", "Order confirmed for tomorrow: basmati rice 5 kg 10 bags, sunflower oil 1 L 5 cartons, sugar 1 kg 20, dish soap 500 ml 8 (4 more on Friday). Total $642."),
             set: { "Status": ["Confirmed · in dispatch sheet", "won"] },
             now: "<b>Logged for dispatch.</b> The warehouse sees a clean order, line by line. Nobody re-typed it." }
         ]
@@ -447,7 +633,7 @@
       html += "<tr><td>" + key + "</td><td class='" + cls.trim() + "'>" + esc(v) + "</td></tr>";
     });
     sheet.innerHTML = html;
-    toggles.innerHTML = SCN[cur].example ? "<span>Agent for this retailer: <b>On</b></span><span>Kill switch: <b>Off</b></span><span>Big or new-customer orders need approval: <b>Yes</b></span>" : "<span>Agent for this trader: <b>" + (paused ? "Paused 12 h" : "On") + "</b></span><span>Kill switch: <b>Off</b></span><span>Purchases need buyer approval: <b>Yes</b></span>";
+    toggles.innerHTML = SCN[cur].example ? "<span>Agent for this retailer: <b>On</b></span><span>Kill switch: <b>Off</b></span><span>Big or new-customer orders need approval: <b>Yes</b></span>" : "<span>Agent for this trader: <b>" + (paused ? "Paused 3 h" : "On") + "</b></span><span>Kill switch: <b>Off</b></span><span>Deals outside the limits go to a buyer: <b>Yes</b></span>";
   }
 
   function addBubble(s) {
@@ -482,9 +668,9 @@
     document.getElementById("vtitle").textContent = SCN[name].title;
     KEYS.forEach(function (n) { var b = document.getElementById("s-" + n); if (b) b.setAttribute("aria-pressed", n === name ? "true" : "false"); });
     drawSheet([]);
+    window.dispatchEvent(new CustomEvent("replayreset", { detail: { scn: name } }));
   }
 
-  function showAll(name) { reset(name); SCN[name].steps.forEach(function (s) { apply(s); idx++; }); now.innerHTML = "<b>Finished.</b> Press Play replay to watch it step by step, or pick another offer."; }
 
   function next(cb) {
     var steps = SCN[cur].steps;
@@ -528,12 +714,114 @@
   KEYS.forEach(function (n) { var b = document.getElementById("s-" + n); if (b) b.addEventListener("click", function () { reset(n); play(); }); });
   ["en", "hi"].forEach(function (x) {
     var b = document.getElementById("lang-" + x);
-    if (b) b.addEventListener("click", function () { if (LANG === x) return; setLang(x, true); showAll(cur); });
+    if (b) b.addEventListener("click", function () {
+      if (LANG === x) return;
+      var n = Math.max(idx, 1); setLang(x, true); reset(cur);
+      for (var j = 0; j < n && j < SCN[cur].steps.length; j++) { apply(SCN[cur].steps[j]); idx++; }
+    });
   });
 
-  // At rest: the full first conversation is visible.
+  /* Process strip, Today bar and trader memory. They follow the replaystep and replayreset events. */
+  var STAGES = [["req", "Requirements"], ["offer", "Offers"], ["priced", "Priced"], ["negotiated", "Negotiated"], ["approved", "Agreed"], ["erp", "ERP"], ["tracked", "Tracked"]];
+  var BASE = { offers: 36, deals: 11, buyer: 4, escalated: 3 };
+  var stripEl = document.getElementById("strip"), stripNow = document.getElementById("strip-now"), todayEl = document.getElementById("today");
+  var memEl = document.getElementById("memory"), tblWrap = sheet.closest(".tbl-wrap");
+  var tally = {}, mem = [], stageAt = null;
+
+  function stageIndex(k) { for (var i = 0; i < STAGES.length; i++) { if (STAGES[i][0] === k) return i; } return -1; }
+
+  function drawStrip(label) {
+    var sales = !!SCN[cur].example, reached = {}, ci = stageIndex(stageAt);
+    SCN[cur].steps.forEach(function (s) { if (s.stage) reached[s.stage] = true; });
+    stripEl.innerHTML = STAGES.map(function (st, i) {
+      var cls = sales || !reached[st[0]] ? "off" : i < ci ? "done" : i === ci ? "cur" : "";
+      return "<li class='" + cls + "'><button type='button' data-stage='" + st[0] + "'" + (i === ci ? " aria-current='step'" : "") + (cls === "off" ? " disabled" : "") + ">" + st[1] + "</button></li>";
+    }).join("");
+    stripNow.innerHTML = sales ? "<b>Sales example:</b> same engine, different steps."
+      : ci < 0 ? "Pick a stage above to jump there, or press <b>Play replay</b>."
+      : "<b>Stage " + (ci + 1) + " of 7 · " + esc(label || STAGES[ci][1]) + "</b>";
+  }
+
+  function drawToday(bump) {
+    var t = tally, agent = Math.round(100 * (t.offers - t.buyer - t.escalated) / t.offers);
+    function f(key, label, val) { return "<span" + (bump && bump.indexOf(key) > -1 ? " class='bump'" : "") + ">" + label + " <b>" + val + "</b></span>"; }
+    todayEl.innerHTML = "<span>Today</span>" + f("offers", "Offers", t.offers) + f("agent", "Agent handled", agent + "%") + f("buyer", "Buyer stepped in", t.buyer) + f("escalated", "Escalated", t.escalated) + f("deals", "Deals agreed", t.deals);
+  }
+
+  function drawMemory(fresh) {
+    memEl.innerHTML = mem.map(function (m, i) { return "<li" + (fresh && i >= mem.length - fresh ? " class='new'" : "") + ">" + esc(m) + "</li>"; }).join("");
+  }
+
+  function showTab(which) {
+    var m = which === "memory";
+    memEl.hidden = !m; tblWrap.hidden = m;
+    document.getElementById("tab-offers").setAttribute("aria-pressed", m ? "false" : "true");
+    document.getElementById("tab-memory").setAttribute("aria-pressed", m ? "true" : "false");
+    document.getElementById("sheet-tab").textContent = "Control sheet · " + (m ? "Traders tab · memory" : (SCN[cur].tab || "Offers tab"));
+  }
+
+  function jumpTo(stage) {
+    var steps = SCN[cur].steps, target = -1;
+    for (var i = 0; i < steps.length; i++) { if (steps[i].stage === stage) { target = i; break; } }
+    if (target < 0) return;
+    reset(cur);
+    for (var j = 0; j <= target; j++) { apply(steps[j]); idx++; }
+    var b = stripEl.querySelector("[data-stage='" + stage + "']"); if (b) b.focus();
+  }
+
+  window.addEventListener("replayreset", function () {
+    tally = { offers: BASE.offers, deals: BASE.deals, buyer: BASE.buyer, escalated: BASE.escalated };
+    mem = (SCN[cur].memory || []).slice(); stageAt = null;
+    drawStrip(); drawToday(); drawMemory(0); showTab("offers");
+  });
+  window.addEventListener("replaystep", function (e) {
+    var s = e.detail.step, bump = [];
+    if (s.stage) stageAt = s.stage === "sales" ? null : s.stage;
+    if (s.tick) Object.keys(s.tick).forEach(function (k) { tally[k] += s.tick[k]; bump.push(k, "agent"); });
+    if (s.mem) { mem = mem.concat(s.mem); drawMemory(s.mem.length); }
+    if (s.tab) showTab(s.tab);
+    drawStrip(s.stageLabel); drawToday(bump);
+  });
+  stripEl.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-stage]");
+    if (b && !b.disabled) jumpTo(b.getAttribute("data-stage"));
+  });
+  document.getElementById("tab-offers").addEventListener("click", function () { showTab("offers"); });
+  document.getElementById("tab-memory").addEventListener("click", function () { showTab("memory"); });
+
+  /* Exhibit B: the same offer from the same trader, in the first chat and two months in. */
+  var mxWhich = "first";
+  function drawMx() {
+    var en = LANG === "en", later = mxWhich === "later";
+    var lines = !later ? ["New trader · nothing on file yet"]
+      : en ? ["Writes short messages in English", "Deals in ThinkPads, 8th gen and up, mostly As Is", "Quotes before tax, ships from own warehouse", "Chargers always included", "Said 50 more T480s were coming this month", "Best hour: 10:00 to 11:00"]
+      : ["Writes in Hinglish, short messages", "Deals in ThinkPads, 8th gen and up, mostly As Is", "Quotes +GST, ships from Delhi", "Chargers always included", "Said 50 more T480s were coming this month", "Best hour: 10:00 to 11:00"];
+    var reply = !later
+      ? (en ? "Thanks. Before we price this, please share:\n1. Grade A or As Is?\n2. Price before tax or with tax?\n3. Where is the stock?\n4. Battery health and chargers?"
+            : "Thanks ji. Rate se pehle kuch details chahiye:\n1. Grade A ya As Is?\n2. GST ke saath ya GST alag?\n3. Stock kahan se hai?\n4. Battery health aur chargers?")
+      : (en ? "Hi Imran. Are these from the 50 T480s you mentioned? Just share battery health; we have the rest on file. We also need 20 T490s this week, if you have them."
+            : "Namaste Gupta ji. Ye unhi T480s mein se hain jo aapne bataye the? Bas battery health bata dijiye, baaki details hamare paas hain. Is hafte 20 T490 bhi chahiye, ho toh bataiye.");
+    document.getElementById("mx-mem").innerHTML = lines.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("");
+    document.getElementById("mx-in").innerHTML = "<span class='who'>" + esc(en ? "Imran" : "Gupta Computers") + "</span>" + esc(en ? "30 pcs T480 i5 8th 8/256 available, $166 each" : "bhai 30 pc T480 i5 8th 8/256 hai, 13,800") + "<time>10:12</time>";
+    document.getElementById("mx-out").innerHTML = "<span class='who'>Purchase agent</span>" + esc(reply) + "<time>10:12</time>";
+    document.getElementById("mx-now").innerHTML = later
+      ? "<b>Two months in.</b> It greets them in their language, skips the terms it already knows and remembers what they promised. One question instead of four, and only the requirements that fit what they deal in."
+      : "<b>First chat.</b> It knows nothing about this trader yet, so it asks for everything it needs.";
+    ["first", "later"].forEach(function (w) { document.getElementById("mx-" + w).setAttribute("aria-pressed", w === mxWhich ? "true" : "false"); });
+  }
+  ["first", "later"].forEach(function (w) {
+    document.getElementById("mx-" + w).addEventListener("click", function () { mxWhich = w; drawMx(); });
+  });
+  window.addEventListener("replayreset", drawMx);
+
+  /* Exhibit C: an escalation reason opens the chat that shows it. */
+  document.querySelectorAll(".hbars a[data-scn]").forEach(function (a) {
+    a.addEventListener("click", function () { reset(a.getAttribute("data-scn")); play(); });
+  });
+
+  // At rest: the first step of the first chat, ready to play.
   setLang(LANG, false);
-  showAll(cur);
+  reset(cur); next();
 
   // Recording mode for the demo videos. Add ?lang=en or ?lang=hi to pick the chat language.
   window.__runVideo = function (onEnd, opts) {
@@ -552,11 +840,11 @@
       reset(order[i]);
       setTimeout(function () { play(function () { setTimeout(function () { run(i + 1); }, 3500); }); }, 1200);
     }
-    var intro = opts.intro || ["Vero Labs · case replay · dummy data", "A WhatsApp agent that handles traders' laptop offers", "Built for a listed IT hardware refurbisher. It reads each offer, whether text, photos, Excel or PDF, asks for what's missing, prices it against the buying sheet and hands every deal to a buyer to approve."];
+    var intro = opts.intro || ["Vero Labs · case replay", "A WhatsApp agent that runs procurement, from requirement to deal", "Built for a listed IT hardware refurbisher. It sends requirements to traders, reads each offer, whether text, photos, Excel or PDF, asks for what's missing, prices it, closes routine deals itself and sends anything unusual to a buyer."];
     showCard(intro[0], intro[1], intro[2], 7000, function () { run(0); });
   };
   if (location.hash === "#video") { window.__runVideo(); }
-  if (location.hash === "#video-distributor") { window.__runVideo(null, { order: ["order", "deal"], intro: ["Vero Labs · example replay · dummy data", "A WhatsApp agent that turns retail orders into clean rows", "The same engine we built for a listed IT hardware refurbisher, set up for a distributor: it reads loose orders, checks the price list and stock, asks once, and logs the order for dispatch."] }); }
+  if (location.hash === "#video-distributor") { window.__runVideo(null, { order: ["order", "deal"], intro: ["Vero Labs · example replay", "A WhatsApp agent that turns retail orders into clean rows", "The same engine we built for a listed IT hardware refurbisher, set up for a distributor: it reads loose orders, checks the price list and stock, asks once, and logs the order for dispatch."] }); }
 })();
 </script>
 
