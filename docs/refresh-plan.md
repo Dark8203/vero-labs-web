@@ -8,6 +8,7 @@
 > - Release 2 service pages are on hold, since they conflict with this positioning.
 > - Copy rows 1-40 reviewed and applied on 30 Oct 2026. Rows 41-47 stay as they were, by decision.
 > - No go-live dates or pilot status on the site. Only the phone agent keeps "Live in production". "AI services" is back in the title, description, FAQ, footer, schema and line under the logo.
+> - **2 Dec 2026:** later changes (case studies public, the purchase agent case, Google Analytics, the AI automation and AI agents pages, the new title and company line) are recorded in `docs/work-log.md`. Where this plan and the live HTML differ, the HTML wins.
 
 Branch: `site-refresh` · Status: **awaiting review** · Written 29 Oct 2026
 

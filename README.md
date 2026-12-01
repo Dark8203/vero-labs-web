@@ -4,7 +4,8 @@ Website for [Vero Labs](https://github.com/Dark8203), an applied AI studio in Ba
 This is the v2 "Field Report" design: a light, editorial, print-inspired system defined by
 `Requirements/vero-labs-build-guide-v2.md`, which still governs visuals. Copy now follows
 `docs/refresh-plan.md` (section C) and lives in the HTML; the v2 content deck is superseded.
-Launch steps are in `docs/launch-checklist.md`. `_config.yml` keeps `Requirements/`, `docs/`
+Launch steps are in `docs/launch-checklist.md`, and the running record of decisions, commits and open
+items is `docs/work-log.md`. `_config.yml` keeps `Requirements/`, `docs/`
 and this README off the public site.
 
 Hand-written static site: no framework, no build step, no bundler. The main site (home and
@@ -21,9 +22,13 @@ vero.co.in.
 ├── 404.html            # not-found page (absolute paths, because it serves at any URL)
 ├── styles.css          # design tokens + components + responsive + motion states
 ├── main.js             # progressive enhancement: sticky bar, reveals, schematic draw-in
+├── consent.js          # analytics helpers: Europe-only consent banner and site events
 ├── work/               # case studies with replays on dummy data, plus work.css and work.js
 ├── partners/           # page for ERP and CRM implementers, CAs and agencies
 ├── for/_template.html  # template for unlisted per-conversation pages
+├── ai-automation/      # search page: AI automation, Blinkit tracker as proof
+├── ai-agents/          # search page: AI agents for WhatsApp and phone
+├── privacy/            # privacy notice: analytics, cookies, the on/off switch
 ├── robots.txt, sitemap.xml, llms.txt   # for search engines and AI assistants
 ├── <key>.txt           # IndexNow key file
 ├── CNAME               # vero.co.in
@@ -38,7 +43,7 @@ vero.co.in.
     └── audio/          # call clips (see "Dropping in the media assets")
 ```
 
-`work/` and `partners/` are public and linked from the home page. The `for/` pages are noindex,
+`work/`, `partners/`, `ai-automation/` and `ai-agents/` are public and linked from the home page. The `for/` pages are noindex,
 out of the sitemap and not linked from anywhere. Rules and history for all three are in
 `docs/outreach-pages.md`.
 
@@ -82,6 +87,12 @@ chrome --headless=new --window-size=1200,630 --hide-scrollbars \
 ```
 
 `assets/og.svg` is an editable fallback source using local serif/mono stacks.
+
+## Analytics
+
+Google Analytics runs through Google Tag Manager with Consent Mode: off in the EEA, the UK and
+Switzerland until a visitor allows it, on elsewhere. Cloudflare Web Analytics is the backup. Setup
+and the Tag Manager steps: `docs/indexing-and-analytics.md` section E.
 
 ## Deploy (GitHub Pages)
 

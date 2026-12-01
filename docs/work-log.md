@@ -1,0 +1,121 @@
+# Work log
+
+The running record of decisions, what was built, what is live and what is open. Newest first. Internal:
+`_config.yml` keeps `docs/` off vero.co.in, but the repo is public, so no client names here.
+
+## Current version (2 Dec 2026)
+
+- **Live on vero.co.in:** `origin/main` at `4fa7536` (26 Nov 2026).
+- **Local `main`:** 8 commits ahead, not pushed. Vishal tests everything on a local server
+  (`python -m http.server 8000`), then gives one go to push it all at once.
+
+| Commit | What |
+|---|---|
+| `8fbe9de` | `?src=` tag carried into WhatsApp messages; the email asks how they heard about us |
+| `39b3d94` | Sitemap and "Last updated" dates: home and /demo last changed 7 Nov |
+| `c37d605` | Docs: launch checklist status, README structure, outreach pages doc |
+| `f762b36` | Item 1: case studies and partners go public |
+| `2c30319` | Item 2: purchase agent case rebuilt |
+| `8b5f544` | Item 3: Google Analytics, consent for Europe, privacy page, events |
+| `794abcb` | Item 4: SEO and AEO, two new pages, menu spacing |
+| (this commit) | Docs: this log; README, checklist and refresh plan brought up to date |
+
+## 2 Dec 2026: the six-item work list
+
+Vishal's list, worked one at a time, one commit per item, pushed together at the end:
+1. Take the hidden /work/ pages live. **Done.**
+2. Rework the WhatsApp purchase agent showcase. **Done.**
+3. Google Analytics. **Done** (Vishal's setup steps open, below).
+4. SEO and AEO. **Done** (Vishal's off-site steps open, below).
+5. OpenAI Ads (ads in ChatGPT): how the hero reads in an ad, and whether ad copy comes from the site. **Next.**
+6. Optional: what else could be better, short of a revamp. **Not started.**
+
+### Decisions
+
+**Item 1: case studies public**
+- `/work/` and `/partners/` are public, indexed and linked from the home page. `/for/` stays hidden.
+- Their copy stays as built, under the looser /work/ rules.
+- Clients have agreed to anonymous industry descriptions (such as "Listed IT hardware refurbisher"), so
+  those are allowed anywhere on the site. Client names never.
+- Approach "link it in": each home case links to its case study, plus "See all case studies".
+- Process: one commit per item; nothing pushed until everything is tested locally.
+
+**Item 2: purchase agent showcase**
+- **Goal:** a business owner finishes the case thinking "this is meant for my business": procurement
+  handled automatically, in order, with visibility into the pipeline and the team.
+- **Approach B, process first:** a seven-stage strip that lights up as the replay plays (Requirements,
+  Offers, Priced, Negotiated, Agreed, ERP, Tracked), a Today bar, a trader-memory tab, a new "Stock list →
+  quote" chat, Exhibit B (first chat vs two months in), Exhibit C (owner's dashboard), measured figures,
+  "Where it fits your business" and one selling line.
+- **What the agent does:** it reads photos. It works out a reply in under 5 seconds, then waits 30 seconds
+  by the client's request. Writing agreed deals to the ERP is built and waits only on the client's team.
+  Status: live on the client's WhatsApp.
+- **Approval and memory:** a buyer approved every deal only during UAT. Now routine deals are agreed by the
+  agent and only exceptions go to a buyer. The buyer pause is 3 hours after the buyer's last message.
+  Per-trader memory is shown: read before every reply, so the agent gets tailored to each trader.
+- **Data on the page:** the measured numbers may be public. Dummy-data dashboards are allowed on /work/,
+  with no "Dummy data" tags anywhere (visitors know case data is illustrative); the replay caption still
+  says the chats are made up. The replay loads at its first step, not the finished chat.
+
+**Item 3: analytics**
+- Google Analytics through Google Tag Manager `GTM-NDGPLZ63` is the main analytics; Cloudflare Web
+  Analytics stays as a backup. This overrides the 29 Oct decision.
+- Consent: a banner for Europe only. Consent Mode keeps analytics off in the EEA, the UK and Switzerland
+  until a visitor allows it; on elsewhere; advertising storage off everywhere.
+- A `/privacy/` page, linked from every footer.
+- Three code builds: `contact_click` (email, WhatsApp, phone), `exhibit_interaction` (clicks in case-study
+  exhibits), and `?src=` turned into UTM tags in the head.
+- GA cannot see AI crawlers (it only counts browsers that run its script, and drops known bots). People
+  arriving from ChatGPT carry `utm_source=chatgpt.com`.
+
+**Item 4: SEO and AEO**
+- **Target searches:** custom AI development, AI automation, custom AI agency. Bangalore is secondary: out
+  of titles, once in descriptions and the hero, kept in the address and contact.
+- **Approach B:** home plus `/ai-automation/` (Blinkit tracker as proof) and `/ai-agents/` (WhatsApp and
+  phone agents as proof). The new pages follow the looser /work/ rules.
+- **"Case studies" in the top menu**, linking to /work/; on /work/ pages "Work" became "Case studies". The
+  menu gaps were widened so two-word labels read as one item.
+- **One company line everywhere:** "Vero Labs is a custom AI development studio offering AI automation and
+  AI agents to businesses in any industry. Based in Bangalore, India."
+- **Grounding:** Google says ordinary SEO applies to its AI features, Search ignores `llms.txt` (kept for
+  other services), FAQ rich results ended in May 2026, and a site must be included in Search generative AI
+  features in Search Console to appear in them.
+
+**Earlier, 1 Dec 2026**
+- `llms.txt` keeps the build times and model vendor names Alakh added on 7 Nov.
+- The launch checklist was brought up to date, with a "Still open" list at its top.
+
+### Where each item is recorded
+- **Designs and plans:** `docs/superpowers/specs/` and `docs/superpowers/plans/` (items 2 and 4).
+- **Analytics setup:** `docs/indexing-and-analytics.md` section E.
+- **Copy rules and history** for /work/, /partners/, /for/ and the two new pages: `docs/outreach-pages.md`.
+- **Launch and post-launch steps:** `docs/launch-checklist.md`.
+
+## Open items (2 Dec 2026)
+
+**Vishal, before the push**
+- Test every item on the local server, including phone width (360 px) and the language switch on the
+  purchase agent replay.
+- Read the new Hindi + English chat lines on the purchase agent page (Claude wrote them).
+- Approve the privacy page line: "If you email us or message us on WhatsApp, we use your details only to
+  reply and to work with you."
+- Then give the go to push.
+
+**Vishal, after the push**
+- **Tag Manager:** a GA4 tag set up and published in `GTM-NDGPLZ63`. Then the event trigger and tag
+  (section E). Check with Preview and GA Realtime.
+- **Google Analytics:** mark `contact_click` as a key event; add custom dimensions; data retention 14
+  months; link Search Console; an "AI assistants" channel group; an internal-traffic filter; enhanced
+  measurement.
+- **Search Console:** submit the sitemap; request indexing for home, `/ai-automation/`, `/ai-agents/` and
+  `/work/`; make sure the site is included in Search generative AI features.
+- **Bing Webmaster Tools:** submit the sitemap.
+- **Off-site, with the company line:** a LinkedIn company page (then its URL in the home schema `sameAs`),
+  a Google Business Profile, Bing Places, Clutch, GoodFirms.
+- **Lighthouse:** rerun on the live site. Tag Manager and Analytics add script weight; the bar is 90+.
+
+**Small, deferred**
+- The dashboard's team table names "Arjun" while the English replay's buyer is "Sam".
+- Seeing AI crawler visits needs the domain's DNS on Cloudflare (AI Crawl Control). Parked.
+- Older checklist items: the chatbot baseline for Gemini and Perplexity, the one-week check, Bing keyword
+  research, the schema validator.

@@ -4,18 +4,19 @@ Written 30 Oct 2026. This is the single list of what happens before and after de
 
 Status (1 Dec 2026): Release 1 has been live on `main` since 31 Oct 2026, and Release 2 is on hold. Ticked items are done, as shown by the repo, the live site (checked 1 Dec 2026) or the commit history. Items marked "Parked" wait for Release 2.
 
-### Still open (1 Dec 2026)
+### Still open (2 Dec 2026)
 
-Nobody has confirmed these yet. When one is done, tick it in its section below and remove it here.
+Nobody has confirmed these yet. When one is done, tick it in its section below and remove it here. The December list, with Vishal's steps before and after the push, is in `docs/work-log.md`.
 
-- Google Search Console: submit the sitemap, and request indexing for home and `/demo/` (section B)
+- Google Search Console: submit the sitemap; request indexing for home, `/demo/`, `/work/`, `/ai-automation/` and `/ai-agents/`; include the site in Search generative AI features (section B)
 - Bing Webmaster Tools: sitemap, URL submission, first IndexNow request, Robots.txt Tester, Site Scan (section C)
 - Listings: LinkedIn company page with its URL in the schema `sameAs`, Google Business Profile, Bing Places, Clutch, GoodFirms, Zapier and GitHub wording (sections 1 and E)
 - Manual checks on the live site: real phone and laptop, video, audio and email buttons, Cloudflare showing a visit, Lighthouse, Rich Results Test, PageSpeed, share previews (section A)
 - The one-week check, once Google and Bing are set up (section F)
 - Pre-launch items never recorded as done: Bing Keyword Research, the schema validator, the 30-second test, the final report (sections 1 and 8)
 - Chatbot baseline for Gemini and Perplexity (section D)
-- Google Analytics (added 2 Dec 2026): after the push, check in Tag Manager's Preview or Tag Assistant that the GA4 tag fires, and that visits show in GA's Realtime report (`docs/indexing-and-analytics.md` section E)
+- Google Analytics (added 2 Dec 2026): after the push, check in Tag Manager's Preview or Tag Assistant that the GA4 tag fires, and that visits show in GA's Realtime report (`docs/indexing-and-analytics.md` section E), set up the event trigger and tag, and turn on the free GA settings
+- Lighthouse on the live site once Tag Manager is live (the bar is 90+)
 
 The work ships in two releases:
 
