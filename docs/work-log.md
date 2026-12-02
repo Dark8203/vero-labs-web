@@ -6,7 +6,8 @@ The running record of decisions, what was built, what is live and what is open. 
 ## Current version (2 Dec 2026)
 
 - **Live on vero.co.in:** `origin/main` at `4fa7536` (26 Nov 2026).
-- **Local `main`:** 10 commits ahead, not pushed. Items 1 to 4 (and 4b) are closed on our side; what remains is Vishal's list below. Vishal tests everything on a local server
+- **Pushed on 2 Dec 2026:** items 1 to 4 (and 4b), the docs and the closing fixes, 11 commits in one push. The
+  commit that adds this line is the last of them. What remains is Vishal's "after the push" list below. Vishal tests everything on a local server
   (`python -m http.server 8000`), then gives one go to push it all at once.
 
 | Commit | What |
@@ -148,12 +149,15 @@ menu), the labelling case's "Dummy photo" tag and opening line, `robots.txt`'s c
 marketplace claim, and the phone exhibit's label and latency note. Kept by Vishal's earlier decisions: deals "into the
 ERP", "waits 30 seconds by design", and the old chat lines' "Thanks!".
 
-**For Vishal to decide later**
-- Home and `llms.txt` say the tracker covers Zepto and Instamart too; the case shows Blinkit. Keep only if true today.
-- Home says the labelling tool is "inside a company's ERP"; its case page says the client's own web app, with labels from the ERP.
-- The line under the logo on every page reads "AI Studio · AI Services · Bangalore, India", which puts Bangalore in every header.
-- Bangalore and Bengaluru are both used; the case footers say "Bengaluru".
-- The 404 page has no footer, so no Privacy link. The two new pages' email links skip the "How did you hear about us" line.
+**Settled by Vishal (2 Dec)**
+- The Zepto and Instamart claim and the labelling tool's wording on home stay as they are.
+- Bangalore appears only on the home page. Every other page's line under the logo is "AI Studio · AI Services",
+  footers drop the location, and /demo's description drops "in Bangalore". Facts about the work keep their city
+  (the Blinkit scan's cities, the student on the real call). The spelling is always Bangalore.
+- The 404 page has a footer with the Privacy link.
+- Before the push: Vishal tested everything locally, read the Hindi + English lines, listened to the call against
+  its captions and approved the privacy line. Then gave the go to push.
+- Still open, small: the two new pages' email links skip the "How did you hear about us" line.
 
 **Small, deferred**
 - The dashboard's team table names "Arjun" while the English replay's buyer is "Sam".
