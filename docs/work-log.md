@@ -157,6 +157,9 @@ ERP", "waits 30 seconds by design", and the old chat lines' "Thanks!".
 - The 404 page has a footer with the Privacy link.
 - Before the push: Vishal tested everything locally, read the Hindi + English lines, listened to the call against
   its captions and approved the privacy line. Then gave the go to push.
+- After the push, Lighthouse on the live site (mobile): home 96 / 100 / 96 / 100, /ai-agents/ 99 / 100 / 100 / 100, the phone
+  case 97 / 96 / 93 / 100 (performance / accessibility / best practices / SEO). Fixed the same day: the /work/ muted label
+  colour (now #6F6F69, 4.75:1 on paper) and the missing favicon on the /work/ pages, /partners/ and the /for/ template.
 - Still open, small: the two new pages' email links skip the "How did you hear about us" line.
 
 **Small, deferred**
