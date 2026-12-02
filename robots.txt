@@ -1,4 +1,4 @@
-# Vero Labs, applied AI studio in Bangalore, India. OpenAI Partner Network member.
+# Vero Labs, a custom AI development studio offering AI automation and AI agents. Based in Bangalore, India. OpenAI Partner Network member.
 # Search engines and AI assistants are welcome to read this site.
 
 User-agent: Googlebot

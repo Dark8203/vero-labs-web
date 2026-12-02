@@ -6,7 +6,7 @@ The running record of decisions, what was built, what is live and what is open. 
 ## Current version (2 Dec 2026)
 
 - **Live on vero.co.in:** `origin/main` at `4fa7536` (26 Nov 2026).
-- **Local `main`:** 9 commits ahead, not pushed. Vishal tests everything on a local server
+- **Local `main`:** 10 commits ahead, not pushed. Items 1 to 4 (and 4b) are closed on our side; what remains is Vishal's list below. Vishal tests everything on a local server
   (`python -m http.server 8000`), then gives one go to push it all at once.
 
 | Commit | What |
@@ -19,6 +19,7 @@ The running record of decisions, what was built, what is live and what is open. 
 | `8b5f544` | Item 3: Google Analytics, consent for Europe, privacy page, events |
 | `794abcb` | Item 4: SEO and AEO, two new pages, menu spacing |
 | `fafa08b` | Docs: this log; README, checklist and refresh plan brought up to date |
+| (after 4b) | Closing review: Partners in the home and /demo menus; fixes from a fresh review |
 | (after `fafa08b`) | Item 4b: the phone agent's own case page; the home case trimmed |
 
 ## 2 Dec 2026: the six-item work list
@@ -120,6 +121,9 @@ Vishal's list, worked one at a time, one commit per item, pushed together at the
 - Test every item on the local server, including phone width (360 px) and the language switch on the
   purchase agent replay.
 - Read the new Hindi + English chat lines on the purchase agent page (Claude wrote them).
+- Listen to the phone case page's unedited call against its captions and transcript, especially the six lines
+  flagged in the build data: "Hello?", "B.Tech", "Tomorrow evening works", "Does seven p.m. work?",
+  "Just so you know, the first... Great." and "That's the easy version".
 - Approve the privacy page line: "If you email us or message us on WhatsApp, we use your details only to
   reply and to work with you."
 - Then give the go to push.
@@ -136,6 +140,20 @@ Vishal's list, worked one at a time, one commit per item, pushed together at the
 - **Off-site, with the company line:** a LinkedIn company page (then its URL in the home schema `sameAs`),
   a Google Business Profile, Bing Places, Clutch, GoodFirms.
 - **Lighthouse:** rerun on the live site. Tag Manager and Analytics add script weight; the bar is 90+.
+
+**Closing review (2 Dec):** a fresh review of items 1 to 4 against these decisions and the specs. Fixed: "your team approves
+the deals" on the purchase page, the partners page's old WhatsApp wording and phone link, the /work/ intro (one replay
+is a real recording now), /demo (no clips promised, exhibits renumbered, a link to the unedited call, Partners in the
+menu), the labelling case's "Dummy photo" tag and opening line, `robots.txt`'s company line, the AI automation page's
+marketplace claim, and the phone exhibit's label and latency note. Kept by Vishal's earlier decisions: deals "into the
+ERP", "waits 30 seconds by design", and the old chat lines' "Thanks!".
+
+**For Vishal to decide later**
+- Home and `llms.txt` say the tracker covers Zepto and Instamart too; the case shows Blinkit. Keep only if true today.
+- Home says the labelling tool is "inside a company's ERP"; its case page says the client's own web app, with labels from the ERP.
+- The line under the logo on every page reads "AI Studio · AI Services · Bangalore, India", which puts Bangalore in every header.
+- Bangalore and Bengaluru are both used; the case footers say "Bengaluru".
+- The 404 page has no footer, so no Privacy link. The two new pages' email links skip the "How did you hear about us" line.
 
 **Small, deferred**
 - The dashboard's team table names "Arjun" while the English replay's buyer is "Sam".
