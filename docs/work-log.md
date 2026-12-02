@@ -160,6 +160,8 @@ ERP", "waits 30 seconds by design", and the old chat lines' "Thanks!".
 - After the push, Lighthouse on the live site (mobile): home 96 / 100 / 96 / 100, /ai-agents/ 99 / 100 / 100 / 100, the phone
   case 97 / 96 / 93 / 100 (performance / accessibility / best practices / SEO). Fixed the same day: the /work/ muted label
   colour (now #6F6F69, 4.75:1 on paper) and the missing favicon on the /work/ pages, /partners/ and the /for/ template.
+  Then on the purchase page: chat speaker names in the darker redline, timestamps and inactive tabs in the darker ink.
+  Rechecked live: the phone case 91 / 100 / 96 / 100 and the WhatsApp case 91 / 100 / 100 / 100, contrast passing, consoles clean.
 - Still open, small: the two new pages' email links skip the "How did you hear about us" line.
 
 **Small, deferred**
