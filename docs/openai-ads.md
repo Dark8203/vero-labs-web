@@ -76,3 +76,20 @@ again at the end. There is no booking calendar; the scope-call button opens a pr
 ## Remaking the images
 
 `python -X utf8 tools/ads/make_ad_images.py` renders all six images from HTML in the site's own style (needs Google Chrome).
+Add `--out <folder>` to render drafts somewhere else first. The script prints a layout check for each image (nothing
+outside the frame, no text overlapping).
+
+Redesigned 3 Dec 2026, after the first set's made-up chart and voice bars were rejected:
+- **AI automation:** real data only. Our Diwali-week Blinkit sweets tracker, drawn like the "Diwali on Blinkit" carousel.
+  The chart is the share of sponsored slots left empty each hour, Diwali against the Friday before (35% and 17% by 9 PM),
+  with the totals 6,253 searches, 223,364 product cards and 54,582 sponsored tiles. The hourly figures sit in the script.
+  `/ai-automation/` states the same figures, so the ad's claims match its landing page.
+- **AI agents:** the first 45 seconds of the recorded, unedited study-abroad call (one of our team plays the student),
+  read from the phone case page's `call-data` block and drawn as two voice-note lanes, agent and caller, with the call's
+  first two lines. The WhatsApp exchange is quoted word for word from the purchase agent case's example chat, which is
+  made up, and the image labels it "Example chat". The image shows an incoming call, so it suits the WhatsApp and
+  "chat and calls" headlines better than "AI that calls every new lead".
+
+The automation image names Blinkit. OpenAI's ad policies say advertisers may use only intellectual property they own or
+are authorized to use and must not suggest an affiliation. The image names it as a fact, with no logo. If review objects,
+change `AUTO_H1` to say "a quick-commerce app" and render again.

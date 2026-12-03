@@ -114,6 +114,13 @@ Vishal's list, worked one at a time, one commit per item, pushed together at the
   the intro and at the end of `/ai-agents/` and `/ai-automation/`.
 - The campaign brief, with ad copy within the limits, context hints, tagged landing URLs and the images, is
   `docs/openai-ads.md`. Vishal sets up the two ad groups in Ads Manager after the push.
+- **Images redesigned (3 Dec, Vishal):** Vishal rejected the first set: the automation chart "looks so fake" and the voice
+  bars (one caller block, four identical agent blocks) did not feel like talking. The new set uses real data
+  for the chart and the call: the Diwali-week Blinkit chart in the style of Vishal's "Diwali on Blinkit" carousel (empty
+  sponsored slots by hour, Diwali 35% against Friday 17% by 9 PM), and the first 45 seconds of the recorded unedited call
+  as two voice-note lanes with its first two lines. The WhatsApp lines are quoted from the purchase agent's example chat
+  and labelled "Example chat". `/ai-automation/` now states the Diwali figures, so the ad matches its landing page.
+  Details and the Blinkit-name note in `docs/openai-ads.md`.
 - Open: whether OpenAI's review accepts a B2B studio (launch categories are mainly consumer); the India minimum daily
   budget (not on OpenAI's pages); OpenAI's Measurement Pixel, only once ads run, wired into the consent banner.
 
