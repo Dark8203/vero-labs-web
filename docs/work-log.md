@@ -31,7 +31,7 @@ Vishal's list, worked one at a time, one commit per item, pushed together at the
 3. Google Analytics. **Done** (Vishal's setup steps open, below).
 4. SEO and AEO. **Done** (Vishal's off-site steps open, below).
 4b. (Added 2 Dec) The phone agent's own case page. **Done.**
-5. OpenAI Ads (ads in ChatGPT): how the hero reads in an ad, and whether ad copy comes from the site. **Next.**
+5. OpenAI Ads (ads in ChatGPT). **Prepared**; campaigns are Vishal's to launch (`docs/openai-ads.md`).
 6. Optional: what else could be better, short of a revamp. **Not started.**
 
 ### Decisions
@@ -105,6 +105,17 @@ Vishal's list, worked one at a time, one commit per item, pushed together at the
 - **Home Demo section shortened (Vishal):** only the recorded walkthrough stays; the unedited call's player moved off the
   home page and lives on the case study, with a home link: "Hear one unedited call, start to finish, with each voice drawn
   as it speaks". Home exhibits renumbered (sponsored slots is now Exhibit B).
+
+**Item 5: ChatGPT ads (3 Dec 2026)**
+- Vishal has OpenAI Ads Manager beta access. A click should lead to booking a 30-minute scope call or writing to Vishal.
+- Built: `robots.txt` names OAI-AdsBot; ad images for both landing pages in OpenAI's sizes (square 1200x1200, wide
+  1200x675) plus a share image for each (1200x630), made by `tools/ads/make_ad_images.py`; each landing page's share
+  description fits the ad limit and points to its own image; "Book a 30-minute scope call" and "Write to us" sit under
+  the intro and at the end of `/ai-agents/` and `/ai-automation/`.
+- The campaign brief, with ad copy within the limits, context hints, tagged landing URLs and the images, is
+  `docs/openai-ads.md`. Vishal sets up the two ad groups in Ads Manager after the push.
+- Open: whether OpenAI's review accepts a B2B studio (launch categories are mainly consumer); the India minimum daily
+  budget (not on OpenAI's pages); OpenAI's Measurement Pixel, only once ads run, wired into the consent banner.
 
 **Earlier, 1 Dec 2026**
 - `llms.txt` keeps the build times and model vendor names Alakh added on 7 Nov.

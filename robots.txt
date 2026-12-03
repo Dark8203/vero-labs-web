@@ -10,6 +10,10 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+# ChatGPT ads: OpenAI's ad crawler reviews the pages ads link to.
+User-agent: OAI-AdsBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
