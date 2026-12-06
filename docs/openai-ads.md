@@ -21,8 +21,30 @@ Facts below are from OpenAI's own pages, checked 3 Dec 2026: [ad policies](https
 
 ## What a click should lead to
 
-Book a 30-minute scope call, or write to Vishal (Vishal, 3 Dec 2026). Both landing pages have both buttons right under the intro and
-again at the end. There is no booking calendar; the scope-call button opens a pre-filled email. Swap in a calendar link if one is made.
+Book a 30-minute scope call, or write to Vishal (Vishal, 3 Dec 2026). Since 6 Dec 2026 (Vishal) WhatsApp is the main button and
+"Book a 30-min call" the second, under the headline, in the free-offer box (WhatsApp only), at the end, and in a bar that stays at
+the bottom of phones. There is no booking calendar; the call button opens a pre-filled email. Swap in a calendar link if one is made.
+
+Each landing page opens with the same evidence as its ad image: `/ai-automation/` the Diwali chart, `/ai-agents/` the recorded
+call (it plays on tap) with a WhatsApp chat tab. Ads tagged `utm_content=ag1` or `ag2` open the chat tab first, on the understanding that those are
+the two WhatsApp ads (Vishal, 6 Dec 2026). Every other visit opens on the call. If the ad numbering changes, change the two
+codes in the small script at the end of the exhibit in `ai-agents/index.html`.
+
+### Ad codes, as set up in Ads Manager
+
+Each ad keeps the clean destination URL (`https://vero.co.in/ai-agents/` or `https://vero.co.in/ai-automation/`) and carries
+its tags in the ad's Tracking parameters field. ag3 and ag4 were rewritten after a policy rejection on 3 Dec; their codes stay.
+
+| Ad | Tracking parameters | Opens on |
+|---|---|---|
+| ag1 · AI agents for WhatsApp | `utm_source=chatgpt-ads&utm_medium=paid&utm_campaign=ai-agents&utm_content=ag1` | WhatsApp chat tab |
+| ag2 · Let AI work your WhatsApp | `utm_source=chatgpt-ads&utm_medium=paid&utm_campaign=ai-agents&utm_content=ag2` | WhatsApp chat tab |
+| ag3 · AI agents for chat and calls | `utm_source=chatgpt-ads&utm_medium=paid&utm_campaign=ai-agents&utm_content=ag3` | Phone call tab |
+| ag4 · AI that calls every new lead | `utm_source=chatgpt-ads&utm_medium=paid&utm_campaign=ai-agents&utm_content=ag4` | Phone call tab |
+| au1 · Track Blinkit every 10 min | `utm_source=chatgpt-ads&utm_medium=paid&utm_campaign=ai-automation&utm_content=au1` | Diwali chart |
+| au2 · Automate the busywork | `utm_source=chatgpt-ads&utm_medium=paid&utm_campaign=ai-automation&utm_content=au2` | Diwali chart |
+| au3 · Custom AI on your data | `utm_source=chatgpt-ads&utm_medium=paid&utm_campaign=ai-automation&utm_content=au3` | Diwali chart |
+| au4 · AI automation, built for you | `utm_source=chatgpt-ads&utm_medium=paid&utm_campaign=ai-automation&utm_content=au4` | Diwali chart |
 
 ## Ad group: ai-agents
 

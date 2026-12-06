@@ -123,6 +123,19 @@ Vishal's list, worked one at a time, one commit per item, pushed together at the
   Details and the Blinkit-name note in `docs/openai-ads.md`.
 - Open: whether OpenAI's review accepts a B2B studio (launch categories are mainly consumer); the India minimum daily
   budget (not on OpenAI's pages); OpenAI's Measurement Pixel, only once ads run, wired into the consent banner.
+- **Landing pages rebuilt proof-first (6 Dec, Vishal):** Vishal found both pages read like documents: the proof sat two
+  to three phone screens down as paragraphs, and the ad's own picture was missing. Both now open with the exhibit beside
+  the headline (on phones, under it): on `/ai-agents/` the recorded call's first 45 seconds as voice lanes that play
+  on tap (nothing autoplays) with a WhatsApp chat tab, and on `/ai-automation/` the Diwali chart. Then proof cards
+  with their numbers (tagged Measured where measured) and a link into each case study, the free offer in its own box, and the reference text, FAQ and
+  contact. Vishal's choices: WhatsApp is the main button, booking a call second; the header has only Case studies and
+  Contact on these two pages. A contact bar stays at the bottom of phones after the hero. Ads tagged `utm_content=ag1`
+  or `ag2` (taken to be the two WhatsApp ads; Vishal to confirm in Ads Manager) open the chat tab first. New `landing.css` and `landing.js`; the page pushes a
+  `section_view` event as each part is reached (Tag Manager setup in `docs/indexing-and-analytics.md` section E).
+  Lighthouse on the local build: 99 to 100 on mobile and desktop. The tracker card's three numbers come from the
+  tracker's own database for its first week, 7 to 13 Oct 2026 (completed checks without test runs): 1,119 searches,
+  41,540 product cards, 9,934 sponsored tiles. Later history sits only on the tracker's server. The per-ad codes are in
+  `docs/openai-ads.md`.
 
 **Earlier, 1 Dec 2026**
 - `llms.txt` keeps the build times and model vendor names Alakh added on 7 Nov.

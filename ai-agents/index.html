@@ -15,6 +15,7 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDGPLZ63"></script>
   <script src="../consent.js" defer></script>
+  <script src="../landing.js" defer></script>
   <title>AI Agents for WhatsApp and Phone · Vero Labs</title>
   <meta name="description" content="AI agents for WhatsApp and phone: they read any format, follow your rules, remember each contact and hand the exceptions to your team. Built by Vero Labs.">
   <link rel="canonical" href="https://vero.co.in/ai-agents/">
@@ -32,6 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&amp;display=swap">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../landing.css">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [
     {"@type": "Service", "@id": "https://vero.co.in/ai-agents/#service", "name": "AI agents for WhatsApp and phone", "serviceType": "AI agents",
@@ -43,80 +45,142 @@
   ]}
   </script>
 </head>
-<body>
+<body class="lp-page">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="masthead wrap">
+<header class="masthead wrap lp-mast">
   <div class="masthead-top">
     <a class="wordmark" href="../">VERO LABS</a>
-    <span class="masthead-desc">AI Studio · AI Services</span>
-  </div>
-  <div class="masthead-meta">
-    <span>Field Report · AI agents</span>
-    <nav class="contents-nav" aria-label="Contents">
-      <a href="../">Home</a>
+    <nav class="contents-nav lp-nav" aria-label="Contents">
       <a href="../work/">Case studies</a>
-      <a href="../ai-automation/">AI automation</a>
-      <a href="../demo/">Demo</a>
-      <a href="../#contact">Contact</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="section wrap" aria-labelledby="agents-title">
-    <header class="section-head">
-      <div class="kicker"><span class="kicker-name">AI agents</span></div>
-      <h1 class="section-title" id="agents-title">AI agents that work your WhatsApp chats and phone calls.</h1>
-    </header>
-    <p class="section-intro">An AI agent holds a conversation for your business. It reads what a supplier or customer sends, looks up your prices and rules, replies, and hands anything unusual to a person. Vero Labs builds agents for WhatsApp and for phone calls, on your own data, and keeps them running.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="mailto:vishal@vero.co.in?subject=30-minute%20scope%20call%3A%20AI%20agents&amp;body=Hi Vishal,%0D%0A%0D%0AWhat we do by hand today:%0D%0A%0D%0ACompany and website:%0D%0A%0D%0AA good time for a 30-minute call:%0D%0A">Book a 30-minute scope call</a>
-      <a class="btn" href="mailto:vishal@vero.co.in?subject=AI%20agents">Write to us</a>
+  <section class="wrap lp-hero" aria-labelledby="agents-title">
+    <div>
+      <p class="lp-kicker">AI agents · WhatsApp and phone</p>
+      <h1 class="lp-h1" id="agents-title">AI agents that talk, price and book on WhatsApp and calls.</h1>
+      <p class="lp-lede">Two of our agents are live with clients now. Play a recorded call on the same voice engine, or read an example chat.</p>
+      <div class="lp-actions" id="hero-cta">
+        <a class="btn btn-primary" href="https://wa.me/919219763030?text=Hi%20team%2C%20I%20saw%20the%20AI%20agents%20page%20and%20want%20to%20discuss%20a%20project.">WhatsApp us</a>
+        <a class="btn btn-secondary" href="mailto:vishal@vero.co.in?subject=30-minute%20scope%20call%3A%20AI%20agents&amp;body=Hi Vishal,%0D%0A%0D%0AWhat we do by hand today:%0D%0A%0D%0ACompany and website:%0D%0A%0D%0AA good time for a 30-minute call:%0D%0A">Book a 30-min call</a>
+        <span class="lp-note">We reply within one working day.</span>
+      </div>
     </div>
 
-    <div class="annotated">
-      <div class="prose">
-        <h2 class="case-sub">Who it suits</h2>
-        <p>Teams that buy or sell over WhatsApp and spend the day pricing, chasing and logging. Sales teams that need every new lead called and qualified before a person picks up.</p>
+    <section class="lp-ex exhibit" aria-labelledby="ex-agents">
+      <header class="lp-exhead"><span id="ex-agents">Exhibit · a recorded call and an example chat</span></header>
+      <div class="lp-tabs" role="tablist" aria-label="Choose what to see">
+        <button type="button" role="tab" id="tab-call" aria-selected="true" aria-controls="panel-call">Phone call</button>
+        <button type="button" role="tab" id="tab-chat" aria-selected="false" aria-controls="panel-chat" tabindex="-1">WhatsApp chat</button>
+      </div>
 
-        <h2 class="case-sub">What the agents do</h2>
-        <ul>
-          <li><b>Read anything.</b> Messages in English, Hindi and Hinglish, plus photos, Excel sheets and PDFs.</li>
-          <li><b>Ask once.</b> Every missing detail in one message, not one question at a time.</li>
-          <li><b>Follow your rules.</b> Prices come from your ERP or price sheet, and the agent negotiates only inside your limits.</li>
-          <li><b>Close the routine, pass on the rest.</b> Routine deals are agreed automatically; anything outside the rules goes to a person.</li>
-          <li><b>Remember each contact.</b> What they deal in, their usual terms, their language and what they promised, read before every reply.</li>
-          <li><b>Call and qualify.</b> The phone agent calls each new lead, asks the qualifying questions, books visits and writes the answers into the CRM.</li>
-          <li><b>Step back.</b> When someone on your team replies in a chat, the agent stays out of it.</li>
-        </ul>
+      <div class="lp-exbody" role="tabpanel" id="panel-call" aria-labelledby="tab-call">
+        <div class="lp-callbar"><span>Recorded call, unedited</span><span id="call-timer">0:00 / 0:45</span></div>
+        <button class="lp-play" type="button" id="call-play"><i aria-hidden="true"></i><b id="call-label">Play the first 45 seconds</b></button>
+        <div class="lp-lanes">
+          <span class="lp-lab a">Agent</span><span class="lp-lab c">Caller</span>
+          <svg class="lp-wave" id="call-wave" viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="The first 45 seconds of the call: the agent on the top lane, the caller on the bottom lane. Each mark is how loud that voice was. Click to jump to a moment."><line class="mid" x1="0" x2="1000" y1="50" y2="50"/><line class="d" x1="4.4" x2="4.4" y1="25.6" y2="26.4"/><line class="c" x1="4.4" x2="4.4" y1="69.3" y2="78.7"/><line class="d" x1="13.3" x2="13.3" y1="25.6" y2="26.4"/><line class="c" x1="13.3" x2="13.3" y1="67.0" y2="81.0"/><line class="d" x1="22.2" x2="22.2" y1="25.6" y2="26.4"/><line class="c" x1="22.2" x2="22.2" y1="62.3" y2="85.7"/><line class="d" x1="31.1" x2="31.1" y1="25.6" y2="26.4"/><line class="d" x1="31.1" x2="31.1" y1="73.6" y2="74.4"/><line class="d" x1="40.0" x2="40.0" y1="25.6" y2="26.4"/><line class="d" x1="40.0" x2="40.0" y1="73.6" y2="74.4"/><line class="d" x1="48.9" x2="48.9" y1="25.6" y2="26.4"/><line class="d" x1="48.9" x2="48.9" y1="73.6" y2="74.4"/><line class="d" x1="57.8" x2="57.8" y1="25.6" y2="26.4"/><line class="d" x1="57.8" x2="57.8" y1="73.6" y2="74.4"/><line class="d" x1="66.7" x2="66.7" y1="25.6" y2="26.4"/><line class="d" x1="66.7" x2="66.7" y1="73.6" y2="74.4"/><line class="a" x1="75.6" x2="75.6" y1="5.0" y2="47.0"/><line class="d" x1="75.6" x2="75.6" y1="73.6" y2="74.4"/><line class="a" x1="84.4" x2="84.4" y1="9.7" y2="42.3"/><line class="d" x1="84.4" x2="84.4" y1="73.6" y2="74.4"/><line class="a" x1="93.3" x2="93.3" y1="9.7" y2="42.3"/><line class="d" x1="93.3" x2="93.3" y1="73.6" y2="74.4"/><line class="a" x1="102.2" x2="102.2" y1="9.7" y2="42.3"/><line class="d" x1="102.2" x2="102.2" y1="73.6" y2="74.4"/><line class="a" x1="111.1" x2="111.1" y1="5.0" y2="47.0"/><line class="d" x1="111.1" x2="111.1" y1="73.6" y2="74.4"/><line class="a" x1="120.0" x2="120.0" y1="7.3" y2="44.7"/><line class="d" x1="120.0" x2="120.0" y1="73.6" y2="74.4"/><line class="a" x1="128.9" x2="128.9" y1="12.0" y2="40.0"/><line class="d" x1="128.9" x2="128.9" y1="73.6" y2="74.4"/><line class="d" x1="137.8" x2="137.8" y1="25.6" y2="26.4"/><line class="d" x1="137.8" x2="137.8" y1="73.6" y2="74.4"/><line class="d" x1="146.7" x2="146.7" y1="25.6" y2="26.4"/><line class="c" x1="146.7" x2="146.7" y1="55.3" y2="92.7"/><line class="d" x1="155.6" x2="155.6" y1="25.6" y2="26.4"/><line class="d" x1="155.6" x2="155.6" y1="73.6" y2="74.4"/><line class="d" x1="164.4" x2="164.4" y1="25.6" y2="26.4"/><line class="d" x1="164.4" x2="164.4" y1="73.6" y2="74.4"/><line class="d" x1="173.3" x2="173.3" y1="25.6" y2="26.4"/><line class="d" x1="173.3" x2="173.3" y1="73.6" y2="74.4"/><line class="d" x1="182.2" x2="182.2" y1="25.6" y2="26.4"/><line class="d" x1="182.2" x2="182.2" y1="73.6" y2="74.4"/><line class="d" x1="191.1" x2="191.1" y1="25.6" y2="26.4"/><line class="d" x1="191.1" x2="191.1" y1="73.6" y2="74.4"/><line class="d" x1="200.0" x2="200.0" y1="25.6" y2="26.4"/><line class="d" x1="200.0" x2="200.0" y1="73.6" y2="74.4"/><line class="a" x1="208.9" x2="208.9" y1="7.3" y2="44.7"/><line class="d" x1="208.9" x2="208.9" y1="73.6" y2="74.4"/><line class="a" x1="217.8" x2="217.8" y1="7.3" y2="44.7"/><line class="d" x1="217.8" x2="217.8" y1="73.6" y2="74.4"/><line class="a" x1="226.7" x2="226.7" y1="5.0" y2="47.0"/><line class="d" x1="226.7" x2="226.7" y1="73.6" y2="74.4"/><line class="a" x1="235.6" x2="235.6" y1="9.7" y2="42.3"/><line class="d" x1="235.6" x2="235.6" y1="73.6" y2="74.4"/><line class="d" x1="244.4" x2="244.4" y1="25.6" y2="26.4"/><line class="d" x1="244.4" x2="244.4" y1="73.6" y2="74.4"/><line class="d" x1="253.3" x2="253.3" y1="25.6" y2="26.4"/><line class="d" x1="253.3" x2="253.3" y1="73.6" y2="74.4"/><line class="d" x1="262.2" x2="262.2" y1="25.6" y2="26.4"/><line class="d" x1="262.2" x2="262.2" y1="73.6" y2="74.4"/><line class="d" x1="271.1" x2="271.1" y1="25.6" y2="26.4"/><line class="c" x1="271.1" x2="271.1" y1="53.0" y2="95.0"/><line class="d" x1="280.0" x2="280.0" y1="25.6" y2="26.4"/><line class="c" x1="280.0" x2="280.0" y1="53.0" y2="95.0"/><line class="d" x1="288.9" x2="288.9" y1="25.6" y2="26.4"/><line class="d" x1="288.9" x2="288.9" y1="73.6" y2="74.4"/><line class="d" x1="297.8" x2="297.8" y1="25.6" y2="26.4"/><line class="d" x1="297.8" x2="297.8" y1="73.6" y2="74.4"/><line class="d" x1="306.7" x2="306.7" y1="25.6" y2="26.4"/><line class="d" x1="306.7" x2="306.7" y1="73.6" y2="74.4"/><line class="d" x1="315.6" x2="315.6" y1="25.6" y2="26.4"/><line class="d" x1="315.6" x2="315.6" y1="73.6" y2="74.4"/><line class="d" x1="324.4" x2="324.4" y1="25.6" y2="26.4"/><line class="d" x1="324.4" x2="324.4" y1="73.6" y2="74.4"/><line class="d" x1="333.3" x2="333.3" y1="25.6" y2="26.4"/><line class="d" x1="333.3" x2="333.3" y1="73.6" y2="74.4"/><line class="d" x1="342.2" x2="342.2" y1="25.6" y2="26.4"/><line class="d" x1="342.2" x2="342.2" y1="73.6" y2="74.4"/><line class="a" x1="351.1" x2="351.1" y1="7.3" y2="44.7"/><line class="d" x1="351.1" x2="351.1" y1="73.6" y2="74.4"/><line class="a" x1="360.0" x2="360.0" y1="14.3" y2="37.7"/><line class="d" x1="360.0" x2="360.0" y1="73.6" y2="74.4"/><line class="a" x1="368.9" x2="368.9" y1="9.7" y2="42.3"/><line class="d" x1="368.9" x2="368.9" y1="73.6" y2="74.4"/><line class="a" x1="377.8" x2="377.8" y1="14.3" y2="37.7"/><line class="d" x1="377.8" x2="377.8" y1="73.6" y2="74.4"/><line class="a" x1="386.7" x2="386.7" y1="12.0" y2="40.0"/><line class="d" x1="386.7" x2="386.7" y1="73.6" y2="74.4"/><line class="a" x1="395.6" x2="395.6" y1="14.3" y2="37.7"/><line class="d" x1="395.6" x2="395.6" y1="73.6" y2="74.4"/><line class="a" x1="404.4" x2="404.4" y1="7.3" y2="44.7"/><line class="d" x1="404.4" x2="404.4" y1="73.6" y2="74.4"/><line class="a" x1="413.3" x2="413.3" y1="12.0" y2="40.0"/><line class="d" x1="413.3" x2="413.3" y1="73.6" y2="74.4"/><line class="d" x1="422.2" x2="422.2" y1="25.6" y2="26.4"/><line class="d" x1="422.2" x2="422.2" y1="73.6" y2="74.4"/><line class="a" x1="431.1" x2="431.1" y1="5.0" y2="47.0"/><line class="d" x1="431.1" x2="431.1" y1="73.6" y2="74.4"/><line class="a" x1="440.0" x2="440.0" y1="7.3" y2="44.7"/><line class="d" x1="440.0" x2="440.0" y1="73.6" y2="74.4"/><line class="a" x1="448.9" x2="448.9" y1="12.0" y2="40.0"/><line class="d" x1="448.9" x2="448.9" y1="73.6" y2="74.4"/><line class="a" x1="457.8" x2="457.8" y1="12.0" y2="40.0"/><line class="d" x1="457.8" x2="457.8" y1="73.6" y2="74.4"/><line class="a" x1="466.7" x2="466.7" y1="19.0" y2="33.0"/><line class="d" x1="466.7" x2="466.7" y1="73.6" y2="74.4"/><line class="a" x1="475.6" x2="475.6" y1="5.0" y2="47.0"/><line class="d" x1="475.6" x2="475.6" y1="73.6" y2="74.4"/><line class="a" x1="484.4" x2="484.4" y1="7.3" y2="44.7"/><line class="d" x1="484.4" x2="484.4" y1="73.6" y2="74.4"/><line class="a" x1="493.3" x2="493.3" y1="12.0" y2="40.0"/><line class="d" x1="493.3" x2="493.3" y1="73.6" y2="74.4"/><line class="a" x1="502.2" x2="502.2" y1="14.3" y2="37.7"/><line class="d" x1="502.2" x2="502.2" y1="73.6" y2="74.4"/><line class="a" x1="511.1" x2="511.1" y1="14.3" y2="37.7"/><line class="d" x1="511.1" x2="511.1" y1="73.6" y2="74.4"/><line class="a" x1="520.0" x2="520.0" y1="14.3" y2="37.7"/><line class="d" x1="520.0" x2="520.0" y1="73.6" y2="74.4"/><line class="a" x1="528.9" x2="528.9" y1="9.7" y2="42.3"/><line class="d" x1="528.9" x2="528.9" y1="73.6" y2="74.4"/><line class="a" x1="537.8" x2="537.8" y1="12.0" y2="40.0"/><line class="d" x1="537.8" x2="537.8" y1="73.6" y2="74.4"/><line class="d" x1="546.7" x2="546.7" y1="25.6" y2="26.4"/><line class="d" x1="546.7" x2="546.7" y1="73.6" y2="74.4"/><line class="d" x1="555.6" x2="555.6" y1="25.6" y2="26.4"/><line class="d" x1="555.6" x2="555.6" y1="73.6" y2="74.4"/><line class="d" x1="564.4" x2="564.4" y1="25.6" y2="26.4"/><line class="d" x1="564.4" x2="564.4" y1="73.6" y2="74.4"/><line class="d" x1="573.3" x2="573.3" y1="25.6" y2="26.4"/><line class="c" x1="573.3" x2="573.3" y1="69.3" y2="78.7"/><line class="d" x1="582.2" x2="582.2" y1="25.6" y2="26.4"/><line class="c" x1="582.2" x2="582.2" y1="57.7" y2="90.3"/><line class="d" x1="591.1" x2="591.1" y1="25.6" y2="26.4"/><line class="c" x1="591.1" x2="591.1" y1="62.3" y2="85.7"/><line class="d" x1="600.0" x2="600.0" y1="25.6" y2="26.4"/><line class="c" x1="600.0" x2="600.0" y1="64.7" y2="83.3"/><line class="d" x1="608.9" x2="608.9" y1="25.6" y2="26.4"/><line class="c" x1="608.9" x2="608.9" y1="60.0" y2="88.0"/><line class="d" x1="617.8" x2="617.8" y1="25.6" y2="26.4"/><line class="c" x1="617.8" x2="617.8" y1="64.7" y2="83.3"/><line class="d" x1="626.7" x2="626.7" y1="25.6" y2="26.4"/><line class="c" x1="626.7" x2="626.7" y1="62.3" y2="85.7"/><line class="d" x1="635.6" x2="635.6" y1="25.6" y2="26.4"/><line class="c" x1="635.6" x2="635.6" y1="64.7" y2="83.3"/><line class="d" x1="644.4" x2="644.4" y1="25.6" y2="26.4"/><line class="c" x1="644.4" x2="644.4" y1="62.3" y2="85.7"/><line class="d" x1="653.3" x2="653.3" y1="25.6" y2="26.4"/><line class="c" x1="653.3" x2="653.3" y1="62.3" y2="85.7"/><line class="d" x1="662.2" x2="662.2" y1="25.6" y2="26.4"/><line class="d" x1="662.2" x2="662.2" y1="73.6" y2="74.4"/><line class="d" x1="671.1" x2="671.1" y1="25.6" y2="26.4"/><line class="d" x1="671.1" x2="671.1" y1="73.6" y2="74.4"/><line class="d" x1="680.0" x2="680.0" y1="25.6" y2="26.4"/><line class="d" x1="680.0" x2="680.0" y1="73.6" y2="74.4"/><line class="d" x1="688.9" x2="688.9" y1="25.6" y2="26.4"/><line class="d" x1="688.9" x2="688.9" y1="73.6" y2="74.4"/><line class="d" x1="697.8" x2="697.8" y1="25.6" y2="26.4"/><line class="d" x1="697.8" x2="697.8" y1="73.6" y2="74.4"/><line class="d" x1="706.7" x2="706.7" y1="25.6" y2="26.4"/><line class="d" x1="706.7" x2="706.7" y1="73.6" y2="74.4"/><line class="d" x1="715.6" x2="715.6" y1="25.6" y2="26.4"/><line class="d" x1="715.6" x2="715.6" y1="73.6" y2="74.4"/><line class="d" x1="724.4" x2="724.4" y1="25.6" y2="26.4"/><line class="d" x1="724.4" x2="724.4" y1="73.6" y2="74.4"/><line class="d" x1="733.3" x2="733.3" y1="25.6" y2="26.4"/><line class="d" x1="733.3" x2="733.3" y1="73.6" y2="74.4"/><line class="a" x1="742.2" x2="742.2" y1="7.3" y2="44.7"/><line class="d" x1="742.2" x2="742.2" y1="73.6" y2="74.4"/><line class="a" x1="751.1" x2="751.1" y1="5.0" y2="47.0"/><line class="d" x1="751.1" x2="751.1" y1="73.6" y2="74.4"/><line class="a" x1="760.0" x2="760.0" y1="9.7" y2="42.3"/><line class="d" x1="760.0" x2="760.0" y1="73.6" y2="74.4"/><line class="a" x1="768.9" x2="768.9" y1="14.3" y2="37.7"/><line class="d" x1="768.9" x2="768.9" y1="73.6" y2="74.4"/><line class="a" x1="777.8" x2="777.8" y1="19.0" y2="33.0"/><line class="d" x1="777.8" x2="777.8" y1="73.6" y2="74.4"/><line class="a" x1="786.7" x2="786.7" y1="7.3" y2="44.7"/><line class="d" x1="786.7" x2="786.7" y1="73.6" y2="74.4"/><line class="a" x1="795.6" x2="795.6" y1="7.3" y2="44.7"/><line class="d" x1="795.6" x2="795.6" y1="73.6" y2="74.4"/><line class="a" x1="804.4" x2="804.4" y1="9.7" y2="42.3"/><line class="d" x1="804.4" x2="804.4" y1="73.6" y2="74.4"/><line class="d" x1="813.3" x2="813.3" y1="25.6" y2="26.4"/><line class="d" x1="813.3" x2="813.3" y1="73.6" y2="74.4"/><line class="d" x1="822.2" x2="822.2" y1="25.6" y2="26.4"/><line class="d" x1="822.2" x2="822.2" y1="73.6" y2="74.4"/><line class="d" x1="831.1" x2="831.1" y1="25.6" y2="26.4"/><line class="d" x1="831.1" x2="831.1" y1="73.6" y2="74.4"/><line class="d" x1="840.0" x2="840.0" y1="25.6" y2="26.4"/><line class="d" x1="840.0" x2="840.0" y1="73.6" y2="74.4"/><line class="d" x1="848.9" x2="848.9" y1="25.6" y2="26.4"/><line class="d" x1="848.9" x2="848.9" y1="73.6" y2="74.4"/><line class="d" x1="857.8" x2="857.8" y1="25.6" y2="26.4"/><line class="c" x1="857.8" x2="857.8" y1="62.3" y2="85.7"/><line class="d" x1="866.7" x2="866.7" y1="25.6" y2="26.4"/><line class="c" x1="866.7" x2="866.7" y1="67.0" y2="81.0"/><line class="d" x1="875.6" x2="875.6" y1="25.6" y2="26.4"/><line class="c" x1="875.6" x2="875.6" y1="62.3" y2="85.7"/><line class="d" x1="884.4" x2="884.4" y1="25.6" y2="26.4"/><line class="c" x1="884.4" x2="884.4" y1="62.3" y2="85.7"/><line class="d" x1="893.3" x2="893.3" y1="25.6" y2="26.4"/><line class="c" x1="893.3" x2="893.3" y1="64.7" y2="83.3"/><line class="d" x1="902.2" x2="902.2" y1="25.6" y2="26.4"/><line class="c" x1="902.2" x2="902.2" y1="62.3" y2="85.7"/><line class="d" x1="911.1" x2="911.1" y1="25.6" y2="26.4"/><line class="c" x1="911.1" x2="911.1" y1="67.0" y2="81.0"/><line class="d" x1="920.0" x2="920.0" y1="25.6" y2="26.4"/><line class="c" x1="920.0" x2="920.0" y1="64.7" y2="83.3"/><line class="d" x1="928.9" x2="928.9" y1="25.6" y2="26.4"/><line class="c" x1="928.9" x2="928.9" y1="67.0" y2="81.0"/><line class="d" x1="937.8" x2="937.8" y1="25.6" y2="26.4"/><line class="c" x1="937.8" x2="937.8" y1="67.0" y2="81.0"/><line class="d" x1="946.7" x2="946.7" y1="25.6" y2="26.4"/><line class="c" x1="946.7" x2="946.7" y1="64.7" y2="83.3"/><line class="d" x1="955.6" x2="955.6" y1="25.6" y2="26.4"/><line class="c" x1="955.6" x2="955.6" y1="64.7" y2="83.3"/><line class="d" x1="964.4" x2="964.4" y1="25.6" y2="26.4"/><line class="c" x1="964.4" x2="964.4" y1="69.3" y2="78.7"/><line class="d" x1="973.3" x2="973.3" y1="25.6" y2="26.4"/><line class="c" x1="973.3" x2="973.3" y1="69.3" y2="78.7"/><line class="d" x1="982.2" x2="982.2" y1="25.6" y2="26.4"/><line class="d" x1="982.2" x2="982.2" y1="73.6" y2="74.4"/><line class="d" x1="991.1" x2="991.1" y1="25.6" y2="26.4"/><line class="d" x1="991.1" x2="991.1" y1="73.6" y2="74.4"/><rect class="veil" x="0" y="0" width="0" height="100" visibility="hidden"/><line class="head" x1="0" x2="0" y1="0" y2="100" visibility="hidden"/></svg>
+        </div>
+        <div class="lp-ticks" aria-hidden="true"><span style="left:0">0:00</span><span style="left:22.2%">0:10</span><span style="left:44.4%">0:20</span><span style="left:66.7%">0:30</span><span style="left:88.9%">0:40</span></div>
+        <div class="lp-say" id="call-say"><b class="c">Caller</b><span>Hello?</span><b>Agent</b><span>Hi, yes, I'm here. Are you calling about studying abroad?</span></div>
+        <p class="lp-excap">The first 45 seconds of the uncut recording: a study-abroad intake line built on the same voice engine as the phone agent below, with one of our team as the caller. Reply gaps on this call run 1.8 to 3.7 s; the latency figures below are from the real-estate agent's deployed calls.<br><a class="textlink" id="call-more" href="../work/real-estate-lead-qualification/#ex-a">Hear the whole call and watch the CRM record fill in →</a></p>
+        <audio id="call-aud" preload="none" src="../assets/audio/raw-call-01.aac"></audio>
+        <script type="application/json" id="call-turns">[{"s":"c","a":0.15,"b":1.0,"t":"Hello?"},{"s":"a","a":3.5,"b":6.0,"t":"Hi, yes, I'm here. Are you calling about studying abroad?"},{"s":"c","a":6.6,"b":6.8,"t":"Yes."},{"s":"a","a":9.25,"b":10.8,"t":"Of course. Can I start with your name?"},{"s":"c","a":12.1,"b":12.65,"t":"Vishal."},{"s":"a","a":15.8,"b":24.35,"t":"Thanks, Vishal. I'll get these details to our senior counsellor, Arjun, who will actually take your case. Which country are you looking at, or are you still deciding?"},{"s":"c","a":25.8,"b":29.55,"t":"I'm still deciding between Japan, Australia and the US."},{"s":"a","a":33.2,"b":36.35,"t":"Right, let me flag that for Arjun. And what are you planning to study?"},{"s":"c","a":38.35,"b":43.7,"t":"I'm planning on doing a master's in computer science, with a specialisation in AI."}]</script>
+      </div>
 
-        <h2 class="case-sub">Proof: a WhatsApp procurement agent, live</h2>
-        <p>For a listed IT hardware refurbisher, the agent sends requirements to hundreds of traders, reads their offers, prices them, negotiates and closes routine deals, live on the client's WhatsApp. Measured on 200 live trader messages labelled by hand: 92 of 92 offers found, 99% of items and 98% of prices read right. A stock list of 1,475 rows became 128 priced lines. Each reply is worked out in under 5 seconds; the agent then waits 30 seconds on purpose, so a trader can finish typing. About 3 weeks from kickoff to a live WhatsApp demo.</p>
-        <p><a class="textlink" href="../work/whatsapp-purchase-agent/">See the case study and watch a replay →</a></p>
+      <div class="lp-exbody" role="tabpanel" id="panel-chat" aria-labelledby="tab-chat" hidden>
+        <div class="lp-chat">
+          <p class="lp-bub"><small>Trader</small>bhai 40 pc dell 5490 i5 8th 8/256 available, 14500 each</p>
+          <p class="lp-step">Reads model, specs, quantity and price from one loose line</p>
+          <p class="lp-bub out"><small>Purchase agent</small>Thanks Rahul ji. Rate ke liye ye details bhej dijiye:<br>1. Battery health (70% se upar?)<br>2. Grade split (A / B / C)<br>3. Chargers saath mein?<br>4. Screen, keyboard ya hinge mein koi issue?</p>
+          <p class="lp-step">Asks for all four missing details in one message</p>
+          <p class="lp-bub"><small>Trader</small><span class="lp-file">40pcs_battery_grade.xlsx · 40 rows</span>details sheet mein hai. charger sab ke saath</p>
+          <p class="lp-step">Reads all 40 rows and prices them from the buying sheet, inside the buyer's limit</p>
+          <p class="lp-bub out"><small>Purchase agent</small>Thanks, got all 40 from your sheet. For this mix we can do ₹12,180 per unit for all 40 (30 A, 10 B, 2 with keyboard issue).</p>
+        </div>
+        <p class="lp-excap">An example chat from the case study, with made-up names and prices. The agent itself is live on a client's WhatsApp.<br><a class="textlink" href="../work/whatsapp-purchase-agent/">Watch the replay of five chats →</a></p>
+      </div>
+      <script>
+        (function () { try { var c = (new URLSearchParams(location.search).get('utm_content') || '').toLowerCase(); if (c !== 'ag1' && c !== 'ag2') return; var a = document.getElementById('tab-call'), b = document.getElementById('tab-chat'); a.setAttribute('aria-selected', 'false'); a.tabIndex = -1; b.setAttribute('aria-selected', 'true'); b.removeAttribute('tabindex'); document.getElementById('panel-call').hidden = true; document.getElementById('panel-chat').hidden = false; } catch (e) {} })();
+      </script>
+    </section>
+  </section>
 
-        <h2 class="case-sub">Proof: a phone agent that qualifies every lead</h2>
-        <p>For a real-estate developer, a phone agent calls each warm lead in English or Hindi, asks the qualifying questions, books site visits and writes the answers into Salesforce. Measured on deployed calls: 44 to 77 ms to first audio, and about 1.5 to 2.5 seconds for a full turn.</p>
-        <p><a class="textlink" href="../demo/">Watch the demo and see the latency →</a> · <a class="textlink" href="../work/real-estate-lead-qualification/">Read the case study and play a call →</a></p>
+  <section class="wrap lp-sec" aria-labelledby="agents-proof" data-track="proof">
+    <h2 class="lp-h2" id="agents-proof">Two agents, live with clients. Measured, not promised.</h2>
+    <div class="lp-cards">
+      <article class="lp-card">
+        <p class="lp-lab2"><span>WhatsApp · procurement</span><span class="lp-ok">Live on the client's WhatsApp</span></p>
+        <h3>A purchase agent that buys from hundreds of traders</h3>
+        <p>For a listed IT hardware refurbisher, the agent sends requirements to traders, reads their offers, prices them, negotiates and closes routine deals. A stock list of 1,475 rows became 128 priced lines. It works out each reply in under 5 seconds, then waits 30 seconds on purpose, so a trader can finish typing. About 3 weeks from kickoff to a live WhatsApp demo.</p>
+        <div class="lp-nums">
+          <div><b>92/92</b><span>offers found</span></div>
+          <div><b>99%</b><span>of items read right</span></div>
+          <div><b>98%</b><span>of prices read right</span></div>
+        </div>
+        <p class="lp-measured"><span class="lp-tag">Measured</span>on 200 live trader messages, labelled by hand.</p>
+        <div class="lp-links"><a class="textlink" href="../work/whatsapp-purchase-agent/">See the case study and watch a replay →</a></div>
+      </article>
+      <article class="lp-card">
+        <p class="lp-lab2"><span>Phone · lead qualification</span><span class="lp-ok">Live in production</span></p>
+        <h3>A phone agent that calls every new lead</h3>
+        <p>For a real-estate developer, a phone agent calls each warm lead in English or Hindi, asks the qualifying questions, books site visits and writes the answers into Salesforce.</p>
+        <div class="lp-nums">
+          <div><b>44–77</b><span>ms to first audio</span></div>
+          <div><b>~1.5–2.5</b><span>seconds a turn, as heard</span></div>
+          <div><b>2</b><span>languages, English and Hindi, on one call</span></div>
+        </div>
+        <p class="lp-measured"><span class="lp-tag">Measured</span>latency, on deployed calls.</p>
+        <div class="lp-links"><a class="textlink" href="../work/real-estate-lead-qualification/">Read the case study and play a call →</a><a class="textlink" href="../demo/">Watch the demo and see the latency →</a></div>
+      </article>
+    </div>
+  </section>
 
-        <h2 class="case-sub">Selling, too</h2>
-        <p>The same engine works the other way round too: sales follow-ups, order taking and customer coordination on WhatsApp.</p>
-
-        <h2 class="case-sub">Try it first</h2>
-        <p>For traders, distributors and refurbishers: a free prototype on your own WhatsApp or email orders, before you pay anything. <a class="textlink" href="../work/whatsapp-purchase-agent/#start">How the free prototype works →</a></p>
-
-        <h2 class="case-sub">How a project runs</h2>
-        <ol>
-          <li><b>Scope call.</b> 30 minutes. You describe the conversations; we agree what the agent may and may not do, and fix the price.</li>
-          <li><b>Working version.</b> On a sample of your own chats or calls, usually in 2 to 4 weeks.</li>
-          <li><b>Go live.</b> On your number, with switches your team controls: per contact, and a kill switch for everything.</li>
-          <li><b>After.</b> We stay on to run and tune the agent, or hand over its code and docs.</li>
-        </ol>
+  <section class="wrap lp-sec" aria-labelledby="agents-offer" data-track="offer">
+    <div class="lp-offer">
+      <p class="lp-kicker">Try it first</p>
+      <h2 id="agents-offer">A free prototype on your own WhatsApp or email orders, before you pay anything.</h2>
+      <p>For traders, distributors and refurbishers.</p>
+      <div class="lp-actions">
+        <a class="btn btn-primary" href="https://wa.me/919219763030?text=Hi%20team%2C%20I%20would%20like%20the%20free%20WhatsApp%20agent%20prototype%20on%20our%20own%20orders.">Ask for the free prototype</a>
+        <a class="textlink" href="../work/whatsapp-purchase-agent/#start">How the free prototype works →</a>
       </div>
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="agents-faq">
+  <section class="wrap lp-sec" aria-labelledby="agents-what" data-track="what">
+    <h2 class="lp-h2" id="agents-what">What the agents do</h2>
+    <div class="lp-prose">
+      <p>An AI agent holds a conversation for your business. It reads what a supplier or customer sends, looks up your prices and rules, replies, and hands anything unusual to a person. Vero Labs builds agents for WhatsApp and for phone calls, on your own data, and keeps them running.</p>
+      <ul>
+        <li><b>Read anything.</b> Messages in English, Hindi and Hinglish, plus photos, Excel sheets and PDFs.</li>
+        <li><b>Ask once.</b> Every missing detail in one message, not one question at a time.</li>
+        <li><b>Follow your rules.</b> Prices come from your ERP or price sheet, and the agent negotiates only inside your limits.</li>
+        <li><b>Close the routine, pass on the rest.</b> Routine deals are agreed automatically; anything outside the rules goes to a person.</li>
+        <li><b>Remember each contact.</b> What they deal in, their usual terms, their language and what they promised, read before every reply.</li>
+        <li><b>Call and qualify.</b> The phone agent calls each new lead, asks the qualifying questions, books visits and writes the answers into the CRM.</li>
+        <li><b>Step back.</b> When someone on your team replies in a chat, the agent stays out of it.</li>
+      </ul>
+      <p><b>Who it suits.</b> Teams that buy or sell over WhatsApp and spend the day pricing, chasing and logging. Sales teams that need every new lead called and qualified before a person picks up.</p>
+      <p><b>Selling, too.</b> The same engine works the other way round: sales follow-ups, order taking and customer coordination on WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="wrap lp-sec" aria-labelledby="agents-how" data-track="how">
+    <h2 class="lp-h2" id="agents-how">How a project runs</h2>
+    <ol class="lp-steps">
+      <li><b>Scope call</b>30 minutes. You describe the conversations; we agree what the agent may and may not do, and fix the price.</li>
+      <li><b>Working version</b>On a sample of your own chats or calls, usually in 2 to 4 weeks.</li>
+      <li><b>Go live</b>On your number, with switches your team controls: per contact, and a kill switch for everything.</li>
+      <li><b>After</b>We stay on to run and tune the agent, or hand over its code and docs.</li>
+    </ol>
+  </section>
+
+  <section class="section wrap" aria-labelledby="agents-faq" data-track="faq">
     <header class="section-head">
       <div class="kicker"><span class="kicker-name">Questions</span></div>
       <h2 class="section-title" id="agents-faq">Questions about AI agents.</h2>
@@ -141,19 +205,25 @@
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="agents-contact">
+  <section class="section wrap" id="contact" aria-labelledby="agents-contact" data-track="contact">
     <header class="section-head">
       <div class="kicker"><span class="kicker-name">Contact</span></div>
       <h2 class="section-title" id="agents-contact">Tell us which conversations eat your team's day.</h2>
     </header>
     <p class="section-intro">We reply with how an agent would handle them and what a first working version would look like on your chats or calls.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="mailto:vishal@vero.co.in?subject=30-minute%20scope%20call%3A%20AI%20agents&amp;body=Hi Vishal,%0D%0A%0D%0AWhat we do by hand today:%0D%0A%0D%0ACompany and website:%0D%0A%0D%0AA good time for a 30-minute call:%0D%0A">Book a 30-minute scope call</a>
+    <div class="lp-actions">
+      <a class="btn btn-primary" href="https://wa.me/919219763030?text=Hi%20team%2C%20I%20saw%20the%20AI%20agents%20page%20and%20want%20to%20discuss%20a%20project.">WhatsApp us</a>
+      <a class="btn btn-secondary" href="mailto:vishal@vero.co.in?subject=30-minute%20scope%20call%3A%20AI%20agents&amp;body=Hi Vishal,%0D%0A%0D%0AWhat we do by hand today:%0D%0A%0D%0ACompany and website:%0D%0A%0D%0AA good time for a 30-minute call:%0D%0A">Book a 30-min call</a>
       <a class="textlink" href="mailto:vishal@vero.co.in?subject=AI%20agents">Or write to us</a>
     </div>
-    <p class="margin-note">Last updated <time datetime="2026-12-02">2 December 2026</time>.</p>
+    <p class="margin-note" style="margin-top:2rem">Last updated <time datetime="2026-12-06">6 December 2026</time>.</p>
   </section>
 </main>
+
+<div class="lp-bar" id="lp-bar">
+  <a class="btn btn-primary" href="https://wa.me/919219763030?text=Hi%20team%2C%20I%20saw%20the%20AI%20agents%20page%20and%20want%20to%20discuss%20a%20project.">WhatsApp us</a>
+  <a class="btn btn-secondary" href="mailto:vishal@vero.co.in?subject=30-minute%20scope%20call%3A%20AI%20agents&amp;body=Hi Vishal,%0D%0A%0D%0AWhat we do by hand today:%0D%0A%0D%0ACompany and website:%0D%0A%0D%0AA good time for a 30-minute call:%0D%0A">Book a call</a>
+</div>
 
 <footer class="colophon">
   <div class="wrap">
