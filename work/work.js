@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var EMAIL = "vishal@vero.co.in";   // swap for a shared inbox (e.g. hello@vero.co.in) when it exists
-  var WHATSAPP = "919219763030";               // international format, digits only, e.g. "9198XXXXXXXX"; empty hides WhatsApp buttons
+  var WHATSAPP = "918303051506";               // international format, digits only, e.g. "9198XXXXXXXX"; empty hides WhatsApp buttons
 
   var src = "";
   try {

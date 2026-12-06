@@ -135,7 +135,10 @@ Vishal's list, worked one at a time, one commit per item, pushed together at the
   Lighthouse on the local build: 99 to 100 on mobile and desktop. The tracker card's three numbers come from the
   tracker's own database for its first week, 7 to 13 Oct 2026 (completed checks without test runs): 1,119 searches,
   41,540 product cards, 9,934 sponsored tiles. Later history sits only on the tracker's server. The per-ad codes are in
-  `docs/openai-ads.md`.
+  `docs/openai-ads.md`. Committed 6866d6a and pushed 7 Dec 2026.
+- **WhatsApp number (7 Dec, Vishal):** every WhatsApp button now opens a chat with Vishal's number instead of Alakh's:
+  the eight links on `/ai-agents/` and `/ai-automation/`, and `WHATSAPP` in `work/work.js` (case studies, `/partners/`
+  and every `/for/` page).
 
 **Earlier, 1 Dec 2026**
 - `llms.txt` keeps the build times and model vendor names Alakh added on 7 Nov.
